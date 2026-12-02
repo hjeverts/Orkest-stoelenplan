@@ -1,146 +1,146 @@
 #!/usr/bin/env bash
-# Maakt een nieuwe release van Orkest stoelenplan en publiceert die op GitHub.
+# Creates a new release of Orkest stoelenplan and publishes it on GitHub.
 #
-#   scripts/release.sh <versie> [release-notes.md] [--dry-run] [-y]
+#   scripts/release.sh <version> [release-notes.md] [--dry-run] [-y]
 #
-#   <versie>            bv. 1.2.0 (zonder "v"); de tag wordt v<versie>
-#   release-notes.md    optioneel: tekst voor de release; zonder bestand maakt GitHub
-#                       automatisch een lijst van de wijzigingen sinds de vorige release
-#   --dry-run           alleen bouwen en inpakken (in publish/release/), niets publiceren
-#   -y                  niet om bevestiging vragen voor het publiceren
+#   <version>           e.g. 1.2.0 (without "v"); the tag becomes v<version>
+#   release-notes.md    optional: text for the release; without a file GitHub generates
+#                       a list of the changes since the previous release
+#   --dry-run           only build and package (in publish/release/), publish nothing
+#   -y                  do not ask for confirmation before publishing
 #
-# Stappen: controleren (schone werkmap, op main, tag bestaat nog niet, gh ingelogd),
-# versie in het project zetten en committen, bouwen voor Windows, Linux en macOS
-# (Apple Silicon en Intel), inpakken, main pushen en de release met bestanden aanmaken.
+# Steps: check (clean working tree, on main, tag does not exist yet, gh logged in),
+# set the version in the project and commit it, build for Windows, Linux and macOS
+# (Apple Silicon and Intel), package, push main and create the release with the files.
 
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-PROJECT=src/Orkest.Stoelenplan.Desktop
-CSPROJ=$PROJECT/Orkest.Stoelenplan.Desktop.csproj
-NAAM=OrkestStoelenplan
+PROJECT=src/OrchestraSeating.Desktop
+CSPROJ=$PROJECT/OrchestraSeating.Desktop.csproj
+NAME=OrkestStoelenplan               # AssemblyName: name of the program and the release files
 PLATFORMS=(win-x64 linux-x64 osx-arm64 osx-x64)
 
-fout() { echo "Fout: $*" >&2; exit 1; }
-stap() { echo; echo "==> $*"; }
+fail() { echo "Error: $*" >&2; exit 1; }
+step() { echo; echo "==> $*"; }
 
-versie=""
+version=""
 notes=""
 dry_run=false
-ja=false
+yes=false
 for arg in "$@"; do
     case "$arg" in
         --dry-run) dry_run=true ;;
-        -y) ja=true ;;
+        -y) yes=true ;;
         -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-        -*) fout "onbekende optie $arg" ;;
+        -*) fail "unknown option $arg" ;;
         *)
-            if [[ -z "$versie" ]]; then versie=$arg
+            if [[ -z "$version" ]]; then version=$arg
             elif [[ -z "$notes" ]]; then notes=$arg
-            else fout "te veel argumenten"
+            else fail "too many arguments"
             fi ;;
     esac
 done
 
-[[ -n "$versie" ]] || fout "geef een versie op, bv. scripts/release.sh 1.2.0"
-versie=${versie#v}
-[[ "$versie" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fout "versie moet de vorm 1.2.3 hebben, niet '$versie'"
-tag=v$versie
-[[ -z "$notes" || -f "$notes" ]] || fout "release-notes '$notes' niet gevonden"
+[[ -n "$version" ]] || fail "give a version, e.g. scripts/release.sh 1.2.0"
+version=${version#v}
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "the version must look like 1.2.3, not '$version'"
+tag=v$version
+[[ -z "$notes" || -f "$notes" ]] || fail "release notes '$notes' not found"
 
-# --- Controles --------------------------------------------------------------------
+# --- Checks -----------------------------------------------------------------------
 
-stap "Controleren"
-command -v dotnet >/dev/null || fout "dotnet (SDK 10) is niet geïnstalleerd"
-[[ -z "$(git status --porcelain)" ]] || fout "de werkmap heeft niet-gecommitte wijzigingen; commit of stash die eerst"
+step "Checking"
+command -v dotnet >/dev/null || fail "dotnet (SDK 10) is not installed"
+[[ -z "$(git status --porcelain)" ]] || fail "the working tree has uncommitted changes; commit or stash them first"
 if ! $dry_run; then
-    command -v gh >/dev/null || fout "GitHub CLI (gh) is niet geïnstalleerd"
-    gh auth status >/dev/null 2>&1 || fout "niet ingelogd bij GitHub; voer 'gh auth login' uit"
-    [[ "$(git branch --show-current)" == main ]] || fout "releases worden vanaf main gemaakt"
+    command -v gh >/dev/null || fail "GitHub CLI (gh) is not installed"
+    gh auth status >/dev/null 2>&1 || fail "not logged in to GitHub; run 'gh auth login'"
+    [[ "$(git branch --show-current)" == main ]] || fail "releases are made from main"
     git fetch --quiet origin
-    [[ -z "$(git rev-list HEAD..origin/main)" ]] || fout "origin/main heeft commits die hier nog niet zijn; eerst 'git pull'"
-    ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null || fout "tag $tag bestaat al"
-    ! gh release view "$tag" >/dev/null 2>&1 || fout "release $tag bestaat al op GitHub"
+    [[ -z "$(git rev-list HEAD..origin/main)" ]] || fail "origin/main has commits that are not here yet; run 'git pull' first"
+    ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null || fail "tag $tag already exists"
+    ! gh release view "$tag" >/dev/null 2>&1 || fail "release $tag already exists on GitHub"
 fi
-echo "Versie $versie, tag $tag$($dry_run && echo ' (dry-run: er wordt niets gepubliceerd)')"
+echo "Version $version, tag $tag$($dry_run && echo ' (dry run: nothing will be published)')"
 
-# --- Versie zetten ----------------------------------------------------------------
+# --- Set the version --------------------------------------------------------------
 
-huidig=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' "$CSPROJ")
-if [[ "$huidig" != "$versie" ]]; then
+current=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' "$CSPROJ")
+if [[ "$current" != "$version" ]]; then
     if $dry_run; then
-        echo "Projectversie is $huidig; bij een echte release wordt die $versie (dry-run: niet aangepast)"
+        echo "Project version is $current; a real release changes it to $version (dry run: not changed)"
     else
-        stap "Versie $huidig → $versie"
-        sed -i.bak "s|<Version>$huidig</Version>|<Version>$versie</Version>|" "$CSPROJ" && rm -f "$CSPROJ.bak"
-        git commit --quiet -m "Set version to $versie" -- "$CSPROJ"
+        step "Version $current → $version"
+        sed -i.bak "s|<Version>$current</Version>|<Version>$version</Version>|" "$CSPROJ" && rm -f "$CSPROJ.bak"
+        git commit --quiet -m "Set version to $version" -- "$CSPROJ"
         git log --oneline -1
     fi
 else
-    echo "Projectversie staat al op $versie"
+    echo "Project version is already $version"
 fi
 
-# --- Bouwen -----------------------------------------------------------------------
+# --- Build ------------------------------------------------------------------------
 
 rm -rf publish
 for rid in "${PLATFORMS[@]}"; do
-    stap "Bouwen voor $rid"
+    step "Building for $rid"
     dotnet publish "$PROJECT" -c Release -r "$rid" \
         --self-contained true -p:PublishSingleFile=true \
         -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true \
         -p:DebugType=none -o "publish/$rid" -v quiet -nologo
 done
 
-# --- Inpakken ---------------------------------------------------------------------
-# Windows en Linux als los bestand; macOS als .tar.gz, zodat het bestand na downloaden
-# uitvoerbaar blijft.
+# --- Package ----------------------------------------------------------------------
+# Windows and Linux as a single file; macOS as .tar.gz, so the file stays executable
+# after downloading.
 
-stap "Inpakken"
-uit=publish/release
-mkdir -p "$uit"
-bestanden=()
+step "Packaging"
+out=publish/release
+mkdir -p "$out"
+files=()
 for rid in "${PLATFORMS[@]}"; do
     case "$rid" in
         win-*)
-            doel=$uit/$NAAM-$versie-$rid.exe
-            cp "publish/$rid/$NAAM.exe" "$doel" ;;
+            target=$out/$NAME-$version-$rid.exe
+            cp "publish/$rid/$NAME.exe" "$target" ;;
         linux-*)
-            doel=$uit/$NAAM-$versie-$rid
-            cp "publish/$rid/$NAAM" "$doel"
-            chmod +x "$doel" ;;
+            target=$out/$NAME-$version-$rid
+            cp "publish/$rid/$NAME" "$target"
+            chmod +x "$target" ;;
         osx-*)
-            doel=$uit/$NAAM-$versie-$rid.tar.gz
-            chmod +x "publish/$rid/$NAAM"
-            tar -czf "$doel" -C "publish/$rid" "$NAAM" ;;
+            target=$out/$NAME-$version-$rid.tar.gz
+            chmod +x "publish/$rid/$NAME"
+            tar -czf "$target" -C "publish/$rid" "$NAME" ;;
     esac
-    bestanden+=("$doel")
+    files+=("$target")
 done
-ls -lh "${bestanden[@]}"
+ls -lh "${files[@]}"
 
 if $dry_run; then
-    stap "Dry-run klaar; de bestanden staan in $uit/"
+    step "Dry run done; the files are in $out/"
     exit 0
 fi
 
-# --- Publiceren -------------------------------------------------------------------
+# --- Publish ----------------------------------------------------------------------
 
-if ! $ja; then
+if ! $yes; then
     echo
-    read -r -p "main pushen en release $tag op GitHub publiceren? [j/N] " antwoord
-    [[ "$antwoord" =~ ^[jJyY]$ ]] || { echo "Gestopt; er is niets gepubliceerd (de versie-commit staat wel lokaal)."; exit 1; }
+    read -r -p "Push main and publish release $tag on GitHub? [y/N] " answer
+    [[ "$answer" =~ ^[yYjJ]$ ]] || { echo "Stopped; nothing was published (the version commit is still there locally)."; exit 1; }
 fi
 
-stap "main pushen"
+step "Pushing main"
 git push --quiet origin main
 
-stap "Release $tag aanmaken"
-notes_optie=(--generate-notes)
-[[ -n "$notes" ]] && notes_optie=(--notes-file "$notes")
-gh release create "$tag" "${bestanden[@]}" \
+step "Creating release $tag"
+notes_option=(--generate-notes)
+[[ -n "$notes" ]] && notes_option=(--notes-file "$notes")
+gh release create "$tag" "${files[@]}" \
     --target main \
-    --title "Orkest stoelenplan $versie" \
-    "${notes_optie[@]}"
+    --title "Orkest stoelenplan $version" \
+    "${notes_option[@]}"
 
 git fetch --quiet --tags origin
-stap "Klaar: $(gh release view "$tag" --json url -q .url)"
+step "Done: $(gh release view "$tag" --json url -q .url)"
