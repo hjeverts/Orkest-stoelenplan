@@ -1,7 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
-using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OrchestraSeating.Desktop.Services;
@@ -75,10 +74,19 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty]
     private string _seatingSummary = "";
 
-    public async Task InitializeAsync()
+    /// <summary>
+    /// Loads the saved data. <paramref name="migrate"/> first converts data of an older
+    /// version, if the store needs that.
+    /// </summary>
+    public async Task InitializeAsync(Func<Task<MigrationReport>>? migrate = null)
     {
+        MigrationReport? migration = null;
         try
         {
+            if (migrate is not null)
+            {
+                migration = await migrate();
+            }
             foreach (var instrument in await _store.GetCustomInstrumentsAsync())
             {
                 Catalog.Add(instrument);
@@ -87,10 +95,27 @@ public partial class MainWindowViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Kon opgeslagen gegevens niet ophalen: {ex.Message}";
+            StatusMessage = $"Kon opgeslagen gegevens niet ophalen: {Describe(ex)}";
         }
         UpdateSeating();
+
+        if (migration is { Migrated: true })
+        {
+            StatusMessage = migration.Failed.Count == 0
+                ? $"Je opgeslagen gegevens zijn omgezet naar het nieuwe bestandsformaat. Een reservekopie staat in {migration.BackupFolder}."
+                : $"Je opgeslagen gegevens zijn omgezet naar het nieuwe bestandsformaat, behalve {string.Join(", ", migration.Failed)}: "
+                  + $"die konden niet gelezen worden en staan alleen in de reservekopie in {migration.BackupFolder}.";
+        }
     }
+
+    /// <summary>A readable explanation of an error for the status bar.</summary>
+    private static string Describe(Exception ex) => ex switch
+    {
+        InvalidArrangementNameException name => $"\"{name.Name}\" kan niet als naam voor een opstelling gebruikt worden.",
+        SeatingFileException { Error: SeatingFileError.TooNew } => "het bestand is gemaakt met een nieuwere versie van Orkest stoelenplan; werk de app bij.",
+        SeatingFileException => "het bestand is geen geldig stoelenplan.",
+        _ => ex.Message,
+    };
 
     public ManageInstrumentsViewModel CreateManageInstruments()
         => new(Catalog, _store, IsInUse);
@@ -334,7 +359,7 @@ public partial class MainWindowViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Opslaan mislukt: {ex.Message}";
+            StatusMessage = $"Opslaan mislukt: {Describe(ex)}";
         }
     }
 
@@ -362,7 +387,7 @@ public partial class MainWindowViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Openen mislukt: {ex.Message}";
+            StatusMessage = $"Openen mislukt: {Describe(ex)}";
         }
     }
 
@@ -399,7 +424,10 @@ public partial class MainWindowViewModel : ObservableObject
     {
         try
         {
-            await JsonSerializer.SerializeAsync(target, CurrentArrangement(), ArrangementJson.Options);
+            await using (var writer = new StreamWriter(target, leaveOpen: true))
+            {
+                await writer.WriteAsync(SeatingFile.Write(CurrentArrangement()));
+            }
             StatusMessage = $"Opstelling geëxporteerd naar \"{fileName}\".";
         }
         catch (Exception ex)
@@ -409,15 +437,16 @@ public partial class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Reads an exported arrangement. Without a name in the file, the file name is used.
-    /// Returns <c>null</c> (with a message in the status bar) if the file is unusable.
+    /// Reads an exported arrangement, also one exported by an older version. Without a name in
+    /// the file, the file name is used. Returns <c>null</c> (with a message in the status bar)
+    /// if the file is unusable.
     /// </summary>
     public async Task<Arrangement?> ReadImportAsync(Stream source, string fileName)
     {
         try
         {
-            var arrangement = await JsonSerializer.DeserializeAsync<Arrangement>(source, ArrangementJson.Options);
-            if (arrangement is null || (arrangement.Chairs.Count == 0 && arrangement.Musicians.Count == 0))
+            var contents = await SeatingFile.ReadAsync(source);
+            if (contents.Arrangement is not { } arrangement || (arrangement.Chairs.Count == 0 && arrangement.Musicians.Count == 0))
             {
                 StatusMessage = $"\"{fileName}\" bevat geen opstelling.";
                 return null;
@@ -428,14 +457,19 @@ public partial class MainWindowViewModel : ObservableObject
                 : arrangement.Name.Trim();
             return arrangement;
         }
-        catch (JsonException)
+        catch (SeatingFileException ex) when (ex.Error == SeatingFileError.TooNew)
+        {
+            StatusMessage = $"\"{fileName}\" is gemaakt met een nieuwere versie van Orkest stoelenplan; werk de app bij.";
+            return null;
+        }
+        catch (SeatingFileException)
         {
             StatusMessage = $"\"{fileName}\" is geen geldig stoelenplan-bestand.";
             return null;
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Importeren mislukt: {ex.Message}";
+            StatusMessage = $"Importeren mislukt: {Describe(ex)}";
             return null;
         }
     }
@@ -467,7 +501,7 @@ public partial class MainWindowViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Importeren mislukt: {ex.Message}";
+            StatusMessage = $"Importeren mislukt: {Describe(ex)}";
         }
     }
 

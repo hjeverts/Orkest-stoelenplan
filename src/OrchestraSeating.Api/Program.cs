@@ -10,11 +10,24 @@ builder.Services.ConfigureHttpJsonOptions(o => ArrangementJson.Configure(o.Seria
 // "Opslag:Map" is the setting's name before version 1.3; still read so old configurations keep working.
 var storageFolder = Path.Combine(builder.Environment.ContentRootPath,
     builder.Configuration["Storage:Folder"] ?? builder.Configuration["Opslag:Map"] ?? "data");
-builder.Services.AddSingleton<IArrangementStore>(new JsonFileStore(storageFolder));
+var store = new JsonFileStore(storageFolder);
+builder.Services.AddSingleton<IArrangementStore>(store);
 
 var app = builder.Build();
 
-var arrangements = app.MapGroup("/opstellingen");
+// Data of version 1.2 and earlier (Dutch file format) is converted once, after a backup.
+var migration = await store.MigrateAsync();
+if (migration.Migrated)
+{
+    app.Logger.LogInformation("Converted {Count} arrangements to file format {Version}; backup in {Backup}",
+        migration.Converted, SeatingFile.CurrentVersion, migration.BackupFolder);
+    foreach (var file in migration.Failed)
+    {
+        app.Logger.LogWarning("Could not convert {File}; it is only in the backup", file);
+    }
+}
+
+var arrangements = app.MapGroup("/arrangements");
 
 arrangements.MapGet("/", (IArrangementStore store, CancellationToken ct) => store.GetNamesAsync(ct));
 
@@ -29,6 +42,10 @@ arrangements.MapGet("/{name}", async (string name, IArrangementStore store, Canc
     catch (ArgumentException ex)
     {
         return Results.BadRequest(ex.Message);
+    }
+    catch (SeatingFileException ex)
+    {
+        return Results.Problem($"The stored arrangement \"{name}\" cannot be read: {ex.Message}");
     }
 });
 
@@ -47,9 +64,9 @@ arrangements.MapPut("/{name}", async (string name, Arrangement arrangement, IArr
 });
 
 // Custom instruments (the standard instruments are built into the app).
-app.MapGet("/instrumenten", (IArrangementStore store, CancellationToken ct) => store.GetCustomInstrumentsAsync(ct));
+app.MapGet("/instruments", (IArrangementStore store, CancellationToken ct) => store.GetCustomInstrumentsAsync(ct));
 
-app.MapPut("/instrumenten", async (List<Instrument> instruments, IArrangementStore store, CancellationToken ct) =>
+app.MapPut("/instruments", async (List<Instrument> instruments, IArrangementStore store, CancellationToken ct) =>
 {
     if (instruments.Any(i => string.IsNullOrWhiteSpace(i.Id) || string.IsNullOrWhiteSpace(i.Name)))
     {

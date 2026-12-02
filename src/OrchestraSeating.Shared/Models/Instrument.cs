@@ -2,27 +2,15 @@ using System.Text.Json.Serialization;
 
 namespace OrchestraSeating.Shared.Models;
 
+/// <summary>Instrument groups, in the order they appear in pickers.</summary>
 public enum InstrumentGroup
 {
-    [JsonStringEnumMemberName("Strijkers")]
     Strings,
-
-    [JsonStringEnumMemberName("Houtblazers")]
     Woodwinds,
-
-    [JsonStringEnumMemberName("Saxofoons")]
     Saxophones,
-
-    [JsonStringEnumMemberName("Koper")]
     Brass,
-
-    [JsonStringEnumMemberName("Slagwerk")]
     Percussion,
-
-    [JsonStringEnumMemberName("Ritmesectie")]
     RhythmSection,
-
-    [JsonStringEnumMemberName("Overig")]
     Other,
 }
 
@@ -36,18 +24,18 @@ public sealed class Instrument
     [JsonPropertyName("id")]
     public string Id { get; set; } = "";
 
-    [JsonPropertyName("naam")]
+    [JsonPropertyName("name")]
     public string Name { get; set; } = "";
 
     /// <summary>Short label that fits on a chair in the plan, e.g. "Kl" or "A.sax".</summary>
-    [JsonPropertyName("afkorting")]
+    [JsonPropertyName("abbreviation")]
     public string Abbreviation { get; set; } = "";
 
-    [JsonPropertyName("groep")]
+    [JsonPropertyName("group")]
     public InstrumentGroup Group { get; set; } = InstrumentGroup.Other;
 
     /// <summary>Chair background colour as a hex code; light enough for black text.</summary>
-    [JsonPropertyName("kleur")]
+    [JsonPropertyName("color")]
     public string Color { get; set; } = "#DDDDDD";
 
     public override string ToString() => Name;

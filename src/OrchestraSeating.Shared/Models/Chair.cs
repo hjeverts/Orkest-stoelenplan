@@ -15,7 +15,7 @@ public sealed class Chair
     public string InstrumentId { get; set; } = "";
 
     /// <summary>Optional part, e.g. "1", "2", "Solo" or "Rep"; empty if it does not matter.</summary>
-    [JsonPropertyName("partij")]
+    [JsonPropertyName("part")]
     public string Part { get; set; } = "";
 
     [JsonPropertyName("x")]
@@ -25,6 +25,6 @@ public sealed class Chair
     public double Y { get; set; }
 
     /// <summary>The musician sitting on this chair, or <c>null</c> if the chair is still empty.</summary>
-    [JsonPropertyName("musicusId")]
+    [JsonPropertyName("musicianId")]
     public Guid? MusicianId { get; set; }
 }

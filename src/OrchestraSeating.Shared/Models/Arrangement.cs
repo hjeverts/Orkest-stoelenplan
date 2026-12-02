@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using OrchestraSeating.Shared.Storage;
 
 namespace OrchestraSeating.Shared.Models;
 
@@ -14,19 +15,27 @@ public sealed class Arrangement
     public const double ConductorX = StageWidth / 2;
     public const double ConductorY = StageHeight - 60;
 
-    [JsonPropertyName("naam")]
+    /// <summary>
+    /// Version of the file format, always the current one when written. Reading files of
+    /// other versions goes through <see cref="SeatingFile"/>, which looks at this first.
+    /// </summary>
+    [JsonPropertyName("formatVersion")]
+    [JsonPropertyOrder(-1)]
+    public int FormatVersion => SeatingFile.CurrentVersion;
+
+    [JsonPropertyName("name")]
     public string Name { get; set; } = "";
 
-    [JsonPropertyName("musici")]
+    [JsonPropertyName("musicians")]
     public List<Musician> Musicians { get; set; } = [];
 
-    [JsonPropertyName("stoelen")]
+    [JsonPropertyName("chairs")]
     public List<Chair> Chairs { get; set; } = [];
 
     /// <summary>
     /// Custom (non-standard) instruments used in this arrangement. This keeps an arrangement
     /// usable on another computer that does not know those instruments yet.
     /// </summary>
-    [JsonPropertyName("eigenInstrumenten")]
+    [JsonPropertyName("customInstruments")]
     public List<Instrument> CustomInstruments { get; set; } = [];
 }

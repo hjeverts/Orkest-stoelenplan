@@ -1,0 +1,327 @@
+{
+  "naam": "Alle instrumenten",
+  "musici": [],
+  "stoelen": [
+    {
+      "id": "ecde587f-87c0-4276-8314-8a9fe5132f54",
+      "instrumentId": "viool",
+      "partij": "1",
+      "x": 65,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "a47e1a7f-5bfb-47ec-9d4e-513f748964f0",
+      "instrumentId": "altviool",
+      "partij": "1",
+      "x": 90,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "39dadbe9-ce09-407d-9d34-65c4859d6589",
+      "instrumentId": "cello",
+      "partij": "1",
+      "x": 115,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "29ed03d7-879b-4762-9201-ef1fa05b431f",
+      "instrumentId": "contrabas",
+      "partij": "1",
+      "x": 140,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "13ed752c-6009-4fec-a851-39c4b2e425dd",
+      "instrumentId": "piccolo",
+      "partij": "1",
+      "x": 165,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "18a21953-ccfc-4d21-bf04-bd55c78fa23c",
+      "instrumentId": "fluit",
+      "partij": "1",
+      "x": 190,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "becf2a46-84b3-4d08-802d-7198fc90eb2e",
+      "instrumentId": "hobo",
+      "partij": "1",
+      "x": 215,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "cf2466ca-f1b8-495a-b8ac-6df4ca671369",
+      "instrumentId": "engelse-hoorn",
+      "partij": "1",
+      "x": 240,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "1054e5b2-33d2-4c24-92ef-0e96d439b02f",
+      "instrumentId": "es-klarinet",
+      "partij": "1",
+      "x": 265,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "bbcf9902-ea9d-4901-a947-4b85e66e39f9",
+      "instrumentId": "klarinet",
+      "partij": "1",
+      "x": 290,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "95f7a057-8b0d-4bdd-98ec-9f09efab94f3",
+      "instrumentId": "altklarinet",
+      "partij": "1",
+      "x": 315,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "07e0e55e-7b1d-4636-bbef-2c3df95fe5fd",
+      "instrumentId": "basklarinet",
+      "partij": "1",
+      "x": 340,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "a49c344b-6cb8-405b-8a0d-f9f8eaf73630",
+      "instrumentId": "fagot",
+      "partij": "1",
+      "x": 365,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "b8c08738-ffa2-4815-918c-b9b08d440b12",
+      "instrumentId": "contrafagot",
+      "partij": "1",
+      "x": 390,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "ed565066-ba77-4298-ba8f-8748bfcd2f0e",
+      "instrumentId": "sopraansaxofoon",
+      "partij": "1",
+      "x": 415,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "aac5b456-7ab1-4767-80a2-4319ab303e35",
+      "instrumentId": "altsaxofoon",
+      "partij": "1",
+      "x": 440,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "41e23d21-38bc-434a-98cf-342686d37702",
+      "instrumentId": "tenorsaxofoon",
+      "partij": "1",
+      "x": 465,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "27e6f104-f457-45a3-8354-c2b9f4b14f12",
+      "instrumentId": "baritonsaxofoon",
+      "partij": "1",
+      "x": 490,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "43052de6-5366-44da-bc06-1ab53d1fec52",
+      "instrumentId": "sopraancornet",
+      "partij": "1",
+      "x": 515,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "4ebec2c0-0707-4cf3-b39b-196fad21828e",
+      "instrumentId": "cornet",
+      "partij": "1",
+      "x": 540,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "8e1a6899-221a-4f8a-8a90-e4be7eefb3ca",
+      "instrumentId": "trompet",
+      "partij": "1",
+      "x": 565,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "34891f92-3b8b-42a6-9178-ea953c8d1d2b",
+      "instrumentId": "bugel",
+      "partij": "1",
+      "x": 590,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "66d6d174-c49e-493b-bb78-2ff12ff09ac8",
+      "instrumentId": "althoorn",
+      "partij": "1",
+      "x": 615,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "c75d3dc7-4d0a-42fa-bdcd-da144ea1530b",
+      "instrumentId": "hoorn",
+      "partij": "1",
+      "x": 640,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "ff38a748-c25d-42d8-821e-639e1d3ffd85",
+      "instrumentId": "bariton",
+      "partij": "1",
+      "x": 665,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "7638f3a3-6ea0-4c2e-9ef3-cddb992da49b",
+      "instrumentId": "euphonium",
+      "partij": "1",
+      "x": 690,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "ff146ea1-dcaa-48b5-92f2-b07861416110",
+      "instrumentId": "trombone",
+      "partij": "1",
+      "x": 715,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "086ad724-88b2-4cae-a9f8-23a4db383830",
+      "instrumentId": "bastrombone",
+      "partij": "1",
+      "x": 740,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "2d380984-0737-4155-8ade-76d0ea6a9f76",
+      "instrumentId": "es-bas",
+      "partij": "1",
+      "x": 765,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "6b3d7fc6-dcbb-4a01-b8ed-6a575e3a8725",
+      "instrumentId": "bes-bas",
+      "partij": "1",
+      "x": 790,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "6d8ae465-5fa9-4be9-8403-c42396a07fc9",
+      "instrumentId": "tuba",
+      "partij": "1",
+      "x": 815,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "807a71e4-0c83-4245-b9f8-4da9a7f63477",
+      "instrumentId": "pauken",
+      "partij": "1",
+      "x": 840,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "04fe507f-3473-4cd5-9df0-0e99bb066b45",
+      "instrumentId": "slagwerk",
+      "partij": "1",
+      "x": 865,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "594c9bb5-e9d6-48c5-8e9f-7d06975683ae",
+      "instrumentId": "mallets",
+      "partij": "1",
+      "x": 890,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "631cc587-1160-4cf1-8179-6e4bdc5b49ee",
+      "instrumentId": "drumstel",
+      "partij": "1",
+      "x": 915,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "4a8507c0-777e-4c50-a6f9-315034a273f5",
+      "instrumentId": "piano",
+      "partij": "1",
+      "x": 940,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "1b1902f6-f045-44d5-892c-0ea55a636f44",
+      "instrumentId": "gitaar",
+      "partij": "1",
+      "x": 965,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "8a0dc9f5-efa5-4c5f-a03c-b7f4b74bac75",
+      "instrumentId": "basgitaar",
+      "partij": "1",
+      "x": 990,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "46a5c9ec-660f-41e4-aee5-0caeb550b2b9",
+      "instrumentId": "harp",
+      "partij": "1",
+      "x": 1015,
+      "y": 300,
+      "musicusId": null
+    },
+    {
+      "id": "2a714458-8694-48ea-9866-8a55d07c7b98",
+      "instrumentId": "zang",
+      "partij": "1",
+      "x": 1040,
+      "y": 300,
+      "musicusId": null
+    }
+  ],
+  "eigenInstrumenten": []
+}

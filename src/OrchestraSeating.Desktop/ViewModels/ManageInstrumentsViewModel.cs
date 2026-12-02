@@ -81,8 +81,7 @@ public partial class ManageInstrumentsViewModel : ObservableObject
         var abbreviation = Abbreviation.Trim();
         var instrument = new Instrument
         {
-            // "eigen-" is the prefix of custom instrument ids in file format 1.
-            Id = "eigen-" + Guid.NewGuid().ToString("N")[..12],
+            Id = StandardInstruments.CustomIdPrefix + Guid.NewGuid().ToString("N")[..12],
             Name = name,
             Abbreviation = abbreviation.Length > 0 ? abbreviation : name[..Math.Min(4, name.Length)],
             Group = Group,

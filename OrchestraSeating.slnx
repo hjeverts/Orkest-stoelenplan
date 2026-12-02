@@ -4,4 +4,7 @@
     <Project Path="src/OrchestraSeating.Desktop/OrchestraSeating.Desktop.csproj" />
     <Project Path="src/OrchestraSeating.Api/OrchestraSeating.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OrchestraSeating.Tests/OrchestraSeating.Tests.csproj" />
+  </Folder>
 </Solution>

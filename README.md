@@ -58,6 +58,8 @@ OrchestraSeating.slnx
    │                              opslag-interface en JSON-bestandsopslag
    ├─ OrchestraSeating.Desktop  → Avalonia-app (MVVM met CommunityToolkit.Mvvm)
    └─ OrchestraSeating.Api      → optionele ASP.NET Core API om opstellingen centraal te bewaren
+tests/
+   └─ OrchestraSeating.Tests    → xUnit-tests (bestandsformaat, omzetten van oude bestanden)
 ```
 
 De code en het commentaar zijn in het Engels; de app zelf heet nog steeds "Orkest stoelenplan"
@@ -66,6 +68,12 @@ De code en het commentaar zijn in het Engels; de app zelf heet nog steeds "Orkes
 De desktop-app praat alleen met `IArrangementStore`. Standaard is dat
 `JsonFileStore` (lokale bestanden), en met een backend is het `ApiStore` (HTTP).
 Beide gebruiken dezelfde modellen en hetzelfde JSON-formaat uit het Shared-project.
+
+De tests draai je met:
+
+```bash
+dotnet test
+```
 
 ## Vereisten
 
@@ -82,8 +90,66 @@ dotnet run --project src/OrchestraSeating.Desktop
 Gegevens worden lokaal bewaard in `~/.local/share/Orkest.Stoelenplan/` (op Windows in
 `%LOCALAPPDATA%\Orkest.Stoelenplan\`):
 
-- `opstellingen/` – één JSON-bestand per opstelling;
-- `instrumenten.json` – de eigen instrumenten (de standaardinstrumenten zitten in de app zelf).
+- `arrangements/` – één JSON-bestand per opstelling;
+- `instruments.json` – de eigen instrumenten (de standaardinstrumenten zitten in de app zelf).
+
+### Bestandsformaat en oudere versies
+
+Elk bestand dat de app schrijft (opgeslagen opstelling, export, eigen instrumenten) is JSON
+met Engelse veldnamen en begint met een versienummer van het bestandsformaat:
+
+```json
+{
+  "formatVersion": 2,
+  "name": "Concert voorjaar",
+  "musicians": [ { "id": "…", "name": "Anna de Vries", "instrumentId": "clarinet" } ],
+  "chairs": [ { "id": "…", "instrumentId": "clarinet", "part": "1", "x": 413, "y": 607, "musicianId": "…" } ],
+  "customInstruments": []
+}
+```
+
+Bij het inlezen kijkt de app eerst naar dat nummer en zet oudere bestanden stap voor stap om
+naar het huidige formaat (1 → 2 → …). Zo blijft een bestand van elke oudere versie altijd te
+openen of te importeren, ook na latere wijzigingen van het formaat. Bestanden van versie 1.2
+en eerder (formaat 1: Nederlandse veldnamen, nog zonder versienummer) worden herkend aan hun
+velden. Een bestand van een *nieuwere* versie weigert de app met de melding dat je de app moet
+bijwerken. Versie 1.2 en eerder kunnen bestanden van 1.3 niet lezen.
+
+**Je eigen gegevens** worden bij de eerste start van versie 1.3 automatisch omgezet: eerst gaat
+een kopie van de oude bestanden naar `backup-1.2/` in dezelfde map, daarna komen ze in
+`arrangements/` en `instruments.json`. Een bestand dat niet gelezen kan worden, blijft alleen
+in de reservekopie staan; de statusbalk meldt dat.
+
+**Geïmporteerde bestanden** van een oudere versie worden bij het importeren omgezet.
+
+**Losse bestanden omzetten**, bijvoorbeeld een map met oude exports, kan zonder de app te openen:
+
+```bash
+OrkestStoelenplan --convert "Concert oud.json"     # → "Concert oud-converted.json"
+OrkestStoelenplan --convert exports/                # → exports-converted/
+OrkestStoelenplan --convert --in-place exports/     # bestanden zelf vervangen, origineel als .bak
+OrkestStoelenplan --convert --output nieuw/ a.json  # resultaat in de map nieuw/
+```
+
+Bestanden die al in het nieuwe formaat zijn, worden ongewijzigd gekopieerd (of met
+`--in-place` overgeslagen); kapotte bestanden worden gemeld. De exitcode is 0 als alles goed
+ging, 1 als een bestand niet omgezet kon worden en 2 bij verkeerde argumenten.
+
+Hetzelfde kan met de scripts, die zelf het programma zoeken (geïnstalleerd, gedownload in de
+huidige map of `Downloads`, of gebouwd in deze repository) en een versie ouder dan 1.3 overslaan:
+
+```bash
+scripts/convert-files.sh exports/                       # Linux en macOS
+scripts/convert-files.sh --app ./OrkestStoelenplan-1.3.0-linux-x64 exports/
+```
+
+```powershell
+.\scripts\convert-files.ps1 exports\                      # Windows
+.\scripts\convert-files.ps1 -App .\OrkestStoelenplan-1.3.0-win-x64.exe -InPlace exports\
+```
+
+Op Windows is `OrkestStoelenplan.exe` een venster-programma: de opdrachtprompt wacht er niet
+op. Gebruik daarom het PowerShell-script, of `start /wait OrkestStoelenplan.exe --convert …`.
 
 ### Opstellingen delen
 
@@ -333,11 +399,15 @@ De API bewaart opstellingen en eigen instrumenten in `src/OrchestraSeating.Api/d
 
 | Methode | Pad                    | Wat                                 |
 |---------|------------------------|-------------------------------------|
-| GET     | `/opstellingen`        | Namen van alle opgeslagen opstellingen |
-| GET     | `/opstellingen/{naam}` | Eén opstelling (404 als die niet bestaat) |
-| PUT     | `/opstellingen/{naam}` | Opstelling opslaan of overschrijven |
-| GET     | `/instrumenten`        | Eigen instrumenten                  |
-| PUT     | `/instrumenten`        | Eigen instrumenten vervangen        |
+| GET     | `/arrangements`        | Namen van alle opgeslagen opstellingen |
+| GET     | `/arrangements/{name}` | Eén opstelling (404 als die niet bestaat) |
+| PUT     | `/arrangements/{name}` | Opstelling opslaan of overschrijven |
+| GET     | `/instruments`         | Eigen instrumenten                  |
+| PUT     | `/instruments`         | Eigen instrumenten vervangen        |
+
+Gegevens van versie 1.2 en eerder in de datamap zet de API bij het starten om, net als de app
+(met een reservekopie in `backup-1.2/`). Sinds versie 1.3 zijn de paden Engels; een app van
+versie 1.2 kan niet met deze API praten.
 
 > **Let op:** de API heeft nog geen authenticatie. Draai hem alleen lokaal of op een
 > vertrouwd netwerk zolang dat niet is toegevoegd.

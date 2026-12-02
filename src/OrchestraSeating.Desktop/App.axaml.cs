@@ -25,12 +25,16 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var viewModel = new MainWindowViewModel(CreateStore());
+            var store = CreateStore();
+            var viewModel = new MainWindowViewModel(store);
             desktop.MainWindow = new MainWindow
             {
                 DataContext = viewModel,
             };
-            desktop.MainWindow.Opened += async (_, _) => await viewModel.InitializeAsync();
+
+            // Local data of version 1.2 and earlier is converted to the current format first.
+            Func<Task<MigrationReport>>? migrate = store is JsonFileStore files ? () => files.MigrateAsync() : null;
+            desktop.MainWindow.Opened += async (_, _) => await viewModel.InitializeAsync(migrate);
         }
 
         base.OnFrameworkInitializationCompleted();
