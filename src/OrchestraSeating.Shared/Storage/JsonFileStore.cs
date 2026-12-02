@@ -1,17 +1,26 @@
-using System.Text.Json;
 using OrchestraSeating.Shared.Models;
 
 namespace OrchestraSeating.Shared.Storage;
 
 /// <summary>
-/// Stores every arrangement as <c>opstellingen/&lt;name&gt;.json</c> and the custom instruments
-/// in <c>instrumenten.json</c>, both under <paramref name="baseFolder"/>.
+/// Stores every arrangement as <c>arrangements/&lt;name&gt;.json</c> and the custom instruments
+/// in <c>instruments.json</c>, both under <paramref name="baseFolder"/>. Data of an older
+/// version is converted by <see cref="MigrateAsync"/>; files in an older format that end up in
+/// the folder anyway are converted while reading.
 /// </summary>
 public sealed class JsonFileStore(string baseFolder) : IArrangementStore
 {
-    // Folder and file names of file format 1; they become English with format 2.
-    private readonly string _arrangementsFolder = Path.Combine(baseFolder, "opstellingen");
-    private readonly string _instrumentsPath = Path.Combine(baseFolder, "instrumenten.json");
+    public const string ArrangementsFolderName = "arrangements";
+    public const string InstrumentsFileName = "instruments.json";
+
+    private readonly string _arrangementsFolder = Path.Combine(baseFolder, ArrangementsFolderName);
+    private readonly string _instrumentsPath = Path.Combine(baseFolder, InstrumentsFileName);
+
+    public string BaseFolder => baseFolder;
+
+    /// <summary>Converts data of version 1.2 and earlier in this folder; see <see cref="DataFolderMigration"/>.</summary>
+    public Task<MigrationReport> MigrateAsync(CancellationToken cancellationToken = default)
+        => DataFolderMigration.MigrateAsync(baseFolder, cancellationToken);
 
     public Task<IReadOnlyList<string>> GetNamesAsync(CancellationToken cancellationToken = default)
     {
@@ -25,39 +34,31 @@ public sealed class JsonFileStore(string baseFolder) : IArrangementStore
         return Task.FromResult(names);
     }
 
-    public Task<Arrangement?> LoadAsync(string name, CancellationToken cancellationToken = default)
-        => ReadAsync<Arrangement>(PathFor(name), cancellationToken);
-
-    public Task SaveAsync(Arrangement arrangement, CancellationToken cancellationToken = default)
-        => WriteAsync(PathFor(arrangement.Name), arrangement, cancellationToken);
-
-    public async Task<IReadOnlyList<Instrument>> GetCustomInstrumentsAsync(CancellationToken cancellationToken = default)
-        => await ReadAsync<List<Instrument>>(_instrumentsPath, cancellationToken) ?? [];
-
-    public Task SaveCustomInstrumentsAsync(IReadOnlyList<Instrument> instruments, CancellationToken cancellationToken = default)
-        => WriteAsync(_instrumentsPath, instruments, cancellationToken);
-
-    private static async Task<T?> ReadAsync<T>(string path, CancellationToken cancellationToken)
+    public async Task<Arrangement?> LoadAsync(string name, CancellationToken cancellationToken = default)
     {
-        if (!File.Exists(path))
-        {
-            return default;
-        }
-
-        await using var stream = File.OpenRead(path);
-        return await JsonSerializer.DeserializeAsync<T>(stream, ArrangementJson.Options, cancellationToken);
+        var path = PathFor(name);
+        return File.Exists(path)
+            ? SeatingFile.ReadArrangement(await File.ReadAllTextAsync(path, cancellationToken))
+            : null;
     }
 
-    private static async Task WriteAsync<T>(string path, T value, CancellationToken cancellationToken)
+    public Task SaveAsync(Arrangement arrangement, CancellationToken cancellationToken = default)
+        => WriteAsync(PathFor(arrangement.Name), SeatingFile.Write(arrangement), cancellationToken);
+
+    public async Task<IReadOnlyList<Instrument>> GetCustomInstrumentsAsync(CancellationToken cancellationToken = default)
+        => File.Exists(_instrumentsPath)
+            ? SeatingFile.ReadInstruments(await File.ReadAllTextAsync(_instrumentsPath, cancellationToken))
+            : [];
+
+    public Task SaveCustomInstrumentsAsync(IReadOnlyList<Instrument> instruments, CancellationToken cancellationToken = default)
+        => WriteAsync(_instrumentsPath, SeatingFile.Write(instruments), cancellationToken);
+
+    /// <summary>Writes to a temporary file first, so a crash halfway does not leave half a file behind.</summary>
+    internal static async Task WriteAsync(string path, string contents, CancellationToken cancellationToken)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-
-        // Write to a temporary file first, so a crash halfway does not leave half a file behind.
         var temporary = path + ".tmp";
-        await using (var stream = File.Create(temporary))
-        {
-            await JsonSerializer.SerializeAsync(stream, value, ArrangementJson.Options, cancellationToken);
-        }
+        await File.WriteAllTextAsync(temporary, contents, cancellationToken);
         File.Move(temporary, path, overwrite: true);
     }
 
@@ -74,10 +75,16 @@ public sealed class JsonFileStore(string baseFolder) : IArrangementStore
             || name.Contains('/')
             || name.Contains('\\'))
         {
-            // User-facing message; it moves to the translation files in a later step.
-            throw new ArgumentException($"Ongeldige naam voor een opstelling: \"{name}\".");
+            throw new InvalidArrangementNameException(name);
         }
 
         return Path.Combine(_arrangementsFolder, name + ".json");
     }
+}
+
+/// <summary>An arrangement name that cannot be used as a file name.</summary>
+public sealed class InvalidArrangementNameException(string name)
+    : ArgumentException($"Invalid name for an arrangement: \"{name}\".")
+{
+    public string Name { get; } = name;
 }

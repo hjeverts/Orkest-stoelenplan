@@ -8,9 +8,8 @@ namespace OrchestraSeating.Desktop.Services;
 /// <summary>Stores arrangements through the OrchestraSeating.Api instead of locally.</summary>
 public sealed class ApiStore(HttpClient http) : IArrangementStore
 {
-    // Routes of API version 1; they become English together with file format 2.
-    private const string ArrangementsRoute = "opstellingen";
-    private const string InstrumentsRoute = "instrumenten";
+    private const string ArrangementsRoute = "arrangements";
+    private const string InstrumentsRoute = "instruments";
 
     public async Task<IReadOnlyList<string>> GetNamesAsync(CancellationToken cancellationToken = default)
         => await http.GetFromJsonAsync<List<string>>(ArrangementsRoute, ArrangementJson.Options, cancellationToken) ?? [];

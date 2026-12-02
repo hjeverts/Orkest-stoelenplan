@@ -1,0 +1,19 @@
+{
+  "formatVersion": 2,
+  "instruments": [
+    {
+      "id": "custom-0a1b2c3d4e5f",
+      "name": "Ukelele",
+      "abbreviation": "Uke",
+      "group": "rhythmSection",
+      "color": "#E0D4F7"
+    },
+    {
+      "id": "custom-ffeeddccbbaa",
+      "name": "Doedelzak",
+      "abbreviation": "Ddz",
+      "group": "woodwinds",
+      "color": "#D4F7E0"
+    }
+  ]
+}

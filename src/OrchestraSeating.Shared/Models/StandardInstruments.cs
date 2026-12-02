@@ -6,59 +6,62 @@ namespace OrchestraSeating.Shared.Models;
 /// </summary>
 public static class StandardInstruments
 {
+    /// <summary>Start of the id of every instrument a user adds.</summary>
+    public const string CustomIdPrefix = "custom-";
+
     // Strings
-    public const string Violin = "viool";
-    public const string Viola = "altviool";
+    public const string Violin = "violin";
+    public const string Viola = "viola";
     public const string Cello = "cello";
-    public const string DoubleBass = "contrabas";
+    public const string DoubleBass = "double-bass";
 
     // Woodwinds
     public const string Piccolo = "piccolo";
-    public const string Flute = "fluit";
-    public const string Oboe = "hobo";
-    public const string CorAnglais = "engelse-hoorn";
-    public const string EbClarinet = "es-klarinet";
-    public const string Clarinet = "klarinet";
-    public const string AltoClarinet = "altklarinet";
-    public const string BassClarinet = "basklarinet";
-    public const string Bassoon = "fagot";
-    public const string Contrabassoon = "contrafagot";
+    public const string Flute = "flute";
+    public const string Oboe = "oboe";
+    public const string CorAnglais = "cor-anglais";
+    public const string EbClarinet = "eb-clarinet";
+    public const string Clarinet = "clarinet";
+    public const string AltoClarinet = "alto-clarinet";
+    public const string BassClarinet = "bass-clarinet";
+    public const string Bassoon = "bassoon";
+    public const string Contrabassoon = "contrabassoon";
 
     // Saxophones
-    public const string SopranoSaxophone = "sopraansaxofoon";
-    public const string AltoSaxophone = "altsaxofoon";
-    public const string TenorSaxophone = "tenorsaxofoon";
-    public const string BaritoneSaxophone = "baritonsaxofoon";
+    public const string SopranoSaxophone = "soprano-saxophone";
+    public const string AltoSaxophone = "alto-saxophone";
+    public const string TenorSaxophone = "tenor-saxophone";
+    public const string BaritoneSaxophone = "baritone-saxophone";
 
     // Brass
-    public const string SopranoCornet = "sopraancornet";
+    public const string SopranoCornet = "soprano-cornet";
     public const string Cornet = "cornet";
-    public const string Trumpet = "trompet";
-    public const string Flugelhorn = "bugel";
-    public const string TenorHorn = "althoorn";
-    public const string Horn = "hoorn";
-    public const string Baritone = "bariton";
+    public const string Trumpet = "trumpet";
+    public const string Flugelhorn = "flugelhorn";
+    public const string TenorHorn = "tenor-horn";
+    public const string Horn = "horn";
+    public const string Baritone = "baritone";
     public const string Euphonium = "euphonium";
     public const string Trombone = "trombone";
-    public const string BassTrombone = "bastrombone";
-    public const string EbBass = "es-bas";
-    public const string BbBass = "bes-bas";
+    public const string BassTrombone = "bass-trombone";
+    public const string EbBass = "eb-bass";
+    public const string BbBass = "bb-bass";
     public const string Tuba = "tuba";
 
     // Percussion
-    public const string Timpani = "pauken";
-    public const string Percussion = "slagwerk";
+    public const string Timpani = "timpani";
+    public const string Percussion = "percussion";
     public const string Mallets = "mallets";
 
     // Rhythm section
-    public const string DrumKit = "drumstel";
+    public const string DrumKit = "drum-kit";
     public const string Piano = "piano";
-    public const string Guitar = "gitaar";
-    public const string BassGuitar = "basgitaar";
+    public const string Guitar = "guitar";
+    public const string BassGuitar = "bass-guitar";
 
     // Other
     public const string Harp = "harp";
-    public const string Vocals = "zang";
+    public const string Vocals = "vocals";
 
     public static IReadOnlyList<Instrument> All { get; } =
     [

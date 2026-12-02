@@ -1,0 +1,16 @@
+[
+  {
+    "id": "eigen-0a1b2c3d4e5f",
+    "naam": "Ukelele",
+    "afkorting": "Uke",
+    "groep": "Ritmesectie",
+    "kleur": "#E0D4F7"
+  },
+  {
+    "id": "eigen-ffeeddccbbaa",
+    "naam": "Doedelzak",
+    "afkorting": "Ddz",
+    "groep": "Houtblazers",
+    "kleur": "#D4F7E0"
+  }
+]
