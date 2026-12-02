@@ -3,6 +3,8 @@ namespace OrchestraSeating.Shared.Models;
 /// <summary>
 /// All instruments found in a symphony orchestra, concert band, fanfare band, brass band or
 /// big band. The <c>Id</c>s are stored in arrangements, so do not change them lightly.
+/// Names and abbreviations are English; the desktop app shows them in the chosen language
+/// (keys <c>Instrument_{id}</c> and <c>Instrument_{id}_Abbreviation</c> in its translation files).
 /// </summary>
 public static class StandardInstruments
 {
@@ -65,52 +67,52 @@ public static class StandardInstruments
 
     public static IReadOnlyList<Instrument> All { get; } =
     [
-        Create(Violin, "Viool", "Vl", InstrumentGroup.Strings, "#F4A6A6"),
-        Create(Viola, "Altviool", "Alt", InstrumentGroup.Strings, "#F3D9A4"),
+        Create(Violin, "Violin", "Vn", InstrumentGroup.Strings, "#F4A6A6"),
+        Create(Viola, "Viola", "Va", InstrumentGroup.Strings, "#F3D9A4"),
         Create(Cello, "Cello", "Vc", InstrumentGroup.Strings, "#D9B8E8"),
-        Create(DoubleBass, "Contrabas", "Cb", InstrumentGroup.Strings, "#C3B1E1"),
+        Create(DoubleBass, "Double bass", "Db", InstrumentGroup.Strings, "#C3B1E1"),
 
         Create(Piccolo, "Piccolo", "Picc", InstrumentGroup.Woodwinds, "#D4EDD4"),
-        Create(Flute, "Dwarsfluit", "Fl", InstrumentGroup.Woodwinds, "#BFE3C0"),
-        Create(Oboe, "Hobo", "Hb", InstrumentGroup.Woodwinds, "#A8D8B0"),
-        Create(CorAnglais, "Engelse hoorn", "EH", InstrumentGroup.Woodwinds, "#93CFA0"),
-        Create(EbClarinet, "Es-klarinet", "Es-kl", InstrumentGroup.Woodwinds, "#B8E6DC"),
-        Create(Clarinet, "Klarinet", "Kl", InstrumentGroup.Woodwinds, "#9FD3C7"),
-        Create(AltoClarinet, "Altklarinet", "Akl", InstrumentGroup.Woodwinds, "#8CCBBE"),
-        Create(BassClarinet, "Basklarinet", "Bkl", InstrumentGroup.Woodwinds, "#7FC3B4"),
-        Create(Bassoon, "Fagot", "Fg", InstrumentGroup.Woodwinds, "#B5D99C"),
-        Create(Contrabassoon, "Contrafagot", "Cfg", InstrumentGroup.Woodwinds, "#A3CF86"),
+        Create(Flute, "Flute", "Fl", InstrumentGroup.Woodwinds, "#BFE3C0"),
+        Create(Oboe, "Oboe", "Ob", InstrumentGroup.Woodwinds, "#A8D8B0"),
+        Create(CorAnglais, "Cor anglais", "CA", InstrumentGroup.Woodwinds, "#93CFA0"),
+        Create(EbClarinet, "Eb clarinet", "Eb cl", InstrumentGroup.Woodwinds, "#B8E6DC"),
+        Create(Clarinet, "Clarinet", "Cl", InstrumentGroup.Woodwinds, "#9FD3C7"),
+        Create(AltoClarinet, "Alto clarinet", "A.cl", InstrumentGroup.Woodwinds, "#8CCBBE"),
+        Create(BassClarinet, "Bass clarinet", "B.cl", InstrumentGroup.Woodwinds, "#7FC3B4"),
+        Create(Bassoon, "Bassoon", "Bsn", InstrumentGroup.Woodwinds, "#B5D99C"),
+        Create(Contrabassoon, "Contrabassoon", "Cbsn", InstrumentGroup.Woodwinds, "#A3CF86"),
 
-        Create(SopranoSaxophone, "Sopraansaxofoon", "S.sax", InstrumentGroup.Saxophones, "#CFE0F7"),
-        Create(AltoSaxophone, "Altsaxofoon", "A.sax", InstrumentGroup.Saxophones, "#B7D0F2"),
-        Create(TenorSaxophone, "Tenorsaxofoon", "T.sax", InstrumentGroup.Saxophones, "#A0C0EC"),
-        Create(BaritoneSaxophone, "Baritonsaxofoon", "B.sax", InstrumentGroup.Saxophones, "#8DB2E6"),
+        Create(SopranoSaxophone, "Soprano saxophone", "S.sax", InstrumentGroup.Saxophones, "#CFE0F7"),
+        Create(AltoSaxophone, "Alto saxophone", "A.sax", InstrumentGroup.Saxophones, "#B7D0F2"),
+        Create(TenorSaxophone, "Tenor saxophone", "T.sax", InstrumentGroup.Saxophones, "#A0C0EC"),
+        Create(BaritoneSaxophone, "Baritone saxophone", "B.sax", InstrumentGroup.Saxophones, "#8DB2E6"),
 
-        Create(SopranoCornet, "Sopraancornet (Es)", "Sop", InstrumentGroup.Brass, "#FFF2B3"),
-        Create(Cornet, "Cornet", "Cor", InstrumentGroup.Brass, "#FFE38A"),
-        Create(Trumpet, "Trompet", "Tp", InstrumentGroup.Brass, "#FFD166"),
-        Create(Flugelhorn, "Bugel", "Bug", InstrumentGroup.Brass, "#FFDC7A"),
-        Create(TenorHorn, "Althoorn (Es)", "Ahn", InstrumentGroup.Brass, "#F9D8A8"),
-        Create(Horn, "Hoorn", "Hn", InstrumentGroup.Brass, "#F7C98B"),
-        Create(Baritone, "Bariton", "Bar", InstrumentGroup.Brass, "#F4B97A"),
+        Create(SopranoCornet, "Soprano cornet (Eb)", "Sop", InstrumentGroup.Brass, "#FFF2B3"),
+        Create(Cornet, "Cornet", "Cnt", InstrumentGroup.Brass, "#FFE38A"),
+        Create(Trumpet, "Trumpet", "Tpt", InstrumentGroup.Brass, "#FFD166"),
+        Create(Flugelhorn, "Flugelhorn", "Flg", InstrumentGroup.Brass, "#FFDC7A"),
+        Create(TenorHorn, "Tenor horn (Eb)", "T.hn", InstrumentGroup.Brass, "#F9D8A8"),
+        Create(Horn, "Horn", "Hn", InstrumentGroup.Brass, "#F7C98B"),
+        Create(Baritone, "Baritone", "Bar", InstrumentGroup.Brass, "#F4B97A"),
         Create(Euphonium, "Euphonium", "Euph", InstrumentGroup.Brass, "#F0A868"),
-        Create(Trombone, "Trombone", "Tb", InstrumentGroup.Brass, "#FFC078"),
-        Create(BassTrombone, "Bastrombone", "Btb", InstrumentGroup.Brass, "#F5AE63"),
-        Create(EbBass, "Es-bas", "Es-b", InstrumentGroup.Brass, "#E8B48A"),
-        Create(BbBass, "Bes-bas", "Bes-b", InstrumentGroup.Brass, "#DDA276"),
-        Create(Tuba, "Tuba", "Tu", InstrumentGroup.Brass, "#F5B971"),
+        Create(Trombone, "Trombone", "Tbn", InstrumentGroup.Brass, "#FFC078"),
+        Create(BassTrombone, "Bass trombone", "B.tbn", InstrumentGroup.Brass, "#F5AE63"),
+        Create(EbBass, "Eb bass", "Eb b", InstrumentGroup.Brass, "#E8B48A"),
+        Create(BbBass, "Bb bass", "Bb b", InstrumentGroup.Brass, "#DDA276"),
+        Create(Tuba, "Tuba", "Tba", InstrumentGroup.Brass, "#F5B971"),
 
-        Create(Timpani, "Pauken", "Pk", InstrumentGroup.Percussion, "#D5D9E0"),
-        Create(Percussion, "Slagwerk", "Slw", InstrumentGroup.Percussion, "#C9CED6"),
-        Create(Mallets, "Mallets (xylofoon, marimba, …)", "Mal", InstrumentGroup.Percussion, "#B9C0CB"),
+        Create(Timpani, "Timpani", "Timp", InstrumentGroup.Percussion, "#D5D9E0"),
+        Create(Percussion, "Percussion", "Perc", InstrumentGroup.Percussion, "#C9CED6"),
+        Create(Mallets, "Mallets (xylophone, marimba, …)", "Mal", InstrumentGroup.Percussion, "#B9C0CB"),
 
-        Create(DrumKit, "Drumstel", "Dr", InstrumentGroup.RhythmSection, "#AEB6C3"),
-        Create(Piano, "Piano / toetsen", "Pno", InstrumentGroup.RhythmSection, "#B8C4E0"),
-        Create(Guitar, "Gitaar", "Git", InstrumentGroup.RhythmSection, "#E6C8B0"),
-        Create(BassGuitar, "Basgitaar", "Bg", InstrumentGroup.RhythmSection, "#D8B49A"),
+        Create(DrumKit, "Drum kit", "Dr", InstrumentGroup.RhythmSection, "#AEB6C3"),
+        Create(Piano, "Piano / keyboards", "Pno", InstrumentGroup.RhythmSection, "#B8C4E0"),
+        Create(Guitar, "Guitar", "Gtr", InstrumentGroup.RhythmSection, "#E6C8B0"),
+        Create(BassGuitar, "Bass guitar", "B.gtr", InstrumentGroup.RhythmSection, "#D8B49A"),
 
         Create(Harp, "Harp", "Hp", InstrumentGroup.Other, "#A9CCE8"),
-        Create(Vocals, "Zang", "Zang", InstrumentGroup.Other, "#F2C6DE"),
+        Create(Vocals, "Vocals", "Voc", InstrumentGroup.Other, "#F2C6DE"),
     ];
 
     private static readonly HashSet<string> Ids = All.Select(i => i.Id).ToHashSet();

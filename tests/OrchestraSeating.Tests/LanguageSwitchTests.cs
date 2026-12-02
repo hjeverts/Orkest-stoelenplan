@@ -70,6 +70,48 @@ public class LanguageSwitchTests
     }
 
     [AvaloniaFact]
+    public void Instruments_follow_the_language_and_custom_instruments_keep_their_name()
+    {
+        Localizer.Instance.SetLanguage("nl");
+        var viewModel = new MainWindowViewModel(new MemoryStore());
+        var custom = new Instrument { Id = StandardInstruments.CustomIdPrefix + "1", Name = "Doedelzak", Abbreviation = "Dz" };
+        viewModel.Catalog.Add(custom);
+        viewModel.NewMusicianName = "Anna";
+        viewModel.NewMusicianInstrument = viewModel.Catalog.Find(StandardInstruments.Trumpet);
+        viewModel.AddMusicianCommand.Execute(null);
+        var window = new MainWindow { DataContext = viewModel };
+        window.Show();
+        string[] Texts() => window.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text ?? "").ToArray();
+
+        var violin = viewModel.Chairs.First(c => c.Instrument.Id == StandardInstruments.Violin);
+        Assert.StartsWith("Vl", violin.Label);
+        Assert.Contains("Trompet", Texts());          // musician list
+        Assert.Contains("Viool", Texts());            // the instrument pickers
+
+        viewModel.SelectedLanguage = Localizer.Find("de");
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.StartsWith("Vl", violin.Label);
+        Assert.StartsWith("Violine", violin.ToolTip);
+        Assert.EndsWith("– frei", violin.ToolTip);
+        Assert.Contains("Trompete", Texts());
+        Assert.Contains("Violine", Texts());
+        Assert.DoesNotContain("Viool", Texts());
+        Assert.Equal("Doedelzak", custom.Name);
+
+        viewModel.SelectedLanguage = Localizer.Find("en");
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.StartsWith("Vn", violin.Label);
+        Assert.Equal("Trumpet", viewModel.Musicians.Single().InstrumentName);
+        Assert.Contains("Violin", Texts());
+
+        // The model in Shared, also used by the API, is not changed by the app.
+        Assert.Equal("Violin", StandardInstruments.All.First(i => i.Id == StandardInstruments.Violin).Name);
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public void Own_arrangement_name_is_kept_and_undo_follows_the_language()
     {
         Localizer.Instance.SetLanguage("nl");
@@ -77,8 +119,8 @@ public class LanguageSwitchTests
         {
             ArrangementName = "Voorjaarsconcert",
             NewMusicianName = "Anna",
-            NewMusicianInstrument = new Instrument { Id = StandardInstruments.Clarinet, Name = "Klarinet" },
         };
+        viewModel.NewMusicianInstrument = viewModel.Catalog.Find(StandardInstruments.Clarinet);
         viewModel.AddMusicianCommand.Execute(null);
         Assert.Equal("Maak ongedaan: Anna toevoegen (Ctrl+Z)", viewModel.UndoToolTip);
 

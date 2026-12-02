@@ -93,6 +93,30 @@ public partial class TranslationFileTests
     }
 
     [Fact]
+    public void English_instrument_texts_match_the_standard_instruments()
+    {
+        // The model in Shared (also used by the API) and the app show the same English names.
+        var english = English;
+        foreach (var instrument in StandardInstruments.All)
+        {
+            Assert.Equal(instrument.Name, english[$"Instrument_{instrument.Id}"]);
+            Assert.Equal(instrument.Abbreviation, english[$"Instrument_{instrument.Id}_Abbreviation"]);
+        }
+    }
+
+    [Fact]
+    public void Instrument_abbreviations_fit_on_a_chair()
+    {
+        foreach (var file in Directory.EnumerateFiles(LocalizationFolder, "Strings*.resx"))
+        {
+            foreach (var (key, text) in Read(file).Where(e => e.Key.EndsWith("_Abbreviation")))
+            {
+                Assert.True(text.Length <= 5, $"{Path.GetFileName(file)}, {key}: \"{text}\" is longer than 5 characters.");
+            }
+        }
+    }
+
+    [Fact]
     public void Date_formats_work()
     {
         foreach (var file in Directory.EnumerateFiles(LocalizationFolder, "Strings*.resx"))
@@ -123,6 +147,11 @@ public partial class TranslationFileTests
         {
             keys.Add($"OrchestraType_{type}");
             keys.Add($"OrchestraType_{type}_InSentence");
+        }
+        foreach (var instrument in StandardInstruments.All)
+        {
+            keys.Add($"Instrument_{instrument.Id}");
+            keys.Add($"Instrument_{instrument.Id}_Abbreviation");
         }
         foreach (var group in Enum.GetValues<InstrumentGroup>())
         {

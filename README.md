@@ -171,6 +171,11 @@ De app is er in het Nederlands, Engels en Duits. Bij de eerste start kiest de ap
 het systeem (anders Engels); rechts in de werkbalk kies je een andere taal. Die gaat meteen
 in, zonder opnieuw te starten, en wordt onthouden in `settings.json` in de gegevensmap.
 
+Ook de namen en afkortingen van de standaardinstrumenten volgen de taal (Viool/Vl, Violin/Vn,
+Violine/Vl). Eigen instrumenten houden de naam en afkorting die je ze zelf gegeven hebt.
+Opstellingen bewaren alleen een vaste instrumentcode, dus een opstelling die in het Nederlands
+gemaakt is, opent in een Engelse of Duitse app met de namen in die taal.
+
 ### Opstellingen delen
 
 Met **Exporteren…** bewaar je de opstelling die op het scherm staat als `.json`-bestand,
