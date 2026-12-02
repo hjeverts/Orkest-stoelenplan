@@ -52,7 +52,7 @@ public static class StoelenUitlijnen
     /// zijkanten van een boogopstelling staan stoelen uit verschillende bogen ook op één
     /// hoogte; daarom wint per stoel de grootste rij, en bij gelijke grootte de boog.
     /// </summary>
-    private static List<(List<int> Rij, bool Recht)> KiesRijen(IReadOnlyList<(double X, double Y)> stoelen)
+    internal static List<(List<int> Rij, bool Recht)> KiesRijen(IReadOnlyList<(double X, double Y)> stoelen)
     {
         var kandidaten = ZoekRijen(stoelen, (a, b) => Math.Abs(Straal(a) - Straal(b)) < RijTolerantie)
             .Select(rij => (Rij: rij, Recht: false))

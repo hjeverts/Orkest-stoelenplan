@@ -238,6 +238,30 @@ public partial class MainWindow : Window
         }
     }
 
+    // --- Musici wijzigen ------------------------------------------------------
+
+    private async void MusicusWijzigen_Click(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is MusicusViewModel musicus)
+        {
+            await WijzigMusicusAsync(musicus);
+        }
+    }
+
+    private async Task WijzigMusicusAsync(MusicusViewModel musicus)
+    {
+        if (ViewModel is not { } viewModel)
+        {
+            return;
+        }
+
+        var venster = new MusicusWijzigenWindow(musicus.Naam, viewModel.Instrumenten, musicus.Instrument);
+        if (await venster.ShowDialog<MusicusWijziging?>(this) is { } wijziging)
+        {
+            viewModel.WijzigMusicus(musicus, wijziging.Naam, wijziging.Instrument);
+        }
+    }
+
     // --- Musici naar een stoel slepen ---------------------------------------
 
     private async void Musicus_PointerPressed(object? sender, PointerPressedEventArgs e)
@@ -245,6 +269,14 @@ public partial class MainWindow : Window
         if (sender is not Control { DataContext: MusicusViewModel musicus } control
             || !e.GetCurrentPoint(control).Properties.IsLeftButtonPressed)
         {
+            return;
+        }
+
+        // Dubbelklik: wijzigen in plaats van slepen.
+        if (e.ClickCount == 2)
+        {
+            e.Handled = true;
+            await WijzigMusicusAsync(musicus);
             return;
         }
 

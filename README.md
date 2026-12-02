@@ -20,8 +20,15 @@ stoel slepen en de opstelling opslaan per concert.
   groep en kleur) of verwijder je ze weer.
 - **Musici** voeg je toe met naam en instrument. Sleep een naam uit de lijst naar een
   stoel om iemand te plaatsen. Wie al zit, wordt in de lijst lichter weergegeven.
+  Dubbelklik op een naam (of rechtsklik → **Wijzigen…**) om de naam of het instrument
+  aan te passen; wie al op een stoel zit, blijft daar zitten.
 - **Stoelen** kun je met de muis verslepen, toevoegen (per instrument, met optioneel een
   partij zoals "1", "2" of "Solo") en via de rechtermuisknop leegmaken of verwijderen.
+  Een nieuwe stoel komt bij de stoelen van hetzelfde instrument (en dezelfde partij, als
+  je die opgeeft), bij voorkeur in dezelfde rij er direct naast. De stoelen in die rij
+  schuiven daarvoor zo nodig een stukje op; past het daar echt niet, dan komt hij in de
+  rij ervoor of erachter. Is er nog geen stoel voor dat instrument, dan komt hij bij
+  dezelfde instrumentgroep (bv. de houtblazers).
 - **Automatisch indelen** zet iedereen die nog niet zit op een vrije stoel van het eigen
   instrument: eerst de hoogste partij (Solo, 1, Rep, 2, …), en daarbinnen van voor
   (dichtbij de dirigent) naar achter.
@@ -30,7 +37,8 @@ stoel slepen en de opstelling opslaan per concert.
   op één lijn met gelijke afstanden; de buitenste stoelen en de volgorde blijven gelijk.
   Losse stoelen blijven staan, tenzij ze over een andere stoel heen liggen.
 - **↶ Ongedaan maken** (of Ctrl+Z) draait de laatste actie terug, tot maximaal 10 acties
-  terug: musici of stoelen toevoegen en verwijderen, iemand plaatsen, een stoel leegmaken
+  terug: musici toevoegen, wijzigen en verwijderen, stoelen toevoegen en verwijderen,
+  iemand plaatsen, een stoel leegmaken
   of verslepen, een standaardopstelling, en een opstelling openen of importeren.
   **Automatisch indelen** en **Stoelen uitlijnen** tellen elk als één actie. De tooltip
   van de knop laat zien wat er ongedaan gemaakt wordt.

@@ -74,7 +74,7 @@
                               HorizontalAlignment="Stretch" MaxDropDownHeight="400" />
                     <Button Content="Musicus toevoegen" Command="{Binding MusicusToevoegenCommand}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" IsDefault="True" />
-                    <TextBlock Text="Sleep een naam naar een stoel. Rechtsklik om te verwijderen."
+                    <TextBlock Text="Sleep een naam naar een stoel. Dubbelklik om naam of instrument te wijzigen, rechtsklik om te verwijderen."
                                TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
                 </StackPanel>
 
@@ -98,6 +98,7 @@
                                         Cursor="Hand" PointerPressed="Musicus_PointerPressed">
                                     <Border.ContextMenu>
                                         <ContextMenu>
+                                            <MenuItem Header="Wijzigen…" Click="MusicusWijzigen_Click" />
                                             <MenuItem Header="Verwijderen" Command="{Binding VerwijderenCommand}" />
                                         </ContextMenu>
                                     </Border.ContextMenu>

@@ -122,6 +122,32 @@ public partial class MainWindowViewModel : ObservableObject
 
     public MusicusViewModel? ZoekMusicus(Guid id) => Musici.FirstOrDefault(m => m.Id == id);
 
+    /// <summary>
+    /// Wijzigt de naam en/of het instrument van een musicus. Zit hij al op een stoel, dan
+    /// blijft hij daar zitten; past het nieuwe instrument niet bij die stoel, dan volgt een melding.
+    /// </summary>
+    public void WijzigMusicus(MusicusViewModel musicus, string naam, Instrument instrument)
+    {
+        naam = naam.Trim();
+        if (naam.Length == 0 || (naam == musicus.Naam && instrument == musicus.Instrument))
+        {
+            return;
+        }
+
+        Onthoud($"{musicus.Naam} wijzigen");
+        var stand = Momentopname();
+        var model = stand.Musici.First(m => m.Id == musicus.Id);
+        (model.Naam, model.InstrumentId) = (naam, instrument.Id);
+        ZetOpScherm(stand);
+
+        var stoel = Stoelen.FirstOrDefault(s => s.Musicus?.Id == musicus.Id);
+        StatusMessage = stoel is not null && stoel.Instrument != instrument
+            ? $"Let op: {naam} ({instrument.Naam}) zit op een stoel voor {stoel.Instrument.Naam}."
+            : naam != musicus.Naam
+                ? $"\"{musicus.Naam}\" heet nu \"{naam}\"."
+                : $"{naam} speelt nu {instrument.Naam}.";
+    }
+
     private bool KanMusicusToevoegen() => !string.IsNullOrWhiteSpace(NieuweMusicusNaam) && NieuweMusicusInstrument is not null;
 
     [RelayCommand(CanExecute = nameof(KanMusicusToevoegen))]
@@ -135,21 +161,72 @@ public partial class MainWindowViewModel : ObservableObject
 
     private bool KanStoelToevoegen() => NieuweStoelInstrument is not null;
 
+    /// <summary>
+    /// Zet een nieuwe stoel bij de stoelen waar hij bij hoort, in dezelfde rij als dat kan;
+    /// de stoelen in die rij schuiven daarvoor zo nodig een stukje op.
+    /// </summary>
     [RelayCommand(CanExecute = nameof(KanStoelToevoegen))]
     private void StoelToevoegen()
     {
+        var instrument = NieuweStoelInstrument!;
+        var partij = NieuweStoelPartij.Trim();
+        var (buren, bij) = KiesBuren(instrument, partij);
+        var uitkomst = StoelPlek.Zoek(Stoelen.Select(s => (s.X, s.Y)).ToList(), buren);
+
         Onthoud("stoel toevoegen");
-        // Nieuwe stoelen komen linksboven op het podium; schuif ze een beetje op zodat
-        // meerdere nieuwe stoelen niet precies op elkaar liggen.
-        var verschuiving = Stoelen.Count % 8 * 12;
-        VoegStoelToe(new Stoel
+        for (var i = 0; i < Stoelen.Count; i++)
         {
-            InstrumentId = NieuweStoelInstrument!.Id,
-            Partij = NieuweStoelPartij.Trim(),
-            X = 60 + verschuiving,
-            Y = 60 + verschuiving,
-        });
+            (Stoelen[i].X, Stoelen[i].Y) = uitkomst.Stoelen[i];
+        }
+        var (x, y) = uitkomst.NieuweStoel;
+        VoegStoelToe(new Stoel { InstrumentId = instrument.Id, Partij = partij, X = x, Y = y });
         WerkPlaatsingBij();
+
+        var omschrijving = partij.Length == 0 ? instrument.Naam : $"{instrument.Naam} ({partij})";
+        StatusMessage = buren.Count == 0
+            ? $"Stoel voor {omschrijving} toegevoegd; sleep hem naar de juiste plek."
+            : $"Stoel voor {omschrijving} toegevoegd bij {bij}"
+              + (uitkomst.AantalVerschoven switch
+              {
+                  0 => ".",
+                  1 => "; 1 stoel is een stukje opgeschoven.",
+                  var n => $"; {n} stoelen zijn een stukje opgeschoven.",
+              });
+    }
+
+    /// <summary>
+    /// De stoelen waar een nieuwe stoel bij hoort: dezelfde partij van hetzelfde instrument,
+    /// anders hetzelfde instrument, anders dezelfde instrumentgroep. <c>Bij</c> beschrijft ze
+    /// voor de statusbalk.
+    /// </summary>
+    private (List<int> Buren, string Bij) KiesBuren(Instrument instrument, string partij)
+    {
+        List<int> Zoek(Func<StoelViewModel, bool> past) => Enumerable.Range(0, Stoelen.Count).Where(i => past(Stoelen[i])).ToList();
+
+        if (partij.Length > 0
+            && Zoek(s => s.Instrument == instrument && s.Partij.Equals(partij, StringComparison.OrdinalIgnoreCase)) is { Count: > 0 } zelfdePartij)
+        {
+            return (zelfdePartij, $"de andere stoelen voor {instrument.Naam} ({partij})");
+        }
+        if (Zoek(s => s.Instrument == instrument) is { Count: > 0 } zelfdeInstrument)
+        {
+            return (zelfdeInstrument, $"de andere stoelen voor {instrument.Naam}");
+        }
+        var groep = instrument.Groep switch
+        {
+            InstrumentGroep.Strijkers => "de strijkers",
+            InstrumentGroep.Houtblazers => "de houtblazers",
+            InstrumentGroep.Saxofoons => "de saxofoons",
+            InstrumentGroep.Koper => "het koper",
+            InstrumentGroep.Slagwerk => "het slagwerk",
+            InstrumentGroep.Ritmesectie => "de ritmesectie",
+            _ => null,
+        };
+        if (groep is not null && Zoek(s => s.Instrument.Groep == instrument.Groep) is { Count: > 0 } zelfdeGroep)
+        {
+            return (zelfdeGroep, groep);
+        }
+        return ([], "");
     }
 
     [RelayCommand]
@@ -300,6 +377,12 @@ public partial class MainWindowViewModel : ObservableObject
             await _opslag.OpslaanEigenInstrumentenAsync(Catalogus.Eigen);
         }
 
+        ZetOpScherm(opstelling);
+    }
+
+    /// <summary>Vervangt alles op het scherm (naam, musici en stoelen) door <paramref name="opstelling"/>.</summary>
+    private void ZetOpScherm(Opstelling opstelling)
+    {
         Musici.Clear();
         foreach (var musicus in opstelling.Musici)
         {
@@ -533,13 +616,7 @@ public partial class MainWindowViewModel : ObservableObject
 
         _geschiedenis.RemoveLast();
         var (actie, stand) = laatste.Value;
-        Musici.Clear();
-        foreach (var musicus in stand.Musici)
-        {
-            VoegMusicusToe(musicus);
-        }
-        ZetStoelen(stand.Stoelen);
-        OpstellingNaam = stand.Naam;
+        ZetOpScherm(stand);
         GeschiedenisGewijzigd();
         StatusMessage = $"Ongedaan gemaakt: {actie}.";
     }
