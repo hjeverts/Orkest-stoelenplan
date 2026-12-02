@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:OrchestraSeating.Desktop.ViewModels"
+        xmlns:models="using:OrchestraSeating.Shared.Models"
         xmlns:l="using:OrchestraSeating.Desktop.Localization"
         x:Class="OrchestraSeating.Desktop.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -88,7 +89,13 @@
                     <TextBlock Text="{l:Tr Musicians_Title}" FontWeight="SemiBold" FontSize="16" />
                     <TextBox Text="{Binding NewMusicianName}" Watermark="{l:Tr Musicians_NameWatermark}" />
                     <ComboBox ItemsSource="{Binding Instruments}" SelectedItem="{Binding NewMusicianInstrument}"
-                              HorizontalAlignment="Stretch" MaxDropDownHeight="400" />
+                              HorizontalAlignment="Stretch" MaxDropDownHeight="400">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Instrument">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <Button Content="{l:Tr Musicians_Add}" Command="{Binding AddMusicianCommand}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" IsDefault="True" />
                     <TextBlock Text="{l:Tr Musicians_Help}"
@@ -98,7 +105,13 @@
                 <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,12,0,0">
                     <TextBlock Text="{l:Tr Chairs_Title}" FontWeight="SemiBold" FontSize="16" />
                     <ComboBox ItemsSource="{Binding Instruments}" SelectedItem="{Binding NewChairInstrument}"
-                              HorizontalAlignment="Stretch" MaxDropDownHeight="400" />
+                              HorizontalAlignment="Stretch" MaxDropDownHeight="400">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Instrument">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <TextBox Text="{Binding NewChairPart}" Watermark="{l:Tr Chairs_PartWatermark}" />
                     <Button Content="{l:Tr Chairs_Add}" Command="{Binding AddChairCommand}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
@@ -120,7 +133,7 @@
                                         </ContextMenu>
                                     </Border.ContextMenu>
                                     <DockPanel>
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding InstrumentName}"
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Instrument.Name}"
                                                    FontSize="11" Foreground="#333" VerticalAlignment="Center" />
                                         <TextBlock Text="{Binding Name}" Foreground="Black"
                                                    TextTrimming="CharacterEllipsis" />

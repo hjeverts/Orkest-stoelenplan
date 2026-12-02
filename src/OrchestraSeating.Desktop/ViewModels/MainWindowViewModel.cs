@@ -160,11 +160,12 @@ public partial class MainWindowViewModel : ObservableObject
         {
             choice.Refresh();
         }
+        // The catalog first: chairs put their texts together from the instrument names.
+        Catalog.RefreshTexts();
         foreach (var chair in Chairs)
         {
             chair.RefreshTexts();
         }
-        Catalog.RefreshTexts();
 
         // An arrangement that still has the default name gets the default name of the new language.
         var newDefault = L.Get("Main_DefaultName");

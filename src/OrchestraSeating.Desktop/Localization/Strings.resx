@@ -568,4 +568,324 @@
     <value>Unknown ({0})</value>
     <comment>Instrument in a file that this computer does not know; {0} = its id</comment>
   </data>
+  <data name="Instrument_violin" xml:space="preserve">
+    <value>Violin</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_violin_Abbreviation" xml:space="preserve">
+    <value>Vn</value>
+    <comment>Short label on a chair for: Violin. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_viola" xml:space="preserve">
+    <value>Viola</value>
+    <comment>Instrument name. German: Viola, as in scores (not Bratsche).</comment>
+  </data>
+  <data name="Instrument_viola_Abbreviation" xml:space="preserve">
+    <value>Va</value>
+    <comment>Short label on a chair for: Viola. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_cello" xml:space="preserve">
+    <value>Cello</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_cello_Abbreviation" xml:space="preserve">
+    <value>Vc</value>
+    <comment>Short label on a chair for: Cello. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_double-bass" xml:space="preserve">
+    <value>Double bass</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_double-bass_Abbreviation" xml:space="preserve">
+    <value>Db</value>
+    <comment>Short label on a chair for: Double bass. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_piccolo" xml:space="preserve">
+    <value>Piccolo</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_piccolo_Abbreviation" xml:space="preserve">
+    <value>Picc</value>
+    <comment>Short label on a chair for: Piccolo. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_flute" xml:space="preserve">
+    <value>Flute</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_flute_Abbreviation" xml:space="preserve">
+    <value>Fl</value>
+    <comment>Short label on a chair for: Flute. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_oboe" xml:space="preserve">
+    <value>Oboe</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_oboe_Abbreviation" xml:space="preserve">
+    <value>Ob</value>
+    <comment>Short label on a chair for: Oboe. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_cor-anglais" xml:space="preserve">
+    <value>Cor anglais</value>
+    <comment>Instrument name. American English: English horn.</comment>
+  </data>
+  <data name="Instrument_cor-anglais_Abbreviation" xml:space="preserve">
+    <value>CA</value>
+    <comment>Short label on a chair for: Cor anglais. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_eb-clarinet" xml:space="preserve">
+    <value>Eb clarinet</value>
+    <comment>Instrument name. Eb = E flat.</comment>
+  </data>
+  <data name="Instrument_eb-clarinet_Abbreviation" xml:space="preserve">
+    <value>Eb cl</value>
+    <comment>Short label on a chair for: Eb clarinet. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_clarinet" xml:space="preserve">
+    <value>Clarinet</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_clarinet_Abbreviation" xml:space="preserve">
+    <value>Cl</value>
+    <comment>Short label on a chair for: Clarinet. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_alto-clarinet" xml:space="preserve">
+    <value>Alto clarinet</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_alto-clarinet_Abbreviation" xml:space="preserve">
+    <value>A.cl</value>
+    <comment>Short label on a chair for: Alto clarinet. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_bass-clarinet" xml:space="preserve">
+    <value>Bass clarinet</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_bass-clarinet_Abbreviation" xml:space="preserve">
+    <value>B.cl</value>
+    <comment>Short label on a chair for: Bass clarinet. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_bassoon" xml:space="preserve">
+    <value>Bassoon</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_bassoon_Abbreviation" xml:space="preserve">
+    <value>Bsn</value>
+    <comment>Short label on a chair for: Bassoon. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_contrabassoon" xml:space="preserve">
+    <value>Contrabassoon</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_contrabassoon_Abbreviation" xml:space="preserve">
+    <value>Cbsn</value>
+    <comment>Short label on a chair for: Contrabassoon. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_soprano-saxophone" xml:space="preserve">
+    <value>Soprano saxophone</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_soprano-saxophone_Abbreviation" xml:space="preserve">
+    <value>S.sax</value>
+    <comment>Short label on a chair for: Soprano saxophone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_alto-saxophone" xml:space="preserve">
+    <value>Alto saxophone</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_alto-saxophone_Abbreviation" xml:space="preserve">
+    <value>A.sax</value>
+    <comment>Short label on a chair for: Alto saxophone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_tenor-saxophone" xml:space="preserve">
+    <value>Tenor saxophone</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_tenor-saxophone_Abbreviation" xml:space="preserve">
+    <value>T.sax</value>
+    <comment>Short label on a chair for: Tenor saxophone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_baritone-saxophone" xml:space="preserve">
+    <value>Baritone saxophone</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_baritone-saxophone_Abbreviation" xml:space="preserve">
+    <value>B.sax</value>
+    <comment>Short label on a chair for: Baritone saxophone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_soprano-cornet" xml:space="preserve">
+    <value>Soprano cornet (Eb)</value>
+    <comment>Instrument name. Brass band.</comment>
+  </data>
+  <data name="Instrument_soprano-cornet_Abbreviation" xml:space="preserve">
+    <value>Sop</value>
+    <comment>Short label on a chair for: Soprano cornet (Eb). At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_cornet" xml:space="preserve">
+    <value>Cornet</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_cornet_Abbreviation" xml:space="preserve">
+    <value>Cnt</value>
+    <comment>Short label on a chair for: Cornet. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_trumpet" xml:space="preserve">
+    <value>Trumpet</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_trumpet_Abbreviation" xml:space="preserve">
+    <value>Tpt</value>
+    <comment>Short label on a chair for: Trumpet. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_flugelhorn" xml:space="preserve">
+    <value>Flugelhorn</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_flugelhorn_Abbreviation" xml:space="preserve">
+    <value>Flg</value>
+    <comment>Short label on a chair for: Flugelhorn. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_tenor-horn" xml:space="preserve">
+    <value>Tenor horn (Eb)</value>
+    <comment>Instrument name. The Eb horn of brass bands. German: Althorn; the German Tenorhorn is a different instrument.</comment>
+  </data>
+  <data name="Instrument_tenor-horn_Abbreviation" xml:space="preserve">
+    <value>T.hn</value>
+    <comment>Short label on a chair for: Tenor horn (Eb). At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_horn" xml:space="preserve">
+    <value>Horn</value>
+    <comment>Instrument name. French horn.</comment>
+  </data>
+  <data name="Instrument_horn_Abbreviation" xml:space="preserve">
+    <value>Hn</value>
+    <comment>Short label on a chair for: Horn. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_baritone" xml:space="preserve">
+    <value>Baritone</value>
+    <comment>Instrument name. Baritone horn, not the saxophone.</comment>
+  </data>
+  <data name="Instrument_baritone_Abbreviation" xml:space="preserve">
+    <value>Bar</value>
+    <comment>Short label on a chair for: Baritone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_euphonium" xml:space="preserve">
+    <value>Euphonium</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_euphonium_Abbreviation" xml:space="preserve">
+    <value>Euph</value>
+    <comment>Short label on a chair for: Euphonium. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_trombone" xml:space="preserve">
+    <value>Trombone</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_trombone_Abbreviation" xml:space="preserve">
+    <value>Tbn</value>
+    <comment>Short label on a chair for: Trombone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_bass-trombone" xml:space="preserve">
+    <value>Bass trombone</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_bass-trombone_Abbreviation" xml:space="preserve">
+    <value>B.tbn</value>
+    <comment>Short label on a chair for: Bass trombone. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_eb-bass" xml:space="preserve">
+    <value>Eb bass</value>
+    <comment>Instrument name. Eb tuba of brass and fanfare bands.</comment>
+  </data>
+  <data name="Instrument_eb-bass_Abbreviation" xml:space="preserve">
+    <value>Eb b</value>
+    <comment>Short label on a chair for: Eb bass. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_bb-bass" xml:space="preserve">
+    <value>Bb bass</value>
+    <comment>Instrument name. Bb tuba of brass and fanfare bands.</comment>
+  </data>
+  <data name="Instrument_bb-bass_Abbreviation" xml:space="preserve">
+    <value>Bb b</value>
+    <comment>Short label on a chair for: Bb bass. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_tuba" xml:space="preserve">
+    <value>Tuba</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_tuba_Abbreviation" xml:space="preserve">
+    <value>Tba</value>
+    <comment>Short label on a chair for: Tuba. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_timpani" xml:space="preserve">
+    <value>Timpani</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_timpani_Abbreviation" xml:space="preserve">
+    <value>Timp</value>
+    <comment>Short label on a chair for: Timpani. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_percussion" xml:space="preserve">
+    <value>Percussion</value>
+    <comment>Instrument name. Orchestral percussion, not the drum kit. German: Schlagwerk, never Schlagzeug.</comment>
+  </data>
+  <data name="Instrument_percussion_Abbreviation" xml:space="preserve">
+    <value>Perc</value>
+    <comment>Short label on a chair for: Percussion. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_mallets" xml:space="preserve">
+    <value>Mallets (xylophone, marimba, …)</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_mallets_Abbreviation" xml:space="preserve">
+    <value>Mal</value>
+    <comment>Short label on a chair for: Mallets (xylophone, marimba, …). At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_drum-kit" xml:space="preserve">
+    <value>Drum kit</value>
+    <comment>Instrument name. The drum kit of a big band. German: Schlagzeug, used only for the drum kit.</comment>
+  </data>
+  <data name="Instrument_drum-kit_Abbreviation" xml:space="preserve">
+    <value>Dr</value>
+    <comment>Short label on a chair for: Drum kit. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_piano" xml:space="preserve">
+    <value>Piano / keyboards</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_piano_Abbreviation" xml:space="preserve">
+    <value>Pno</value>
+    <comment>Short label on a chair for: Piano / keyboards. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_guitar" xml:space="preserve">
+    <value>Guitar</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_guitar_Abbreviation" xml:space="preserve">
+    <value>Gtr</value>
+    <comment>Short label on a chair for: Guitar. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_bass-guitar" xml:space="preserve">
+    <value>Bass guitar</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_bass-guitar_Abbreviation" xml:space="preserve">
+    <value>B.gtr</value>
+    <comment>Short label on a chair for: Bass guitar. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_harp" xml:space="preserve">
+    <value>Harp</value>
+    <comment>Instrument name</comment>
+  </data>
+  <data name="Instrument_harp_Abbreviation" xml:space="preserve">
+    <value>Hp</value>
+    <comment>Short label on a chair for: Harp. At most 5 characters, so it fits.</comment>
+  </data>
+  <data name="Instrument_vocals" xml:space="preserve">
+    <value>Vocals</value>
+    <comment>Instrument name. Singers.</comment>
+  </data>
+  <data name="Instrument_vocals_Abbreviation" xml:space="preserve">
+    <value>Voc</value>
+    <comment>Short label on a chair for: Vocals. At most 5 characters, so it fits.</comment>
+  </data>
 </root>

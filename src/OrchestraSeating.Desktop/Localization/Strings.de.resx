@@ -92,7 +92,7 @@
     <value>Stühle</value>
   </data>
   <data name="Chairs_PartWatermark" xml:space="preserve">
-    <value>Stimme (optional), z. B. 1, 2 oder Solo</value>
+    <value>Stimme (optional), z. B. 1 oder Solo</value>
   </data>
   <data name="Chairs_Add" xml:space="preserve">
     <value>Stuhl hinzufügen</value>
@@ -465,5 +465,245 @@
   </data>
   <data name="Instrument_Unknown" xml:space="preserve">
     <value>Unbekannt ({0})</value>
+  </data>
+  <data name="Instrument_violin" xml:space="preserve">
+    <value>Violine</value>
+  </data>
+  <data name="Instrument_violin_Abbreviation" xml:space="preserve">
+    <value>Vl</value>
+  </data>
+  <data name="Instrument_viola" xml:space="preserve">
+    <value>Viola</value>
+  </data>
+  <data name="Instrument_viola_Abbreviation" xml:space="preserve">
+    <value>Va</value>
+  </data>
+  <data name="Instrument_cello" xml:space="preserve">
+    <value>Cello</value>
+  </data>
+  <data name="Instrument_cello_Abbreviation" xml:space="preserve">
+    <value>Vc</value>
+  </data>
+  <data name="Instrument_double-bass" xml:space="preserve">
+    <value>Kontrabass</value>
+  </data>
+  <data name="Instrument_double-bass_Abbreviation" xml:space="preserve">
+    <value>Kb</value>
+  </data>
+  <data name="Instrument_piccolo" xml:space="preserve">
+    <value>Piccoloflöte</value>
+  </data>
+  <data name="Instrument_piccolo_Abbreviation" xml:space="preserve">
+    <value>Picc</value>
+  </data>
+  <data name="Instrument_flute" xml:space="preserve">
+    <value>Flöte</value>
+  </data>
+  <data name="Instrument_flute_Abbreviation" xml:space="preserve">
+    <value>Fl</value>
+  </data>
+  <data name="Instrument_oboe" xml:space="preserve">
+    <value>Oboe</value>
+  </data>
+  <data name="Instrument_oboe_Abbreviation" xml:space="preserve">
+    <value>Ob</value>
+  </data>
+  <data name="Instrument_cor-anglais" xml:space="preserve">
+    <value>Englischhorn</value>
+  </data>
+  <data name="Instrument_cor-anglais_Abbreviation" xml:space="preserve">
+    <value>Eh</value>
+  </data>
+  <data name="Instrument_eb-clarinet" xml:space="preserve">
+    <value>Es-Klarinette</value>
+  </data>
+  <data name="Instrument_eb-clarinet_Abbreviation" xml:space="preserve">
+    <value>Es-Kl</value>
+  </data>
+  <data name="Instrument_clarinet" xml:space="preserve">
+    <value>Klarinette</value>
+  </data>
+  <data name="Instrument_clarinet_Abbreviation" xml:space="preserve">
+    <value>Kl</value>
+  </data>
+  <data name="Instrument_alto-clarinet" xml:space="preserve">
+    <value>Altklarinette</value>
+  </data>
+  <data name="Instrument_alto-clarinet_Abbreviation" xml:space="preserve">
+    <value>Akl</value>
+  </data>
+  <data name="Instrument_bass-clarinet" xml:space="preserve">
+    <value>Bassklarinette</value>
+  </data>
+  <data name="Instrument_bass-clarinet_Abbreviation" xml:space="preserve">
+    <value>Bkl</value>
+  </data>
+  <data name="Instrument_bassoon" xml:space="preserve">
+    <value>Fagott</value>
+  </data>
+  <data name="Instrument_bassoon_Abbreviation" xml:space="preserve">
+    <value>Fg</value>
+  </data>
+  <data name="Instrument_contrabassoon" xml:space="preserve">
+    <value>Kontrafagott</value>
+  </data>
+  <data name="Instrument_contrabassoon_Abbreviation" xml:space="preserve">
+    <value>Kfg</value>
+  </data>
+  <data name="Instrument_soprano-saxophone" xml:space="preserve">
+    <value>Sopransaxophon</value>
+  </data>
+  <data name="Instrument_soprano-saxophone_Abbreviation" xml:space="preserve">
+    <value>S.sax</value>
+  </data>
+  <data name="Instrument_alto-saxophone" xml:space="preserve">
+    <value>Altsaxophon</value>
+  </data>
+  <data name="Instrument_alto-saxophone_Abbreviation" xml:space="preserve">
+    <value>A.sax</value>
+  </data>
+  <data name="Instrument_tenor-saxophone" xml:space="preserve">
+    <value>Tenorsaxophon</value>
+  </data>
+  <data name="Instrument_tenor-saxophone_Abbreviation" xml:space="preserve">
+    <value>T.sax</value>
+  </data>
+  <data name="Instrument_baritone-saxophone" xml:space="preserve">
+    <value>Baritonsaxophon</value>
+  </data>
+  <data name="Instrument_baritone-saxophone_Abbreviation" xml:space="preserve">
+    <value>B.sax</value>
+  </data>
+  <data name="Instrument_soprano-cornet" xml:space="preserve">
+    <value>Soprankornett (Es)</value>
+  </data>
+  <data name="Instrument_soprano-cornet_Abbreviation" xml:space="preserve">
+    <value>Sop</value>
+  </data>
+  <data name="Instrument_cornet" xml:space="preserve">
+    <value>Kornett</value>
+  </data>
+  <data name="Instrument_cornet_Abbreviation" xml:space="preserve">
+    <value>Kor</value>
+  </data>
+  <data name="Instrument_trumpet" xml:space="preserve">
+    <value>Trompete</value>
+  </data>
+  <data name="Instrument_trumpet_Abbreviation" xml:space="preserve">
+    <value>Trp</value>
+  </data>
+  <data name="Instrument_flugelhorn" xml:space="preserve">
+    <value>Flügelhorn</value>
+  </data>
+  <data name="Instrument_flugelhorn_Abbreviation" xml:space="preserve">
+    <value>Flh</value>
+  </data>
+  <data name="Instrument_tenor-horn" xml:space="preserve">
+    <value>Althorn (Es)</value>
+  </data>
+  <data name="Instrument_tenor-horn_Abbreviation" xml:space="preserve">
+    <value>Ahn</value>
+  </data>
+  <data name="Instrument_horn" xml:space="preserve">
+    <value>Horn</value>
+  </data>
+  <data name="Instrument_horn_Abbreviation" xml:space="preserve">
+    <value>Hr</value>
+  </data>
+  <data name="Instrument_baritone" xml:space="preserve">
+    <value>Bariton</value>
+  </data>
+  <data name="Instrument_baritone_Abbreviation" xml:space="preserve">
+    <value>Bar</value>
+  </data>
+  <data name="Instrument_euphonium" xml:space="preserve">
+    <value>Euphonium</value>
+  </data>
+  <data name="Instrument_euphonium_Abbreviation" xml:space="preserve">
+    <value>Euph</value>
+  </data>
+  <data name="Instrument_trombone" xml:space="preserve">
+    <value>Posaune</value>
+  </data>
+  <data name="Instrument_trombone_Abbreviation" xml:space="preserve">
+    <value>Pos</value>
+  </data>
+  <data name="Instrument_bass-trombone" xml:space="preserve">
+    <value>Bassposaune</value>
+  </data>
+  <data name="Instrument_bass-trombone_Abbreviation" xml:space="preserve">
+    <value>Bpos</value>
+  </data>
+  <data name="Instrument_eb-bass" xml:space="preserve">
+    <value>Es-Bass</value>
+  </data>
+  <data name="Instrument_eb-bass_Abbreviation" xml:space="preserve">
+    <value>Es-B</value>
+  </data>
+  <data name="Instrument_bb-bass" xml:space="preserve">
+    <value>B-Bass</value>
+  </data>
+  <data name="Instrument_bb-bass_Abbreviation" xml:space="preserve">
+    <value>B-B</value>
+  </data>
+  <data name="Instrument_tuba" xml:space="preserve">
+    <value>Tuba</value>
+  </data>
+  <data name="Instrument_tuba_Abbreviation" xml:space="preserve">
+    <value>Tb</value>
+  </data>
+  <data name="Instrument_timpani" xml:space="preserve">
+    <value>Pauken</value>
+  </data>
+  <data name="Instrument_timpani_Abbreviation" xml:space="preserve">
+    <value>Pk</value>
+  </data>
+  <data name="Instrument_percussion" xml:space="preserve">
+    <value>Schlagwerk</value>
+  </data>
+  <data name="Instrument_percussion_Abbreviation" xml:space="preserve">
+    <value>Schlw</value>
+  </data>
+  <data name="Instrument_mallets" xml:space="preserve">
+    <value>Stabspiele (Xylophon, Marimba, …)</value>
+  </data>
+  <data name="Instrument_mallets_Abbreviation" xml:space="preserve">
+    <value>Stab</value>
+  </data>
+  <data name="Instrument_drum-kit" xml:space="preserve">
+    <value>Schlagzeug</value>
+  </data>
+  <data name="Instrument_drum-kit_Abbreviation" xml:space="preserve">
+    <value>Schlz</value>
+  </data>
+  <data name="Instrument_piano" xml:space="preserve">
+    <value>Klavier / Keyboard</value>
+  </data>
+  <data name="Instrument_piano_Abbreviation" xml:space="preserve">
+    <value>Klav</value>
+  </data>
+  <data name="Instrument_guitar" xml:space="preserve">
+    <value>Gitarre</value>
+  </data>
+  <data name="Instrument_guitar_Abbreviation" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="Instrument_bass-guitar" xml:space="preserve">
+    <value>E-Bass</value>
+  </data>
+  <data name="Instrument_bass-guitar_Abbreviation" xml:space="preserve">
+    <value>E-B</value>
+  </data>
+  <data name="Instrument_harp" xml:space="preserve">
+    <value>Harfe</value>
+  </data>
+  <data name="Instrument_harp_Abbreviation" xml:space="preserve">
+    <value>Hf</value>
+  </data>
+  <data name="Instrument_vocals" xml:space="preserve">
+    <value>Gesang</value>
+  </data>
+  <data name="Instrument_vocals_Abbreviation" xml:space="preserve">
+    <value>Ges</value>
   </data>
 </root>

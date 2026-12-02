@@ -6,7 +6,9 @@ namespace OrchestraSeating.Desktop.Services;
 
 /// <summary>
 /// All instruments that can be chosen in the app: the standard instruments plus the custom
-/// instruments, sorted by group. Pickers bind directly to <see cref="All"/>.
+/// instruments, sorted by group. Pickers bind directly to <see cref="All"/>. The standard
+/// instruments are copies with the name and abbreviation in the chosen language; custom
+/// instruments keep the name the user gave them.
 /// </summary>
 public sealed class InstrumentCatalog
 {
@@ -14,7 +16,7 @@ public sealed class InstrumentCatalog
     // per id, so chairs and musicians with the same unknown instrument belong together.
     private readonly Dictionary<string, Instrument> _unknown = [];
 
-    public ObservableCollection<Instrument> All { get; } = new(StandardInstruments.All);
+    public ObservableCollection<Instrument> All { get; } = new(StandardInstruments.All.Select(Translated));
 
     public IReadOnlyList<Instrument> Custom => All.Where(IsCustom).ToList();
 
@@ -37,13 +39,30 @@ public sealed class InstrumentCatalog
 
     public bool Exists(string id) => All.Any(i => i.Id == id);
 
-    /// <summary>After a language switch: names that the catalog made up itself follow the new language.</summary>
+    /// <summary>After a language switch: standard instruments and unknown ones get their texts in the new language.</summary>
     public void RefreshTexts()
     {
+        foreach (var instrument in All.Where(i => !IsCustom(i)))
+        {
+            Translate(instrument);
+        }
         foreach (var (id, unknown) in _unknown)
         {
             unknown.Name = L.Format("Instrument_Unknown", id);
         }
+    }
+
+    private static Instrument Translated(Instrument standard)
+    {
+        var copy = new Instrument { Id = standard.Id, Group = standard.Group, Color = standard.Color };
+        Translate(copy);
+        return copy;
+    }
+
+    private static void Translate(Instrument instrument)
+    {
+        instrument.Name = L.Get($"Instrument_{instrument.Id}");
+        instrument.Abbreviation = L.Get($"Instrument_{instrument.Id}_Abbreviation");
     }
 
     /// <summary>Position in the catalog, to sort musicians in instrument order.</summary>
