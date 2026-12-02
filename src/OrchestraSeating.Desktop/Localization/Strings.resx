@@ -578,7 +578,7 @@
   </data>
   <data name="Instrument_viola" xml:space="preserve">
     <value>Viola</value>
-    <comment>Instrument name. German: also called Viola.</comment>
+    <comment>Instrument name. German: Viola, as in scores (not Bratsche).</comment>
   </data>
   <data name="Instrument_viola_Abbreviation" xml:space="preserve">
     <value>Va</value>
@@ -826,7 +826,7 @@
   </data>
   <data name="Instrument_percussion" xml:space="preserve">
     <value>Percussion</value>
-    <comment>Instrument name. Orchestral percussion, not the drum kit.</comment>
+    <comment>Instrument name. Orchestral percussion, not the drum kit. German: Schlagwerk, never Schlagzeug.</comment>
   </data>
   <data name="Instrument_percussion_Abbreviation" xml:space="preserve">
     <value>Perc</value>
@@ -842,7 +842,7 @@
   </data>
   <data name="Instrument_drum-kit" xml:space="preserve">
     <value>Drum kit</value>
-    <comment>Instrument name. The drum kit of a big band.</comment>
+    <comment>Instrument name. The drum kit of a big band. German: Schlagzeug, used only for the drum kit.</comment>
   </data>
   <data name="Instrument_drum-kit_Abbreviation" xml:space="preserve">
     <value>Dr</value>

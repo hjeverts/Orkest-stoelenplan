@@ -473,10 +473,10 @@
     <value>Vl</value>
   </data>
   <data name="Instrument_viola" xml:space="preserve">
-    <value>Bratsche</value>
+    <value>Viola</value>
   </data>
   <data name="Instrument_viola_Abbreviation" xml:space="preserve">
-    <value>Br</value>
+    <value>Va</value>
   </data>
   <data name="Instrument_cello" xml:space="preserve">
     <value>Cello</value>
