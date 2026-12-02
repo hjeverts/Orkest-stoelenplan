@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="11.2.1" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
@@ -20,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\OrchestraSeating.Shared\OrchestraSeating.Shared.csproj" />
+    <ProjectReference Include="..\..\src\OrchestraSeating.Desktop\OrchestraSeating.Desktop.csproj" />
   </ItemGroup>
 
   <ItemGroup>

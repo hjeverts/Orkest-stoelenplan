@@ -1,6 +1,7 @@
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Desktop.Services;
 using OrchestraSeating.Shared.Models;
 
@@ -57,8 +58,15 @@ public partial class ChairViewModel : ObservableObject
     private string Description => Part.Length == 0 ? Instrument.Name : $"{Instrument.Name} ({Part})";
 
     public string ToolTip => Musician is null
-        ? $"{Description} – leeg"
+        ? L.Format("Chair_ToolTipEmpty", Description)
         : $"{Musician.Name} – {Description}";
+
+    /// <summary>After a language switch: the texts above are put together again.</summary>
+    public void RefreshTexts()
+    {
+        OnPropertyChanged(nameof(Label));
+        OnPropertyChanged(nameof(ToolTip));
+    }
 
     public Chair ToModel() => new()
     {

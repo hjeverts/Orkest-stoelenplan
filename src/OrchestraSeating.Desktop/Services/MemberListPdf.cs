@@ -1,3 +1,4 @@
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Desktop.ViewModels;
 using SkiaSharp;
 
@@ -32,7 +33,7 @@ public static class MemberListPdf
         using var buffer = new MemoryStream();
         var metadata = new SKDocumentPdfMetadata
         {
-            Title = $"Ledenlijst {title}".Trim(),
+            Title = L.Format("MemberList_Title", title).Trim(),
             Creator = "Orkest stoelenplan",
             Creation = DateTime.Now,
         };
@@ -51,8 +52,10 @@ public static class MemberListPdf
         var charWidth = Width("M", textFont);
         var maxChars = (int)((PageWidth - 2 * Margin) / charWidth);
         var numberWidth = Math.Max(2, entries.Count.ToString().Length);
-        var partWidth = Math.Max("Stem".Length, entries.Select(r => r.Part.Length).DefaultIfEmpty().Max());
-        var instrumentWidth = Math.Max("Instrument".Length, entries.Select(r => r.Instrument.Name.Length).DefaultIfEmpty().Max());
+        var partHeader = L.Get("MemberList_Part");
+        var instrumentHeader = L.Get("Common_Instrument");
+        var partWidth = Math.Max(partHeader.Length, entries.Select(r => r.Part.Length).DefaultIfEmpty().Max());
+        var instrumentWidth = Math.Max(instrumentHeader.Length, entries.Select(r => r.Instrument.Name.Length).DefaultIfEmpty().Max());
         var fixedWidth = numberWidth + partWidth + 3 * ColumnGap.Length;
         instrumentWidth = Math.Min(instrumentWidth, MaxInstrumentWidth);
         var nameWidth = maxChars - fixedWidth - instrumentWidth;
@@ -61,12 +64,12 @@ public static class MemberListPdf
             (number.PadLeft(numberWidth) + ColumnGap + Fit(instrument, instrumentWidth) + ColumnGap
              + Fit(part, partWidth) + ColumnGap + Fit(name, nameWidth)).TrimEnd();
 
-        var header = Line("#", "Instrument", "Stem", "Naam");
+        var header = Line("#", instrumentHeader, partHeader, L.Get("Common_Name"));
         var tableTop = Margin + TitleSize + 24;
         var tableBottom = PageHeight - Margin - FooterSize - 12;
         var linesPerPage = Math.Max(1, (int)((tableBottom - tableTop) / LineHeight) - 1);
         var pages = Math.Max(1, (entries.Count + linesPerPage - 1) / linesPerPage);
-        var date = DateTime.Now.ToString("d-M-yyyy");
+        var date = DateTime.Now.ToString(L.Get("DateFormat"), Localizer.Instance.Culture);
 
         using (var document = SKDocument.CreatePdf(buffer, metadata))
         {
@@ -94,12 +97,12 @@ public static class MemberListPdf
 
                 if (entries.Count == 0)
                 {
-                    canvas.DrawText("Er zijn nog geen musici toegevoegd.", Margin, y + LineHeight, textFont, grey);
+                    canvas.DrawText(L.Get("MemberList_Empty"), Margin, y + LineHeight, textFont, grey);
                 }
 
-                var footer = $"{entries.Count} musici · {date}";
+                var footer = L.Format("MemberList_Footer", entries.Count, date);
                 canvas.DrawText(footer, Margin, PageHeight - Margin, footerFont, grey);
-                var pageText = $"Pagina {page + 1} van {pages}";
+                var pageText = L.Format("MemberList_Page", page + 1, pages);
                 canvas.DrawText(pageText, PageWidth - Margin - Width(pageText, footerFont),
                     PageHeight - Margin, footerFont, grey);
 

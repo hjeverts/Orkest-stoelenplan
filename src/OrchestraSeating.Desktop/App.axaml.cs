@@ -1,6 +1,8 @@
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Desktop.Services;
 using OrchestraSeating.Desktop.ViewModels;
 using OrchestraSeating.Desktop.Views;
@@ -16,6 +18,13 @@ public partial class App : Application
     /// </summary>
     private const string ApiUrlVariable = "ORKEST_STOELENPLAN_API_URL";
 
+    /// <summary>
+    /// Local data and settings. The folder keeps the product name, so existing data is found
+    /// after the projects were renamed.
+    /// </summary>
+    private static readonly string DataFolder = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Orkest.Stoelenplan");
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -25,8 +34,17 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            // The language: chosen earlier, otherwise the system language if the app has it.
+            var settingsPath = Path.Combine(DataFolder, AppSettings.FileName);
+            var settings = AppSettings.Load(settingsPath);
+            Localizer.Instance.SetLanguage(Localizer.ChooseStartLanguage(settings.Language, CultureInfo.CurrentUICulture));
+
             var store = CreateStore();
-            var viewModel = new MainWindowViewModel(store);
+            var viewModel = new MainWindowViewModel(store, language =>
+            {
+                settings.Language = language;
+                settings.Save(settingsPath);
+            });
             desktop.MainWindow = new MainWindow
             {
                 DataContext = viewModel,
@@ -49,10 +67,6 @@ public partial class App : Application
             return new ApiStore(new HttpClient { BaseAddress = new Uri(apiUrl.TrimEnd('/') + "/") });
         }
 
-        // The data folder keeps the product name, so existing data is found after the rename.
-        var folder = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Orkest.Stoelenplan");
-        return new JsonFileStore(folder);
+        return new JsonFileStore(DataFolder);
     }
 }

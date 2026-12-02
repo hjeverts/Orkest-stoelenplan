@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Desktop.Services;
 using OrchestraSeating.Shared.Models;
 using OrchestraSeating.Shared.Storage;
@@ -43,11 +44,14 @@ public partial class ManageInstrumentsViewModel : ObservableObject
         _store = store;
         _isInUse = isInUse;
         _color = ColorOptions[0];
+        _group = Groups[^1];
+        _statusMessage = L.Get("ManageInstruments_Intro");
         RefreshRows();
     }
 
     public ObservableCollection<InstrumentRow> Rows { get; } = [];
-    public IReadOnlyList<InstrumentGroup> Groups { get; } = Enum.GetValues<InstrumentGroup>();
+    public IReadOnlyList<InstrumentGroupChoice> Groups { get; } =
+        Enum.GetValues<InstrumentGroup>().Select(g => new InstrumentGroupChoice(g)).ToList();
     public IReadOnlyList<ColorOption> ColorOptions { get; } = InstrumentBrushes.Palette.Select(h => new ColorOption(h)).ToList();
 
     [ObservableProperty]
@@ -57,14 +61,15 @@ public partial class ManageInstrumentsViewModel : ObservableObject
     [ObservableProperty]
     private string _abbreviation = "";
 
+    /// <summary>Group of the new instrument; "Other" to start with (the last group).</summary>
     [ObservableProperty]
-    private InstrumentGroup _group = InstrumentGroup.Other;
+    private InstrumentGroupChoice _group;
 
     [ObservableProperty]
     private ColorOption _color;
 
     [ObservableProperty]
-    private string _statusMessage = "Standaardinstrumenten kunnen niet verwijderd worden; eigen instrumenten wel.";
+    private string _statusMessage;
 
     private bool CanAdd() => !string.IsNullOrWhiteSpace(Name);
 
@@ -74,7 +79,7 @@ public partial class ManageInstrumentsViewModel : ObservableObject
         var name = Name.Trim();
         if (_catalog.All.Any(i => string.Equals(i.Name, name, StringComparison.CurrentCultureIgnoreCase)))
         {
-            StatusMessage = $"Er bestaat al een instrument \"{name}\".";
+            StatusMessage = L.Format("ManageInstruments_Exists", name);
             return;
         }
 
@@ -84,7 +89,7 @@ public partial class ManageInstrumentsViewModel : ObservableObject
             Id = StandardInstruments.CustomIdPrefix + Guid.NewGuid().ToString("N")[..12],
             Name = name,
             Abbreviation = abbreviation.Length > 0 ? abbreviation : name[..Math.Min(4, name.Length)],
-            Group = Group,
+            Group = Group.Value,
             Color = Color.Hex,
         };
 
@@ -95,7 +100,7 @@ public partial class ManageInstrumentsViewModel : ObservableObject
         Color = ColorOptions[(ColorOptions.ToList().IndexOf(Color) + 1) % ColorOptions.Count];
 
         StatusMessage = await SaveAsync()
-            ? $"\"{instrument.Name}\" toegevoegd."
+            ? L.Format("ManageInstruments_Added", instrument.Name)
             : StatusMessage;
     }
 
@@ -103,14 +108,14 @@ public partial class ManageInstrumentsViewModel : ObservableObject
     {
         if (_isInUse(row.Instrument))
         {
-            StatusMessage = $"\"{row.Name}\" wordt nog gebruikt door een stoel of musicus in deze opstelling.";
+            StatusMessage = L.Format("ManageInstruments_InUse", row.Name);
             return;
         }
 
         _catalog.Remove(row.Instrument);
         RefreshRows();
         StatusMessage = await SaveAsync()
-            ? $"\"{row.Name}\" verwijderd."
+            ? L.Format("ManageInstruments_Removed", row.Name)
             : StatusMessage;
     }
 
@@ -123,7 +128,7 @@ public partial class ManageInstrumentsViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Opslaan van de instrumenten mislukt: {ex.Message}";
+            StatusMessage = L.Format("ManageInstruments_SaveFailed", ex.Message);
             return false;
         }
     }

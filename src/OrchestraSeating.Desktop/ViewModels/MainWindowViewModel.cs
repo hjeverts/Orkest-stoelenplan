@@ -3,37 +3,51 @@ using System.ComponentModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Desktop.Services;
 using OrchestraSeating.Shared.Models;
 using OrchestraSeating.Shared.Storage;
 
 namespace OrchestraSeating.Desktop.ViewModels;
 
-// User-facing texts in this file are still Dutch; they move to the translation files when the
-// app becomes multilingual.
 public partial class MainWindowViewModel : ObservableObject
 {
-    private static readonly StringComparer NameComparer =
-        StringComparer.Create(CultureInfo.GetCultureInfo("nl-NL"), ignoreCase: true);
+    /// <summary>Names in the alphabetical order of the chosen language.</summary>
+    private static StringComparer NameComparer => StringComparer.Create(Localizer.Instance.Culture, ignoreCase: true);
 
     /// <summary>Parts with numbers in numeric order ("2" before "10"), no part first.</summary>
-    private static readonly StringComparer PartComparer =
-        StringComparer.Create(CultureInfo.GetCultureInfo("nl-NL"), CompareOptions.IgnoreCase | CompareOptions.NumericOrdering);
+    private static StringComparer PartComparer =>
+        StringComparer.Create(Localizer.Instance.Culture, CompareOptions.IgnoreCase | CompareOptions.NumericOrdering);
 
     /// <summary>How many actions "Undo" can take back.</summary>
     private const int MaxUndo = 10;
 
     private readonly IArrangementStore _store;
 
-    /// <summary>The state from before each action, the latest action last.</summary>
-    private readonly LinkedList<(string Action, Arrangement State)> _history = new();
+    private readonly Action<string>? _languageChosen;
 
-    public MainWindowViewModel(IArrangementStore store)
+    /// <summary>
+    /// The state from before each action, the latest action last. The description is a
+    /// function, so the Undo tooltip follows a language switch.
+    /// </summary>
+    private readonly LinkedList<(Func<string> Action, Arrangement State)> _history = new();
+
+    /// <summary>The name a new arrangement gets, in the language it was made in.</summary>
+    private string _defaultName = L.Get("Main_DefaultName");
+
+    /// <param name="languageChosen">Called with the language code when the user picks a language, to remember it.</param>
+    public MainWindowViewModel(IArrangementStore store, Action<string>? languageChosen = null)
     {
         _store = store;
+        _languageChosen = languageChosen;
+        OrchestraTypes = Enum.GetValues<OrchestraType>().Select(t => new OrchestraTypeChoice(t)).ToList();
+        _selectedOrchestraTypeChoice = OrchestraTypes[0];
+        _arrangementName = _defaultName;
+        _statusMessage = L.Get("Main_Welcome");
         _newMusicianInstrument = Catalog.All[0];
         _newChairInstrument = Catalog.All[0];
         SetChairs(StandardArrangements.Create(SelectedOrchestraType));
+        Localizer.Instance.LanguageChanged += (_, _) => OnLanguageChanged();
     }
 
     public InstrumentCatalog Catalog { get; } = new();
@@ -41,13 +55,36 @@ public partial class MainWindowViewModel : ObservableObject
     public ObservableCollection<ChairViewModel> Chairs { get; } = [];
     public ObservableCollection<MusicianViewModel> Musicians { get; } = [];
     public ObservableCollection<string> SavedArrangements { get; } = [];
-    public IReadOnlyList<OrchestraType> OrchestraTypes { get; } = Enum.GetValues<OrchestraType>();
+    public IReadOnlyList<OrchestraTypeChoice> OrchestraTypes { get; }
 
     [ObservableProperty]
-    private OrchestraType _selectedOrchestraType = OrchestraType.SymphonyOrchestra;
+    private OrchestraTypeChoice _selectedOrchestraTypeChoice;
+
+    public OrchestraType SelectedOrchestraType
+    {
+        get => SelectedOrchestraTypeChoice.Value;
+        set => SelectedOrchestraTypeChoice = OrchestraTypes.First(c => c.Value == value);
+    }
+
+    public IReadOnlyList<LanguageOption> Languages => Localizer.Languages;
+
+    /// <summary>The language of the app; choosing one switches at once and is remembered.</summary>
+    public LanguageOption? SelectedLanguage
+    {
+        get => Localizer.Find(Localizer.Instance.Language);
+        set
+        {
+            if (value is null || value.Code == Localizer.Instance.Language)
+            {
+                return;
+            }
+            Localizer.Instance.SetLanguage(value.Code);
+            _languageChosen?.Invoke(value.Code);
+        }
+    }
 
     [ObservableProperty]
-    private string _arrangementName = "Nieuwe opstelling";
+    private string _arrangementName;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(OpenCommand))]
@@ -69,7 +106,7 @@ public partial class MainWindowViewModel : ObservableObject
     private string _newChairPart = "";
 
     [ObservableProperty]
-    private string _statusMessage = "Voeg musici toe en sleep ze naar een stoel. Stoelen zelf kun je ook verslepen.";
+    private string _statusMessage;
 
     [ObservableProperty]
     private string _seatingSummary = "";
@@ -95,27 +132,53 @@ public partial class MainWindowViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Kon opgeslagen gegevens niet ophalen: {Describe(ex)}";
+            StatusMessage = L.Format("Main_LoadFailed", Describe(ex));
         }
         UpdateSeating();
 
         if (migration is { Migrated: true })
         {
             StatusMessage = migration.Failed.Count == 0
-                ? $"Je opgeslagen gegevens zijn omgezet naar het nieuwe bestandsformaat. Een reservekopie staat in {migration.BackupFolder}."
-                : $"Je opgeslagen gegevens zijn omgezet naar het nieuwe bestandsformaat, behalve {string.Join(", ", migration.Failed)}: "
-                  + $"die konden niet gelezen worden en staan alleen in de reservekopie in {migration.BackupFolder}.";
+                ? L.Format("Migration_Done", migration.BackupFolder)
+                : L.Format("Migration_Partly", string.Join(", ", migration.Failed), migration.BackupFolder);
         }
     }
 
     /// <summary>A readable explanation of an error for the status bar.</summary>
     private static string Describe(Exception ex) => ex switch
     {
-        InvalidArrangementNameException name => $"\"{name.Name}\" kan niet als naam voor een opstelling gebruikt worden.",
-        SeatingFileException { Error: SeatingFileError.TooNew } => "het bestand is gemaakt met een nieuwere versie van Orkest stoelenplan; werk de app bij.",
-        SeatingFileException => "het bestand is geen geldig stoelenplan.",
+        InvalidArrangementNameException name => L.Format("Error_InvalidName", name.Name),
+        SeatingFileException { Error: SeatingFileError.TooNew } => L.Get("Error_FileTooNew"),
+        SeatingFileException => L.Get("Error_FileInvalid"),
         _ => ex.Message,
     };
+
+    /// <summary>Puts every text that code has put together into the new language.</summary>
+    private void OnLanguageChanged()
+    {
+        foreach (var choice in OrchestraTypes)
+        {
+            choice.Refresh();
+        }
+        foreach (var chair in Chairs)
+        {
+            chair.RefreshTexts();
+        }
+        Catalog.RefreshTexts();
+
+        // An arrangement that still has the default name gets the default name of the new language.
+        var newDefault = L.Get("Main_DefaultName");
+        if (ArrangementName == _defaultName)
+        {
+            ArrangementName = newDefault;
+        }
+        _defaultName = newDefault;
+
+        OnPropertyChanged(nameof(UndoToolTip));
+        OnPropertyChanged(nameof(SelectedLanguage));
+        UpdateSeating();
+        StatusMessage = L.Get("Language_Changed");
+    }
 
     public ManageInstrumentsViewModel CreateManageInstruments()
         => new(Catalog, _store, IsInUse);
@@ -134,7 +197,8 @@ public partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        Remember($"{musician.Name} plaatsen");
+        var name = musician.Name;
+        Remember(() => L.Format("Action_Seat", name));
         foreach (var other in Chairs.Where(c => c.Musician == musician && c != chair))
         {
             other.Musician = null;
@@ -143,7 +207,7 @@ public partial class MainWindowViewModel : ObservableObject
 
         if (musician.Instrument != chair.Instrument)
         {
-            StatusMessage = $"Let op: {musician.Name} ({musician.InstrumentName}) zit nu op een stoel voor {chair.Instrument.Name}.";
+            StatusMessage = L.Format("Seat_WrongInstrument", musician.Name, musician.InstrumentName, chair.Instrument.Name);
         }
     }
 
@@ -161,7 +225,8 @@ public partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        Remember($"{musician.Name} wijzigen");
+        var oldName = musician.Name;
+        Remember(() => L.Format("Action_EditMusician", oldName));
         var state = Snapshot();
         var model = state.Musicians.First(m => m.Id == musician.Id);
         (model.Name, model.InstrumentId) = (name, instrument.Id);
@@ -169,10 +234,10 @@ public partial class MainWindowViewModel : ObservableObject
 
         var chair = Chairs.FirstOrDefault(c => c.Musician?.Id == musician.Id);
         StatusMessage = chair is not null && chair.Instrument != instrument
-            ? $"Let op: {name} ({instrument.Name}) zit op een stoel voor {chair.Instrument.Name}."
+            ? L.Format("EditMusician_WrongInstrument", name, instrument.Name, chair.Instrument.Name)
             : name != musician.Name
-                ? $"\"{musician.Name}\" heet nu \"{name}\"."
-                : $"{name} speelt nu {instrument.Name}.";
+                ? L.Format("EditMusician_Renamed", musician.Name, name)
+                : L.Format("EditMusician_NewInstrument", name, instrument.Name);
     }
 
     private bool CanAddMusician() => !string.IsNullOrWhiteSpace(NewMusicianName) && NewMusicianInstrument is not null;
@@ -180,7 +245,8 @@ public partial class MainWindowViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanAddMusician))]
     private void AddMusician()
     {
-        Remember($"{NewMusicianName.Trim()} toevoegen");
+        var name = NewMusicianName.Trim();
+        Remember(() => L.Format("Action_AddMusician", name));
         InsertMusician(new Musician { Name = NewMusicianName.Trim(), InstrumentId = NewMusicianInstrument!.Id });
         NewMusicianName = "";
         UpdateSeating();
@@ -200,7 +266,7 @@ public partial class MainWindowViewModel : ObservableObject
         var (neighbours, nextTo) = ChooseNeighbours(instrument, part);
         var result = ChairPlacement.Find(Chairs.Select(c => (c.X, c.Y)).ToList(), neighbours);
 
-        Remember("stoel toevoegen");
+        Remember(() => L.Get("Action_AddChair"));
         for (var i = 0; i < Chairs.Count; i++)
         {
             (Chairs[i].X, Chairs[i].Y) = result.Chairs[i];
@@ -211,14 +277,13 @@ public partial class MainWindowViewModel : ObservableObject
 
         var description = part.Length == 0 ? instrument.Name : $"{instrument.Name} ({part})";
         StatusMessage = neighbours.Count == 0
-            ? $"Stoel voor {description} toegevoegd; sleep hem naar de juiste plek."
-            : $"Stoel voor {description} toegevoegd bij {nextTo}"
-              + (result.ShiftedCount switch
-              {
-                  0 => ".",
-                  1 => "; 1 stoel is een stukje opgeschoven.",
-                  var n => $"; {n} stoelen zijn een stukje opgeschoven.",
-              });
+            ? L.Format("AddChair_Done", description)
+            : result.ShiftedCount switch
+            {
+                0 => L.Format("AddChair_DoneNextTo", description, nextTo),
+                1 => L.Format("AddChair_DoneNextToShiftedOne", description, nextTo),
+                var n => L.Format("AddChair_DoneNextToShifted", description, nextTo, n),
+            };
     }
 
     /// <summary>
@@ -233,22 +298,14 @@ public partial class MainWindowViewModel : ObservableObject
         if (part.Length > 0
             && Find(c => c.Instrument == instrument && c.Part.Equals(part, StringComparison.OrdinalIgnoreCase)) is { Count: > 0 } samePart)
         {
-            return (samePart, $"de andere stoelen voor {instrument.Name} ({part})");
+            return (samePart, L.Format("NextTo_SamePart", instrument.Name, part));
         }
         if (Find(c => c.Instrument == instrument) is { Count: > 0 } sameInstrument)
         {
-            return (sameInstrument, $"de andere stoelen voor {instrument.Name}");
+            return (sameInstrument, L.Format("NextTo_SameInstrument", instrument.Name));
         }
-        var group = instrument.Group switch
-        {
-            InstrumentGroup.Strings => "de strijkers",
-            InstrumentGroup.Woodwinds => "de houtblazers",
-            InstrumentGroup.Saxophones => "de saxofoons",
-            InstrumentGroup.Brass => "het koper",
-            InstrumentGroup.Percussion => "het slagwerk",
-            InstrumentGroup.RhythmSection => "de ritmesectie",
-            _ => null,
-        };
+        // "Other" is a collection of unrelated instruments, not a section to sit next to.
+        var group = instrument.Group == InstrumentGroup.Other ? null : L.Get($"NextTo_{instrument.Group}");
         if (group is not null && Find(c => c.Instrument.Group == instrument.Group) is { Count: > 0 } sameGroup)
         {
             return (sameGroup, group);
@@ -259,9 +316,9 @@ public partial class MainWindowViewModel : ObservableObject
     [RelayCommand]
     private void StandardArrangement()
     {
-        Remember("standaardopstelling");
+        Remember(() => L.Get("Action_StandardArrangement"));
         SetChairs(StandardArrangements.Create(SelectedOrchestraType));
-        StatusMessage = $"Standaardopstelling voor een {DisplayNames.Of(SelectedOrchestraType).ToLowerInvariant()} neergezet; alle stoelen zijn weer leeg.";
+        StatusMessage = L.Format("StandardArrangement_Done", DisplayNames.InSentence(SelectedOrchestraType));
     }
 
     /// <summary>
@@ -296,12 +353,12 @@ public partial class MainWindowViewModel : ObservableObject
 
         if (seated > 0)
         {
-            Remember("automatisch indelen", state);
+            Remember(() => L.Get("Action_AutoSeat"), state);
         }
 
         StatusMessage = noChair.Count == 0
-            ? "Iedereen is ingedeeld."
-            : $"Geen vrije stoel voor het eigen instrument van: {string.Join(", ", noChair)}.";
+            ? L.Get("AutoSeat_Done")
+            : L.Format("AutoSeat_NoChair", string.Join(", ", noChair));
     }
 
     /// <summary>
@@ -311,13 +368,13 @@ public partial class MainWindowViewModel : ObservableObject
     [RelayCommand]
     private void AlignChairs()
     {
-        Remember("stoelen uitlijnen");
+        Remember(() => L.Get("Action_AlignChairs"));
         var aligned = ChairAlignment.Align(Chairs.Select(c => (c.X, c.Y)).ToList());
         for (var i = 0; i < Chairs.Count; i++)
         {
             (Chairs[i].X, Chairs[i].Y) = aligned[i];
         }
-        StatusMessage = "Stoelen uitgelijnd. Niet tevreden? Gebruik Ongedaan maken.";
+        StatusMessage = L.Get("AlignChairs_Done");
     }
 
     /// <summary>
@@ -355,11 +412,11 @@ public partial class MainWindowViewModel : ObservableObject
             await _store.SaveAsync(arrangement);
             await RefreshSavedAsync();
             SelectedArrangement = arrangement.Name;
-            StatusMessage = $"Opstelling \"{arrangement.Name}\" opgeslagen.";
+            StatusMessage = L.Format("Save_Done", arrangement.Name);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Opslaan mislukt: {Describe(ex)}";
+            StatusMessage = L.Format("Save_Failed", Describe(ex));
         }
     }
 
@@ -377,17 +434,18 @@ public partial class MainWindowViewModel : ObservableObject
         {
             if (await _store.LoadAsync(name) is not { } arrangement)
             {
-                StatusMessage = $"Opstelling \"{name}\" bestaat niet (meer).";
+                StatusMessage = L.Format("Open_NotFound", name);
                 return;
             }
 
-            Remember($"\"{arrangement.Name}\" openen");
+            var openedName = arrangement.Name;
+            Remember(() => L.Format("Action_Open", openedName));
             await ShowWithInstrumentsAsync(arrangement);
-            StatusMessage = $"Opstelling \"{arrangement.Name}\" geopend.";
+            StatusMessage = L.Format("Open_Done", arrangement.Name);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Openen mislukt: {Describe(ex)}";
+            StatusMessage = L.Format("Open_Failed", Describe(ex));
         }
     }
 
@@ -428,11 +486,11 @@ public partial class MainWindowViewModel : ObservableObject
             {
                 await writer.WriteAsync(SeatingFile.Write(CurrentArrangement()));
             }
-            StatusMessage = $"Opstelling geëxporteerd naar \"{fileName}\".";
+            StatusMessage = L.Format("Export_Done", fileName);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Exporteren mislukt: {ex.Message}";
+            StatusMessage = L.Format("Export_Failed", ex.Message);
         }
     }
 
@@ -448,7 +506,7 @@ public partial class MainWindowViewModel : ObservableObject
             var contents = await SeatingFile.ReadAsync(source);
             if (contents.Arrangement is not { } arrangement || (arrangement.Chairs.Count == 0 && arrangement.Musicians.Count == 0))
             {
-                StatusMessage = $"\"{fileName}\" bevat geen opstelling.";
+                StatusMessage = L.Format("Import_NoArrangement", fileName);
                 return null;
             }
 
@@ -459,17 +517,17 @@ public partial class MainWindowViewModel : ObservableObject
         }
         catch (SeatingFileException ex) when (ex.Error == SeatingFileError.TooNew)
         {
-            StatusMessage = $"\"{fileName}\" is gemaakt met een nieuwere versie van Orkest stoelenplan; werk de app bij.";
+            StatusMessage = L.Format("Import_TooNew", fileName);
             return null;
         }
         catch (SeatingFileException)
         {
-            StatusMessage = $"\"{fileName}\" is geen geldig stoelenplan-bestand.";
+            StatusMessage = L.Format("Import_Invalid", fileName);
             return null;
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Importeren mislukt: {Describe(ex)}";
+            StatusMessage = L.Format("Import_Failed", Describe(ex));
             return null;
         }
     }
@@ -493,15 +551,16 @@ public partial class MainWindowViewModel : ObservableObject
         try
         {
             await _store.SaveAsync(arrangement);
-            Remember($"\"{arrangement.Name}\" importeren");
+            var importedName = arrangement.Name;
+            Remember(() => L.Format("Action_Import", importedName));
             await ShowWithInstrumentsAsync(arrangement);
             await RefreshSavedAsync();
             SelectedArrangement = arrangement.Name;
-            StatusMessage = $"Opstelling \"{arrangement.Name}\" geïmporteerd.";
+            StatusMessage = L.Format("Import_Done", arrangement.Name);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Importeren mislukt: {Describe(ex)}";
+            StatusMessage = L.Format("Import_Failed", Describe(ex));
         }
     }
 
@@ -539,13 +598,14 @@ public partial class MainWindowViewModel : ObservableObject
 
     private void ClearChair(ChairViewModel chair)
     {
-        Remember($"stoel leegmaken ({chair.Musician?.Name})");
+        var name = chair.Musician?.Name;
+        Remember(() => L.Format("Action_ClearChair", name));
         chair.Musician = null;
     }
 
     private void RemoveChair(ChairViewModel chair)
     {
-        Remember("stoel verwijderen");
+        Remember(() => L.Get("Action_RemoveChair"));
         chair.PropertyChanged -= OnChairPropertyChanged;
         Chairs.Remove(chair);
         UpdateSeating();
@@ -589,7 +649,8 @@ public partial class MainWindowViewModel : ObservableObject
 
     private void RemoveMusician(MusicianViewModel musician)
     {
-        Remember($"{musician.Name} verwijderen");
+        var name = musician.Name;
+        Remember(() => L.Format("Action_RemoveMusician", name));
         foreach (var chair in Chairs.Where(c => c.Musician == musician))
         {
             chair.Musician = null;
@@ -612,9 +673,9 @@ public partial class MainWindowViewModel : ObservableObject
     /// Keeps the current state just before an action, so "Undo" can go back to it. Only the
     /// last <see cref="MaxUndo"/> actions are remembered.
     /// </summary>
-    private void Remember(string action) => Remember(action, Snapshot());
+    private void Remember(Func<string> action) => Remember(action, Snapshot());
 
-    private void Remember(string action, Arrangement state)
+    private void Remember(Func<string> action, Arrangement state)
     {
         _history.AddLast((action, state));
         if (_history.Count > MaxUndo)
@@ -633,14 +694,14 @@ public partial class MainWindowViewModel : ObservableObject
         var state = Snapshot();
         var model = state.Chairs.First(c => c.Id == chair.Id);
         (model.X, model.Y) = (fromX, fromY);
-        Remember("stoel verplaatsen", state);
+        Remember(() => L.Get("Action_MoveChair"), state);
     }
 
     public bool CanUndo => _history.Count > 0;
 
     public string UndoToolTip => _history.Last is { } last
-        ? $"Maak ongedaan: {last.Value.Action} (Ctrl+Z)"
-        : "Er is niets om ongedaan te maken";
+        ? L.Format("Undo_ToolTip", last.Value.Action())
+        : L.Get("Undo_Nothing");
 
     [RelayCommand(CanExecute = nameof(CanUndo))]
     private void Undo()
@@ -654,7 +715,7 @@ public partial class MainWindowViewModel : ObservableObject
         var (action, state) = last.Value;
         Show(state);
         HistoryChanged();
-        StatusMessage = $"Ongedaan gemaakt: {action}.";
+        StatusMessage = L.Format("Undo_Done", action());
     }
 
     private void HistoryChanged()
@@ -680,7 +741,6 @@ public partial class MainWindowViewModel : ObservableObject
         }
 
         var occupied = Chairs.Count(c => c.Musician is not null);
-        SeatingSummary =
-            $"{seated.Count} van {Musicians.Count} musici geplaatst · {occupied} van {Chairs.Count} stoelen bezet";
+        SeatingSummary = L.Format("Main_Summary", seated.Count, Musicians.Count, occupied, Chairs.Count);
     }
 }

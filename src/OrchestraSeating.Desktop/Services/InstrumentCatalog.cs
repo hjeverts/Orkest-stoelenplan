@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Shared.Models;
 
 namespace OrchestraSeating.Desktop.Services;
@@ -28,13 +29,22 @@ public sealed class InstrumentCatalog
 
         if (!_unknown.TryGetValue(id, out var unknown))
         {
-            unknown = new Instrument { Id = id, Name = $"Onbekend ({id})", Abbreviation = "?" };
+            unknown = new Instrument { Id = id, Name = L.Format("Instrument_Unknown", id), Abbreviation = "?" };
             _unknown[id] = unknown;
         }
         return unknown;
     }
 
     public bool Exists(string id) => All.Any(i => i.Id == id);
+
+    /// <summary>After a language switch: names that the catalog made up itself follow the new language.</summary>
+    public void RefreshTexts()
+    {
+        foreach (var (id, unknown) in _unknown)
+        {
+            unknown.Name = L.Format("Instrument_Unknown", id);
+        }
+    }
 
     /// <summary>Position in the catalog, to sort musicians in instrument order.</summary>
     public int SortOrder(Instrument instrument)

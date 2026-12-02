@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:OrchestraSeating.Desktop.ViewModels"
-        xmlns:views="using:OrchestraSeating.Desktop.Views"
+        xmlns:l="using:OrchestraSeating.Desktop.Localization"
         x:Class="OrchestraSeating.Desktop.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="Orkest stoelenplan"
@@ -23,41 +23,50 @@
         <Border DockPanel.Dock="Top" Padding="12,8"
                 BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
             <WrapPanel Orientation="Horizontal">
-                <TextBlock Text="Naam:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBlock Text="{l:Tr Toolbar_Name}" VerticalAlignment="Center" Margin="0,0,6,0" />
                 <TextBox Text="{Binding ArrangementName}" Width="220" />
-                <Button Content="Opslaan" Command="{Binding SaveCommand}" Margin="6,0,20,0" />
+                <Button Content="{l:Tr Toolbar_Save}" Command="{Binding SaveCommand}" Margin="6,0,20,0" />
 
                 <ComboBox ItemsSource="{Binding SavedArrangements}"
                           SelectedItem="{Binding SelectedArrangement}"
-                          PlaceholderText="Opgeslagen opstelling…" Width="220" />
-                <Button Content="Openen" Command="{Binding OpenCommand}" Margin="6,0,20,0" />
+                          PlaceholderText="{l:Tr Toolbar_SavedPlaceholder}" Width="220" />
+                <Button Content="{l:Tr Toolbar_Open}" Command="{Binding OpenCommand}" Margin="6,0,20,0" />
 
-                <Button Content="Exporteren…" Click="Export_Click" Margin="0,0,6,0"
-                        ToolTip.Tip="Bewaar deze opstelling als bestand om te delen" />
-                <Button Content="Importeren…" Click="Import_Click" Margin="0,0,6,0"
-                        ToolTip.Tip="Voeg een gedeelde opstelling uit een bestand toe" />
-                <Button Content="PDF…" Click="ExportPdf_Click" Margin="0,0,6,0"
-                        ToolTip.Tip="Bewaar het stoelenplan als PDF, om te printen of te versturen" />
-                <Button Content="Ledenlijst…" Click="ExportMemberList_Click" Margin="0,0,20,0"
-                        ToolTip.Tip="Bewaar de lijst van musici (op instrument, stem en naam) als PDF" />
+                <Button Content="{l:Tr Toolbar_Export}" Click="Export_Click" Margin="0,0,6,0"
+                        ToolTip.Tip="{l:Tr Toolbar_ExportTip}" />
+                <Button Content="{l:Tr Toolbar_Import}" Click="Import_Click" Margin="0,0,6,0"
+                        ToolTip.Tip="{l:Tr Toolbar_ImportTip}" />
+                <Button Content="{l:Tr Toolbar_Pdf}" Click="ExportPdf_Click" Margin="0,0,6,0"
+                        ToolTip.Tip="{l:Tr Toolbar_PdfTip}" />
+                <Button Content="{l:Tr Toolbar_MemberList}" Click="ExportMemberList_Click" Margin="0,0,20,0"
+                        ToolTip.Tip="{l:Tr Toolbar_MemberListTip}" />
 
-                <ComboBox ItemsSource="{Binding OrchestraTypes}" SelectedItem="{Binding SelectedOrchestraType}"
-                          Width="170" ToolTip.Tip="Soort orkest voor de standaardopstelling">
+                <ComboBox ItemsSource="{Binding OrchestraTypes}" SelectedItem="{Binding SelectedOrchestraTypeChoice}"
+                          MinWidth="170" ToolTip.Tip="{l:Tr Toolbar_OrchestraTypeTip}">
                     <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={x:Static views:DisplayNameConverter.Instance}}" />
+                        <DataTemplate x:DataType="vm:OrchestraTypeChoice">
+                            <TextBlock Text="{Binding Name}" />
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <Button Content="Standaardopstelling" Command="{Binding StandardArrangementCommand}" Margin="6,0,20,0" />
+                <Button Content="{l:Tr Toolbar_StandardArrangement}" Command="{Binding StandardArrangementCommand}" Margin="6,0,20,0" />
 
-                <Button Content="↶ Ongedaan maken" Command="{Binding UndoCommand}" Margin="0,0,20,0"
+                <Button Content="{l:Tr Toolbar_Undo}" Command="{Binding UndoCommand}" Margin="0,0,20,0"
                         ToolTip.Tip="{Binding UndoToolTip}" ToolTip.ShowOnDisabled="True" />
 
-                <Button Content="Automatisch indelen" Command="{Binding AutoSeatCommand}" Margin="0,0,6,0" />
-                <Button Content="Stoelen uitlijnen" Command="{Binding AlignChairsCommand}" Margin="0,0,6,0"
-                        ToolTip.Tip="Zet de stoelen per rij netjes op gelijke afstand, zonder de volgorde te veranderen" />
-                <Button Content="Instrumenten beheren…" Click="ManageInstruments_Click" />
+                <Button Content="{l:Tr Toolbar_AutoSeat}" Command="{Binding AutoSeatCommand}" Margin="0,0,6,0" />
+                <Button Content="{l:Tr Toolbar_AlignChairs}" Command="{Binding AlignChairsCommand}" Margin="0,0,6,0"
+                        ToolTip.Tip="{l:Tr Toolbar_AlignChairsTip}" />
+                <Button Content="{l:Tr Toolbar_ManageInstruments}" Click="ManageInstruments_Click" Margin="0,0,20,0" />
+
+                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                          ToolTip.Tip="{l:Tr Toolbar_LanguageTip}" MinWidth="120">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="l:LanguageOption">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
             </WrapPanel>
         </Border>
 
@@ -76,24 +85,24 @@
                 BorderThickness="0,0,1,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Spacing="6">
-                    <TextBlock Text="Musici" FontWeight="SemiBold" FontSize="16" />
-                    <TextBox Text="{Binding NewMusicianName}" Watermark="Naam" />
+                    <TextBlock Text="{l:Tr Musicians_Title}" FontWeight="SemiBold" FontSize="16" />
+                    <TextBox Text="{Binding NewMusicianName}" Watermark="{l:Tr Musicians_NameWatermark}" />
                     <ComboBox ItemsSource="{Binding Instruments}" SelectedItem="{Binding NewMusicianInstrument}"
                               HorizontalAlignment="Stretch" MaxDropDownHeight="400" />
-                    <Button Content="Musicus toevoegen" Command="{Binding AddMusicianCommand}"
+                    <Button Content="{l:Tr Musicians_Add}" Command="{Binding AddMusicianCommand}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" IsDefault="True" />
-                    <TextBlock Text="Sleep een naam naar een stoel. Dubbelklik om naam of instrument te wijzigen, rechtsklik om te verwijderen."
+                    <TextBlock Text="{l:Tr Musicians_Help}"
                                TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,12,0,0">
-                    <TextBlock Text="Stoelen" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="{l:Tr Chairs_Title}" FontWeight="SemiBold" FontSize="16" />
                     <ComboBox ItemsSource="{Binding Instruments}" SelectedItem="{Binding NewChairInstrument}"
                               HorizontalAlignment="Stretch" MaxDropDownHeight="400" />
-                    <TextBox Text="{Binding NewChairPart}" Watermark="Partij (optioneel), bv. 1, 2 of Solo" />
-                    <Button Content="Stoel toevoegen" Command="{Binding AddChairCommand}"
+                    <TextBox Text="{Binding NewChairPart}" Watermark="{l:Tr Chairs_PartWatermark}" />
+                    <Button Content="{l:Tr Chairs_Add}" Command="{Binding AddChairCommand}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-                    <TextBlock Text="Sleep stoelen om ze te verplaatsen. Rechtsklik op een stoel om hem leeg te maken of te verwijderen."
+                    <TextBlock Text="{l:Tr Chairs_Help}"
                                TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
                 </StackPanel>
 
@@ -106,8 +115,8 @@
                                         Cursor="Hand" PointerPressed="Musician_PointerPressed">
                                     <Border.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Header="Wijzigen…" Click="EditMusician_Click" />
-                                            <MenuItem Header="Verwijderen" Command="{Binding RemoveCommand}" />
+                                            <MenuItem Header="{l:Tr Musicians_Edit}" Click="EditMusician_Click" />
+                                            <MenuItem Header="{l:Tr Common_Remove}" Command="{Binding RemoveCommand}" />
                                         </ContextMenu>
                                     </Border.ContextMenu>
                                     <DockPanel>
@@ -132,9 +141,9 @@
                     <Ellipse Canvas.Left="570" Canvas.Top="610" Width="60" Height="60"
                              Fill="#3A3A3A" />
                     <TextBlock Canvas.Left="570" Canvas.Top="628" Width="60" TextAlignment="Center"
-                               Text="Dirigent" Foreground="White" FontSize="11" />
+                               Text="{l:Tr Stage_Conductor}" Foreground="White" FontSize="11" />
                     <TextBlock Canvas.Left="0" Canvas.Top="676" Width="1200" TextAlignment="Center"
-                               Text="▼ publiek ▼" Foreground="#8A8070" FontSize="12" />
+                               Text="{l:Tr Stage_Audience}" Foreground="#8A8070" FontSize="12" />
                 </Canvas>
 
                 <ItemsControl ItemsSource="{Binding Chairs}">
@@ -159,8 +168,8 @@
                                     PointerReleased="Chair_PointerReleased">
                                 <Border.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="Stoel leegmaken" Command="{Binding ClearCommand}" />
-                                        <MenuItem Header="Stoel verwijderen" Command="{Binding RemoveCommand}" />
+                                        <MenuItem Header="{l:Tr Chair_Clear}" Command="{Binding ClearCommand}" />
+                                        <MenuItem Header="{l:Tr Chair_Remove}" Command="{Binding RemoveCommand}" />
                                     </ContextMenu>
                                 </Border.ContextMenu>
                                 <StackPanel VerticalAlignment="Center" Margin="4,0">

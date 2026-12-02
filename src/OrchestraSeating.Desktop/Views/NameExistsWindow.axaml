@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:OrchestraSeating.Desktop.Localization"
         x:Class="OrchestraSeating.Desktop.Views.NameExistsWindow"
-        Title="Opstelling bestaat al"
+        Title="{l:Tr NameExists_Title}"
         Icon="/Assets/icon.png"
         Width="460" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner">
@@ -9,8 +10,8 @@
     <StackPanel Margin="16" Spacing="16">
         <TextBlock x:Name="Question" TextWrapping="Wrap" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-            <Button Content="Annuleren" Click="Cancel_Click" IsCancel="True" />
-            <Button Content="Overschrijven" Click="Overwrite_Click" />
+            <Button Content="{l:Tr Common_Cancel}" Click="Cancel_Click" IsCancel="True" />
+            <Button Content="{l:Tr NameExists_Overwrite}" Click="Overwrite_Click" />
             <Button x:Name="NewNameButton" Click="NewName_Click" IsDefault="True" />
         </StackPanel>
     </StackPanel>
