@@ -11,6 +11,7 @@
     <AssemblyName>OrkestStoelenplan</AssemblyName>
     <RootNamespace>Orkest.Stoelenplan.Desktop</RootNamespace>
     <Version>1.1.0</Version>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,6 +23,10 @@
     <!-- Pin transitive dependency to a patched version (Avalonia 11.2.1 pulls a vulnerable 0.20.0, see GHSA-xrw6-gwf8-vvr9). -->
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\icon.png" />
   </ItemGroup>
 
   <ItemGroup>

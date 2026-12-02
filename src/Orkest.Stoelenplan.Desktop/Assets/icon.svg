@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Orkest stoelenplan</title>
+  <defs><clipPath id="vlak"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath></defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#F4EFE6"/>
+  <g clip-path="url(#vlak)">
+    <rect x="0" y="214" width="256" height="42" fill="#3A3A3A"/>
+  </g>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#000" stroke-opacity=".12"/>
+  <g stroke="#000" stroke-opacity=".28" stroke-width="2">
+    <circle cx="83.8" cy="171.2" r="13" fill="#E06B6B"/>
+    <circle cx="101.5" cy="150.0" r="13" fill="#E06B6B"/>
+    <circle cx="128.0" cy="142.0" r="13" fill="#EBAE55"/>
+    <circle cx="154.5" cy="150.0" r="13" fill="#A97CCB"/>
+    <circle cx="172.2" cy="171.2" r="13" fill="#A97CCB"/>
+    <circle cx="48.6" cy="159.5" r="12.5" fill="#5DB577"/>
+    <circle cx="66.9" cy="131.0" r="12.5" fill="#5DB577"/>
+    <circle cx="94.8" cy="111.8" r="12.5" fill="#5DB577"/>
+    <circle cx="128.0" cy="105.0" r="12.5" fill="#3FA89A"/>
+    <circle cx="161.2" cy="111.8" r="12.5" fill="#5E95D8"/>
+    <circle cx="189.1" cy="131.0" r="12.5" fill="#5E95D8"/>
+    <circle cx="207.4" cy="159.5" r="12.5" fill="#5E95D8"/>
+    <circle cx="28.5" cy="122.9" r="12" fill="#F0C340"/>
+    <circle cx="55.2" cy="94.6" r="12" fill="#F0C340"/>
+    <circle cx="89.6" cy="76.3" r="12" fill="#E8A13A"/>
+    <circle cx="128.0" cy="70.0" r="12" fill="#E8A13A"/>
+    <circle cx="166.4" cy="76.3" r="12" fill="#E8A13A"/>
+    <circle cx="200.8" cy="94.6" r="12" fill="#D9823F"/>
+    <circle cx="227.5" cy="122.9" r="12" fill="#D9823F"/>
+  </g>
+  <rect x="113" y="196" width="30" height="9" rx="2" fill="#3A3A3A"/>
+  <circle cx="128" cy="182" r="11" fill="#3A3A3A"/>
+</svg>

@@ -4,6 +4,7 @@
         x:Class="Orkest.Stoelenplan.Desktop.Views.InstrumentenWindow"
         x:DataType="vm:InstrumentenBeheerViewModel"
         Title="Instrumenten beheren"
+        Icon="/Assets/icon.png"
         Width="640" Height="680" MinWidth="520" MinHeight="400"
         WindowStartupLocation="CenterOwner">
 

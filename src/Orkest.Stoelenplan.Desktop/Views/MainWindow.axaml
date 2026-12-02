@@ -4,6 +4,7 @@
         x:Class="Orkest.Stoelenplan.Desktop.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="Orkest stoelenplan"
+        Icon="/Assets/icon.png"
         Width="1400" Height="850" MinWidth="900" MinHeight="600">
 
     <Window.KeyBindings>
