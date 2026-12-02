@@ -182,17 +182,22 @@ iets, dan:
 Onder Wayland (standaard op o.a. Fedora, Ubuntu en openSUSE met GNOME of KDE) draait de
 app via XWayland; dat is op die systemen standaard aanwezig.
 
-Om de app in het startmenu te krijgen, zet je het bestand bijvoorbeeld in
-`~/.local/bin/` en maak je `~/.local/share/applications/orkest-stoelenplan.desktop` aan:
+#### Installeren met menu-item en icoon
 
-```ini
-[Desktop Entry]
-Type=Application
-Name=Orkest stoelenplan
-Exec=/home/<gebruiker>/.local/bin/OrkestStoelenplan
-Terminal=false
-Categories=Office;
+`scripts/install-linux.sh` installeert de app voor de huidige gebruiker (zonder root):
+het programma als `~/.local/bin/orkest-stoelenplan`, een menu-item en het icoon. Daarna
+vinden app-launchers (rofi, wofi, fuzzel, walker, het startmenu van KDE/GNOME/XFCE) de app
+onder "Orkest stoelenplan", en start `orkest-stoelenplan` hem vanuit de terminal.
+
+```bash
+scripts/install-linux.sh                                       # bouwen en installeren (.NET SDK nodig)
+scripts/install-linux.sh OrkestStoelenplan-1.1.0-linux-x64     # een gedownloade release installeren
+scripts/install-linux.sh --schaal=1.5                          # met eigen schaalfactor (zie Hyprland hieronder)
+scripts/install-linux.sh --verwijder                           # weer verwijderen
 ```
+
+Opnieuw uitvoeren werkt de installatie bij. Je opstellingen in
+`~/.local/share/Orkest.Stoelenplan/` blijven altijd staan, ook bij `--verwijder`.
 
 ### macOS
 
@@ -232,7 +237,7 @@ dotnet publish src/Orkest.Stoelenplan.Desktop -c Release -r linux-x64 \
   -p:DebugType=none \
   -o publish/linux-x64-lokaal
 
-install -Dm755 publish/linux-x64-lokaal/OrkestStoelenplan ~/.local/bin/OrkestStoelenplan
+scripts/install-linux.sh publish/linux-x64-lokaal/OrkestStoelenplan
 ```
 
 Draai je CachyOS op ARM, gebruik dan `-r linux-arm64`.
@@ -267,20 +272,14 @@ Draai je CachyOS op ARM, gebruik dan `-r linux-arm64`.
    }
    ```
 
-   En start de app met de bijbehorende schaalfactor, bijvoorbeeld via
-   `~/.local/share/applications/orkest-stoelenplan.desktop` (verschijnt dan ook in
-   launchers als wofi, rofi of fuzzel):
+   En installeer de app met de bijbehorende schaalfactor; het menu-item start hem dan
+   met `AVALONIA_GLOBAL_SCALE_FACTOR=1.5`:
 
-   ```ini
-   [Desktop Entry]
-   Type=Application
-   Name=Orkest stoelenplan
-   Exec=env AVALONIA_GLOBAL_SCALE_FACTOR=1.5 /home/<gebruiker>/.local/bin/OrkestStoelenplan
-   Terminal=false
-   Categories=Office;
+   ```bash
+   scripts/install-linux.sh --schaal=1.5
    ```
 
-   Zonder fractionele schaling is `force_zero_scaling` en de `env`-variabele niet nodig.
+   Zonder fractionele schaling is `force_zero_scaling` en `--schaal` niet nodig.
 
 Onder **XFCE** (X11) zijn geen extra stappen nodig.
 
