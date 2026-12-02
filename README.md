@@ -88,6 +88,21 @@ De tests draai je met:
 dotnet test
 ```
 
+Ze controleren onder meer:
+
+- het bestandsformaat: oude bestanden omzetten, de gegevensmap overzetten en `--convert`;
+- de opstellingen: elke standaardopstelling, **Stoelen uitlijnen** en een nieuwe stoel bij
+  zijn sectie houden alle stoelen op het podium en zonder overlap;
+- de bediening: musici wijzigen, stoelen toevoegen, automatisch indelen, ongedaan maken,
+  opslaan en openen, exporteren en importeren;
+- de talen: de vertaalbestanden kloppen met de code en met elkaar, en wisselen van taal werkt
+  direct in het open venster;
+- de schermen: elk venster wordt in elke taal echt opgebouwd (zonder het op het scherm te
+  tonen) en nergens valt tekst weg; beide PDF's worden in elke taal gemaakt.
+
+`scripts/screenshots.sh` maakt op dezelfde manier schermafbeeldingen van het hoofdvenster in
+elke taal in `docs/screenshots/`, met een verzonnen demo-orkest, plus de PDF's om na te kijken.
+
 ## Vereisten
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download) (of nieuwer) om te bouwen.

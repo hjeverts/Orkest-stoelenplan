@@ -50,16 +50,24 @@
         <DockPanel Margin="0,16,0,0">
             <TextBlock DockPanel.Dock="Top" Text="{l:Tr ManageInstruments_All}" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,6" />
             <ScrollViewer>
-                <ItemsControl ItemsSource="{Binding Rows}">
+                <!-- Shared size scope: the group column is as wide as the longest group name, in any language. -->
+                <ItemsControl ItemsSource="{Binding Rows}" Grid.IsSharedSizeScope="True">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:InstrumentRow">
-                            <Grid ColumnDefinitions="28,*,70,110,90" Margin="0,2">
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="70" />
+                                    <ColumnDefinition Width="Auto" MinWidth="110" SharedSizeGroup="Group" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
                                 <Border Background="{Binding Color}" Width="18" Height="18" CornerRadius="9"
                                         BorderBrush="#55000000" BorderThickness="1" HorizontalAlignment="Left" />
                                 <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock Grid.Column="2" Text="{Binding Abbreviation}" VerticalAlignment="Center" Opacity="0.7" />
-                                <TextBlock Grid.Column="3" Text="{Binding Group}" VerticalAlignment="Center" Opacity="0.7" />
+                                <TextBlock Grid.Column="3" Text="{Binding Group}" VerticalAlignment="Center" Opacity="0.7" Margin="0,0,10,0" />
                                 <Button Grid.Column="4" Content="{l:Tr Common_Remove}" Command="{Binding RemoveCommand}"
                                         IsVisible="{Binding IsCustom}" Padding="8,2" FontSize="12" />
                                 <TextBlock Grid.Column="4" Text="{l:Tr ManageInstruments_Standard}" IsVisible="{Binding !IsCustom}"

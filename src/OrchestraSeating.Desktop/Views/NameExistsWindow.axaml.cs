@@ -22,7 +22,8 @@ public partial class NameExistsWindow : Window
     {
         InitializeComponent();
         Question.Text = L.Format("NameExists_Question", name, newName);
-        NewNameButton.Content = L.Format("NameExists_SaveAs", newName);
+        NewNameText.Text = L.Format("NameExists_SaveAs", newName);
+        ToolTip.SetTip(NewNameButton, NewNameText.Text);
     }
 
     private void Cancel_Click(object? sender, RoutedEventArgs e) => Close(NameExistsChoice.Cancel);

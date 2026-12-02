@@ -65,6 +65,12 @@ if ! $dry_run; then
 fi
 echo "Version $version, tag $tag$($dry_run && echo ' (dry run: nothing will be published)')"
 
+# --- Test -------------------------------------------------------------------------
+# Before anything changes, so a failing test stops the release with nothing done.
+
+step "Testing"
+dotnet test OrchestraSeating.slnx -nologo -v quiet || fail "tests failed; nothing was released"
+
 # --- Set the version --------------------------------------------------------------
 
 current=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' "$CSPROJ")
@@ -90,6 +96,14 @@ for rid in "${PLATFORMS[@]}"; do
         --self-contained true -p:PublishSingleFile=true \
         -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true \
         -p:DebugType=none -o "publish/$rid" -v quiet -nologo
+
+    # The translations (satellite assemblies) must be inside the single program file.
+    program=$(find "publish/$rid" -maxdepth 1 -type f -name 'OrkestStoelenplan*' | head -1)
+    for translation in "$PROJECT"/Localization/Strings.*.resx; do
+        language=$(basename "$translation" .resx); language=${language#Strings.}
+        grep -aq "$language/OrkestStoelenplan.resources.dll" "$program" \
+            || fail "the $rid build does not contain the '$language' translation"
+    done
 done
 
 # --- Package ----------------------------------------------------------------------

@@ -59,3 +59,6 @@ Thumbs.db
 # Local secrets / environment
 *.env
 appsettings.*.local.json
+
+# PDFs made by scripts/screenshots.sh are for checking by eye only.
+docs/screenshots/*.pdf
