@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OrchestraSeating.Shared/OrchestraSeating.Shared.csproj" />
+    <Project Path="src/OrchestraSeating.Desktop/OrchestraSeating.Desktop.csproj" />
+    <Project Path="src/OrchestraSeating.Api/OrchestraSeating.Api.csproj" />
+  </Folder>
+</Solution>

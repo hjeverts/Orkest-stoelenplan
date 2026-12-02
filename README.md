@@ -51,17 +51,20 @@ stoel slepen en de opstelling opslaan per concert.
 ## Opbouw
 
 ```
-Orkest.Stoelenplan.slnx
+OrchestraSeating.slnx
 └─ src/
-   ├─ Orkest.Stoelenplan.Shared   → modellen (Instrument, Musicus, Stoel, Opstelling),
-   │                                standaardinstrumenten en -opstellingen,
-   │                                opslag-interface en JSON-bestandsopslag
-   ├─ Orkest.Stoelenplan.Desktop  → Avalonia-app (MVVM met CommunityToolkit.Mvvm)
-   └─ Orkest.Stoelenplan.Api      → optionele ASP.NET Core API om opstellingen centraal te bewaren
+   ├─ OrchestraSeating.Shared   → modellen (Instrument, Musician, Chair, Arrangement),
+   │                              standaardinstrumenten en -opstellingen,
+   │                              opslag-interface en JSON-bestandsopslag
+   ├─ OrchestraSeating.Desktop  → Avalonia-app (MVVM met CommunityToolkit.Mvvm)
+   └─ OrchestraSeating.Api      → optionele ASP.NET Core API om opstellingen centraal te bewaren
 ```
 
-De desktop-app praat alleen met `IOpstellingOpslag`. Standaard is dat
-`JsonBestandOpslag` (lokale bestanden), en met een backend is het `ApiOpslag` (HTTP).
+De code en het commentaar zijn in het Engels; de app zelf heet nog steeds "Orkest stoelenplan"
+(het programmabestand `OrkestStoelenplan`).
+
+De desktop-app praat alleen met `IArrangementStore`. Standaard is dat
+`JsonFileStore` (lokale bestanden), en met een backend is het `ApiStore` (HTTP).
 Beide gebruiken dezelfde modellen en hetzelfde JSON-formaat uit het Shared-project.
 
 ## Vereisten
@@ -73,7 +76,7 @@ Beide gebruiken dezelfde modellen en hetzelfde JSON-formaat uit het Shared-proje
 
 ```bash
 dotnet build
-dotnet run --project src/Orkest.Stoelenplan.Desktop
+dotnet run --project src/OrchestraSeating.Desktop
 ```
 
 Gegevens worden lokaal bewaard in `~/.local/share/Orkest.Stoelenplan/` (op Windows in
@@ -109,7 +112,7 @@ elk platform bouwen, dus bijvoorbeeld op Linux ook de Windows- en macOS-versie m
 Het commando is steeds hetzelfde, alleen de *runtime identifier* (`-r`) verschilt:
 
 ```bash
-dotnet publish src/Orkest.Stoelenplan.Desktop -c Release -r <rid> \
+dotnet publish src/OrchestraSeating.Desktop -c Release -r <rid> \
   --self-contained true \
   -p:PublishSingleFile=true \
   -p:IncludeNativeLibrariesForSelfExtract=true \
@@ -131,7 +134,7 @@ Alles in één keer bouwen (bash):
 
 ```bash
 for rid in win-x64 linux-x64 osx-arm64 osx-x64; do
-  dotnet publish src/Orkest.Stoelenplan.Desktop -c Release -r "$rid" \
+  dotnet publish src/OrchestraSeating.Desktop -c Release -r "$rid" \
     --self-contained true -p:PublishSingleFile=true \
     -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true \
     -p:DebugType=none -o "publish/$rid"
@@ -200,12 +203,12 @@ onder "Orkest stoelenplan", en start `orkest-stoelenplan` hem vanuit de terminal
 ```bash
 scripts/install-linux.sh                                       # bouwen en installeren (.NET SDK nodig)
 scripts/install-linux.sh OrkestStoelenplan-1.1.0-linux-x64     # een gedownloade release installeren
-scripts/install-linux.sh --schaal=1.5                          # met eigen schaalfactor (zie Hyprland hieronder)
-scripts/install-linux.sh --verwijder                           # weer verwijderen
+scripts/install-linux.sh --scale=1.5                           # met eigen schaalfactor (zie Hyprland hieronder)
+scripts/install-linux.sh --uninstall                           # weer verwijderen
 ```
 
 Opnieuw uitvoeren werkt de installatie bij. Je opstellingen in
-`~/.local/share/Orkest.Stoelenplan/` blijven altijd staan, ook bij `--verwijder`.
+`~/.local/share/Orkest.Stoelenplan/` blijven altijd staan, ook bij `--uninstall`.
 
 ### macOS
 
@@ -237,7 +240,7 @@ verkorten:
   starten niet eerst uitgepakt te worden.
 
 ```bash
-dotnet publish src/Orkest.Stoelenplan.Desktop -c Release -r linux-x64 \
+dotnet publish src/OrchestraSeating.Desktop -c Release -r linux-x64 \
   --self-contained true \
   -p:PublishSingleFile=true \
   -p:IncludeNativeLibrariesForSelfExtract=true \
@@ -284,10 +287,10 @@ Draai je CachyOS op ARM, gebruik dan `-r linux-arm64`.
    met `AVALONIA_GLOBAL_SCALE_FACTOR=1.5`:
 
    ```bash
-   scripts/install-linux.sh --schaal=1.5
+   scripts/install-linux.sh --scale=1.5
    ```
 
-   Zonder fractionele schaling is `force_zero_scaling` en `--schaal` niet nodig.
+   Zonder fractionele schaling is `force_zero_scaling` en `--scale` niet nodig.
 
 Onder **XFCE** (X11) zijn geen extra stappen nodig.
 
@@ -316,17 +319,17 @@ Start de API (luistert standaard op `http://localhost:5731`, instelbaar via `Url
 `appsettings.json`):
 
 ```bash
-dotnet run --project src/Orkest.Stoelenplan.Api
+dotnet run --project src/OrchestraSeating.Api
 ```
 
 En start de desktop-app met de omgevingsvariabele `ORKEST_STOELENPLAN_API_URL`:
 
 ```bash
-ORKEST_STOELENPLAN_API_URL=http://localhost:5731 dotnet run --project src/Orkest.Stoelenplan.Desktop
+ORKEST_STOELENPLAN_API_URL=http://localhost:5731 dotnet run --project src/OrchestraSeating.Desktop
 ```
 
-De API bewaart opstellingen en eigen instrumenten in `src/Orkest.Stoelenplan.Api/data/`
-(instelbaar via `Opslag:Map`), in dezelfde indeling als lokaal. Endpoints:
+De API bewaart opstellingen en eigen instrumenten in `src/OrchestraSeating.Api/data/`
+(instelbaar via `Storage:Folder`), in dezelfde indeling als lokaal. Endpoints:
 
 | Methode | Pad                    | Wat                                 |
 |---------|------------------------|-------------------------------------|
