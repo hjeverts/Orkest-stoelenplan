@@ -1,19 +1,20 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:OrchestraSeating.Desktop.Localization"
         x:Class="OrchestraSeating.Desktop.Views.EditMusicianWindow"
-        Title="Musicus wijzigen"
+        Title="{l:Tr EditMusician_Title}"
         Icon="/Assets/icon.png"
         Width="380" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner">
 
     <StackPanel Margin="16" Spacing="6">
-        <TextBlock Text="Naam" />
+        <TextBlock Text="{l:Tr Common_Name}" />
         <TextBox x:Name="NameField" />
-        <TextBlock Text="Instrument" Margin="0,6,0,0" />
+        <TextBlock Text="{l:Tr Common_Instrument}" Margin="0,6,0,0" />
         <ComboBox x:Name="InstrumentPicker" HorizontalAlignment="Stretch" MaxDropDownHeight="400" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,10,0,0">
-            <Button Content="Annuleren" Click="Cancel_Click" IsCancel="True" />
-            <Button x:Name="SaveButton" Content="Opslaan" Click="Save_Click" IsDefault="True" />
+            <Button Content="{l:Tr Common_Cancel}" Click="Cancel_Click" IsCancel="True" />
+            <Button x:Name="SaveButton" Content="{l:Tr Common_Save}" Click="Save_Click" IsDefault="True" />
         </StackPanel>
     </StackPanel>
 </Window>

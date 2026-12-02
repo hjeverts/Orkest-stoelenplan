@@ -1,10 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:OrchestraSeating.Desktop.ViewModels"
-        xmlns:views="using:OrchestraSeating.Desktop.Views"
+        xmlns:l="using:OrchestraSeating.Desktop.Localization"
         x:Class="OrchestraSeating.Desktop.Views.ManageInstrumentsWindow"
         x:DataType="vm:ManageInstrumentsViewModel"
-        Title="Instrumenten beheren"
+        Title="{l:Tr ManageInstruments_Title}"
         Icon="/Assets/icon.png"
         Width="640" Height="680" MinWidth="520" MinHeight="400"
         WindowStartupLocation="CenterOwner">
@@ -12,20 +12,20 @@
     <DockPanel Margin="16">
         <!-- New instrument -->
         <StackPanel DockPanel.Dock="Top" Spacing="8">
-            <TextBlock Text="Nieuw instrument" FontWeight="SemiBold" FontSize="16" />
+            <TextBlock Text="{l:Tr ManageInstruments_New}" FontWeight="SemiBold" FontSize="16" />
             <Grid ColumnDefinitions="*,8,120" RowDefinitions="Auto,8,Auto">
-                <TextBox Grid.Column="0" Text="{Binding Name}" Watermark="Naam, bv. Ukelele" />
-                <TextBox Grid.Column="2" Text="{Binding Abbreviation}" Watermark="Afkorting" MaxLength="6" />
+                <TextBox Grid.Column="0" Text="{Binding Name}" Watermark="{l:Tr ManageInstruments_NameWatermark}" />
+                <TextBox Grid.Column="2" Text="{Binding Abbreviation}" Watermark="{l:Tr ManageInstruments_AbbreviationWatermark}" MaxLength="6" />
                 <ComboBox Grid.Row="2" Grid.Column="0" ItemsSource="{Binding Groups}" SelectedItem="{Binding Group}"
-                          HorizontalAlignment="Stretch" ToolTip.Tip="Groep (bepaalt de plek in de keuzelijsten)">
+                          HorizontalAlignment="Stretch" ToolTip.Tip="{l:Tr ManageInstruments_GroupTip}">
                     <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={x:Static views:DisplayNameConverter.Instance}}" />
+                        <DataTemplate x:DataType="vm:InstrumentGroupChoice">
+                            <TextBlock Text="{Binding Name}" />
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
                 <ComboBox Grid.Row="2" Grid.Column="2" ItemsSource="{Binding ColorOptions}" SelectedItem="{Binding Color}"
-                          HorizontalAlignment="Stretch" ToolTip.Tip="Kleur van de stoel">
+                          HorizontalAlignment="Stretch" ToolTip.Tip="{l:Tr ManageInstruments_ColorTip}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:ColorOption">
                             <Border Background="{Binding Brush}" Width="60" Height="18" CornerRadius="3"
@@ -34,13 +34,13 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
             </Grid>
-            <Button Content="Instrument toevoegen" Command="{Binding AddCommand}" IsDefault="True"
+            <Button Content="{l:Tr ManageInstruments_Add}" Command="{Binding AddCommand}" IsDefault="True"
                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
         </StackPanel>
 
         <Border DockPanel.Dock="Bottom" Padding="0,10,0,0">
             <DockPanel>
-                <Button DockPanel.Dock="Right" Content="Sluiten" Click="Close_Click" IsCancel="True" />
+                <Button DockPanel.Dock="Right" Content="{l:Tr Common_Close}" Click="Close_Click" IsCancel="True" />
                 <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" VerticalAlignment="Center"
                            Margin="0,0,12,0" />
             </DockPanel>
@@ -48,7 +48,7 @@
 
         <!-- All instruments -->
         <DockPanel Margin="0,16,0,0">
-            <TextBlock DockPanel.Dock="Top" Text="Alle instrumenten" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,6" />
+            <TextBlock DockPanel.Dock="Top" Text="{l:Tr ManageInstruments_All}" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,6" />
             <ScrollViewer>
                 <ItemsControl ItemsSource="{Binding Rows}">
                     <ItemsControl.ItemTemplate>
@@ -60,9 +60,9 @@
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock Grid.Column="2" Text="{Binding Abbreviation}" VerticalAlignment="Center" Opacity="0.7" />
                                 <TextBlock Grid.Column="3" Text="{Binding Group}" VerticalAlignment="Center" Opacity="0.7" />
-                                <Button Grid.Column="4" Content="Verwijderen" Command="{Binding RemoveCommand}"
+                                <Button Grid.Column="4" Content="{l:Tr Common_Remove}" Command="{Binding RemoveCommand}"
                                         IsVisible="{Binding IsCustom}" Padding="8,2" FontSize="12" />
-                                <TextBlock Grid.Column="4" Text="standaard" IsVisible="{Binding !IsCustom}"
+                                <TextBlock Grid.Column="4" Text="{l:Tr ManageInstruments_Standard}" IsVisible="{Binding !IsCustom}"
                                            VerticalAlignment="Center" FontSize="12" Opacity="0.5" />
                             </Grid>
                         </DataTemplate>

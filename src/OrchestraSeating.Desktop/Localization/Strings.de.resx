@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- Deutsch. Fehlende Schlüssel werden auf Englisch angezeigt. -->
+  <data name="Toolbar_Name" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="Toolbar_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Toolbar_SavedPlaceholder" xml:space="preserve">
+    <value>Gespeicherte Aufstellung…</value>
+  </data>
+  <data name="Toolbar_Open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="Toolbar_Export" xml:space="preserve">
+    <value>Exportieren…</value>
+  </data>
+  <data name="Toolbar_ExportTip" xml:space="preserve">
+    <value>Diese Aufstellung als Datei speichern, um sie weiterzugeben</value>
+  </data>
+  <data name="Toolbar_Import" xml:space="preserve">
+    <value>Importieren…</value>
+  </data>
+  <data name="Toolbar_ImportTip" xml:space="preserve">
+    <value>Eine weitergegebene Aufstellung aus einer Datei hinzufügen</value>
+  </data>
+  <data name="Toolbar_Pdf" xml:space="preserve">
+    <value>PDF…</value>
+  </data>
+  <data name="Toolbar_PdfTip" xml:space="preserve">
+    <value>Den Sitzplan als PDF speichern, zum Drucken oder Versenden</value>
+  </data>
+  <data name="Toolbar_MemberList" xml:space="preserve">
+    <value>Mitgliederliste…</value>
+  </data>
+  <data name="Toolbar_MemberListTip" xml:space="preserve">
+    <value>Die Liste der Musiker (nach Instrument, Stimme und Name) als PDF speichern</value>
+  </data>
+  <data name="Toolbar_OrchestraTypeTip" xml:space="preserve">
+    <value>Orchesterart für die Standardaufstellung</value>
+  </data>
+  <data name="Toolbar_StandardArrangement" xml:space="preserve">
+    <value>Standardaufstellung</value>
+  </data>
+  <data name="Toolbar_Undo" xml:space="preserve">
+    <value>↶ Rückgängig</value>
+  </data>
+  <data name="Toolbar_AutoSeat" xml:space="preserve">
+    <value>Automatisch einteilen</value>
+  </data>
+  <data name="Toolbar_AlignChairs" xml:space="preserve">
+    <value>Stühle ausrichten</value>
+  </data>
+  <data name="Toolbar_AlignChairsTip" xml:space="preserve">
+    <value>Die Stühle jeder Reihe gleichmäßig verteilen, ohne die Reihenfolge zu ändern</value>
+  </data>
+  <data name="Toolbar_ManageInstruments" xml:space="preserve">
+    <value>Instrumente verwalten…</value>
+  </data>
+  <data name="Toolbar_LanguageTip" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Musicians_Title" xml:space="preserve">
+    <value>Musiker</value>
+  </data>
+  <data name="Musicians_NameWatermark" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Musicians_Add" xml:space="preserve">
+    <value>Musiker hinzufügen</value>
+  </data>
+  <data name="Musicians_Help" xml:space="preserve">
+    <value>Einen Namen auf einen Stuhl ziehen. Doppelklick zum Ändern von Name oder Instrument, Rechtsklick zum Entfernen.</value>
+  </data>
+  <data name="Musicians_Edit" xml:space="preserve">
+    <value>Bearbeiten…</value>
+  </data>
+  <data name="Chairs_Title" xml:space="preserve">
+    <value>Stühle</value>
+  </data>
+  <data name="Chairs_PartWatermark" xml:space="preserve">
+    <value>Stimme (optional), z. B. 1, 2 oder Solo</value>
+  </data>
+  <data name="Chairs_Add" xml:space="preserve">
+    <value>Stuhl hinzufügen</value>
+  </data>
+  <data name="Chairs_Help" xml:space="preserve">
+    <value>Stühle zum Verschieben ziehen. Rechtsklick auf einen Stuhl, um ihn zu leeren oder zu entfernen.</value>
+  </data>
+  <data name="Chair_Clear" xml:space="preserve">
+    <value>Stuhl leeren</value>
+  </data>
+  <data name="Chair_Remove" xml:space="preserve">
+    <value>Stuhl entfernen</value>
+  </data>
+  <data name="Chair_ToolTipEmpty" xml:space="preserve">
+    <value>{0} – frei</value>
+  </data>
+  <data name="Stage_Conductor" xml:space="preserve">
+    <value>Dirigent</value>
+  </data>
+  <data name="Stage_Audience" xml:space="preserve">
+    <value>▼ Publikum ▼</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Common_Instrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>d.M.yyyy</value>
+  </data>
+  <data name="EditMusician_Title" xml:space="preserve">
+    <value>Musiker bearbeiten</value>
+  </data>
+  <data name="NameExists_Title" xml:space="preserve">
+    <value>Aufstellung existiert bereits</value>
+  </data>
+  <data name="NameExists_Question" xml:space="preserve">
+    <value>Es gibt bereits eine Aufstellung „{0}“. Soll sie überschrieben werden, oder soll die importierte Aufstellung als „{1}“ gespeichert werden?</value>
+  </data>
+  <data name="NameExists_Overwrite" xml:space="preserve">
+    <value>Überschreiben</value>
+  </data>
+  <data name="NameExists_SaveAs" xml:space="preserve">
+    <value>Als „{0}“ speichern</value>
+  </data>
+  <data name="ManageInstruments_Title" xml:space="preserve">
+    <value>Instrumente verwalten</value>
+  </data>
+  <data name="ManageInstruments_New" xml:space="preserve">
+    <value>Neues Instrument</value>
+  </data>
+  <data name="ManageInstruments_NameWatermark" xml:space="preserve">
+    <value>Name, z. B. Ukulele</value>
+  </data>
+  <data name="ManageInstruments_AbbreviationWatermark" xml:space="preserve">
+    <value>Abkürzung</value>
+  </data>
+  <data name="ManageInstruments_GroupTip" xml:space="preserve">
+    <value>Gruppe (bestimmt die Position in den Auswahllisten)</value>
+  </data>
+  <data name="ManageInstruments_ColorTip" xml:space="preserve">
+    <value>Farbe des Stuhls</value>
+  </data>
+  <data name="ManageInstruments_Add" xml:space="preserve">
+    <value>Instrument hinzufügen</value>
+  </data>
+  <data name="ManageInstruments_All" xml:space="preserve">
+    <value>Alle Instrumente</value>
+  </data>
+  <data name="ManageInstruments_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ManageInstruments_Intro" xml:space="preserve">
+    <value>Standardinstrumente können nicht entfernt werden, eigene Instrumente schon.</value>
+  </data>
+  <data name="ManageInstruments_Exists" xml:space="preserve">
+    <value>Es gibt bereits ein Instrument „{0}“.</value>
+  </data>
+  <data name="ManageInstruments_Added" xml:space="preserve">
+    <value>„{0}“ hinzugefügt.</value>
+  </data>
+  <data name="ManageInstruments_InUse" xml:space="preserve">
+    <value>„{0}“ wird in dieser Aufstellung noch von einem Stuhl oder Musiker verwendet.</value>
+  </data>
+  <data name="ManageInstruments_Removed" xml:space="preserve">
+    <value>„{0}“ entfernt.</value>
+  </data>
+  <data name="ManageInstruments_SaveFailed" xml:space="preserve">
+    <value>Speichern der Instrumente fehlgeschlagen: {0}</value>
+  </data>
+  <data name="File_SeatingPlanType" xml:space="preserve">
+    <value>Sitzplan (JSON)</value>
+  </data>
+  <data name="File_PdfType" xml:space="preserve">
+    <value>PDF-Dokument</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Aufstellung exportieren</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Aufstellung importieren</value>
+  </data>
+  <data name="ExportPdf_Title" xml:space="preserve">
+    <value>Sitzplan als PDF speichern</value>
+  </data>
+  <data name="ExportPdf_Done" xml:space="preserve">
+    <value>Sitzplan als PDF „{0}“ gespeichert.</value>
+  </data>
+  <data name="Pdf_Failed" xml:space="preserve">
+    <value>Erstellen der PDF fehlgeschlagen: {0}</value>
+  </data>
+  <data name="MemberList_DialogTitle" xml:space="preserve">
+    <value>Mitgliederliste als PDF speichern</value>
+  </data>
+  <data name="MemberList_Title" xml:space="preserve">
+    <value>Mitgliederliste {0}</value>
+  </data>
+  <data name="MemberList_Done" xml:space="preserve">
+    <value>Mitgliederliste als PDF „{0}“ gespeichert.</value>
+  </data>
+  <data name="MemberList_Part" xml:space="preserve">
+    <value>Stimme</value>
+  </data>
+  <data name="MemberList_Empty" xml:space="preserve">
+    <value>Es wurden noch keine Musiker hinzugefügt.</value>
+  </data>
+  <data name="MemberList_Footer" xml:space="preserve">
+    <value>{0} Musiker · {1}</value>
+  </data>
+  <data name="MemberList_Page" xml:space="preserve">
+    <value>Seite {0} von {1}</value>
+  </data>
+  <data name="Main_Welcome" xml:space="preserve">
+    <value>Musiker hinzufügen und auf einen Stuhl ziehen. Auch die Stühle selbst lassen sich verschieben.</value>
+  </data>
+  <data name="Main_DefaultName" xml:space="preserve">
+    <value>Neue Aufstellung</value>
+  </data>
+  <data name="Main_LoadFailed" xml:space="preserve">
+    <value>Gespeicherte Daten konnten nicht geladen werden: {0}</value>
+  </data>
+  <data name="Main_Summary" xml:space="preserve">
+    <value>{0} von {1} Musikern platziert · {2} von {3} Stühlen besetzt</value>
+  </data>
+  <data name="Language_Changed" xml:space="preserve">
+    <value>Die Sprache ist jetzt Deutsch.</value>
+  </data>
+  <data name="Migration_Done" xml:space="preserve">
+    <value>Deine gespeicherten Daten wurden in das neue Dateiformat umgewandelt. Eine Sicherungskopie liegt in {0}.</value>
+  </data>
+  <data name="Migration_Partly" xml:space="preserve">
+    <value>Deine gespeicherten Daten wurden in das neue Dateiformat umgewandelt, außer {0}: Diese konnten nicht gelesen werden und liegen nur in der Sicherungskopie in {1}.</value>
+  </data>
+  <data name="Error_InvalidName" xml:space="preserve">
+    <value>„{0}“ kann nicht als Name einer Aufstellung verwendet werden.</value>
+  </data>
+  <data name="Error_FileTooNew" xml:space="preserve">
+    <value>die Datei wurde mit einer neueren Version von Orkest stoelenplan erstellt; bitte die App aktualisieren.</value>
+  </data>
+  <data name="Error_FileInvalid" xml:space="preserve">
+    <value>die Datei ist kein gültiger Sitzplan.</value>
+  </data>
+  <data name="Seat_WrongInstrument" xml:space="preserve">
+    <value>Achtung: {0} ({1}) sitzt jetzt auf einem Stuhl für {2}.</value>
+  </data>
+  <data name="EditMusician_WrongInstrument" xml:space="preserve">
+    <value>Achtung: {0} ({1}) sitzt auf einem Stuhl für {2}.</value>
+  </data>
+  <data name="EditMusician_Renamed" xml:space="preserve">
+    <value>„{0}“ heißt jetzt „{1}“.</value>
+  </data>
+  <data name="EditMusician_NewInstrument" xml:space="preserve">
+    <value>{0} spielt jetzt {1}.</value>
+  </data>
+  <data name="AddChair_Done" xml:space="preserve">
+    <value>Stuhl für {0} hinzugefügt; bitte an die richtige Stelle ziehen.</value>
+  </data>
+  <data name="AddChair_DoneNextTo" xml:space="preserve">
+    <value>Stuhl für {0} bei {1} hinzugefügt.</value>
+  </data>
+  <data name="AddChair_DoneNextToShiftedOne" xml:space="preserve">
+    <value>Stuhl für {0} bei {1} hinzugefügt; 1 Stuhl wurde etwas verschoben.</value>
+  </data>
+  <data name="AddChair_DoneNextToShifted" xml:space="preserve">
+    <value>Stuhl für {0} bei {1} hinzugefügt; {2} Stühle wurden etwas verschoben.</value>
+  </data>
+  <data name="NextTo_SamePart" xml:space="preserve">
+    <value>den anderen Stühlen für {0} ({1})</value>
+  </data>
+  <data name="NextTo_SameInstrument" xml:space="preserve">
+    <value>den anderen Stühlen für {0}</value>
+  </data>
+  <data name="NextTo_Strings" xml:space="preserve">
+    <value>den Streichern</value>
+  </data>
+  <data name="NextTo_Woodwinds" xml:space="preserve">
+    <value>den Holzbläsern</value>
+  </data>
+  <data name="NextTo_Saxophones" xml:space="preserve">
+    <value>den Saxophonen</value>
+  </data>
+  <data name="NextTo_Brass" xml:space="preserve">
+    <value>den Blechbläsern</value>
+  </data>
+  <data name="NextTo_Percussion" xml:space="preserve">
+    <value>dem Schlagwerk</value>
+  </data>
+  <data name="NextTo_RhythmSection" xml:space="preserve">
+    <value>der Rhythmusgruppe</value>
+  </data>
+  <data name="StandardArrangement_Done" xml:space="preserve">
+    <value>Standardaufstellung für {0} aufgestellt; alle Stühle sind wieder frei.</value>
+  </data>
+  <data name="AutoSeat_Done" xml:space="preserve">
+    <value>Alle wurden eingeteilt.</value>
+  </data>
+  <data name="AutoSeat_NoChair" xml:space="preserve">
+    <value>Kein freier Stuhl für das eigene Instrument von: {0}.</value>
+  </data>
+  <data name="AlignChairs_Done" xml:space="preserve">
+    <value>Stühle ausgerichtet. Nicht zufrieden? „Rückgängig“ verwenden.</value>
+  </data>
+  <data name="Save_Done" xml:space="preserve">
+    <value>Aufstellung „{0}“ gespeichert.</value>
+  </data>
+  <data name="Save_Failed" xml:space="preserve">
+    <value>Speichern fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Open_NotFound" xml:space="preserve">
+    <value>Aufstellung „{0}“ existiert nicht (mehr).</value>
+  </data>
+  <data name="Open_Done" xml:space="preserve">
+    <value>Aufstellung „{0}“ geöffnet.</value>
+  </data>
+  <data name="Open_Failed" xml:space="preserve">
+    <value>Öffnen fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>Aufstellung nach „{0}“ exportiert.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Exportieren fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Import_NoArrangement" xml:space="preserve">
+    <value>„{0}“ enthält keine Aufstellung.</value>
+  </data>
+  <data name="Import_TooNew" xml:space="preserve">
+    <value>„{0}“ wurde mit einer neueren Version von Orkest stoelenplan erstellt; bitte die App aktualisieren.</value>
+  </data>
+  <data name="Import_Invalid" xml:space="preserve">
+    <value>„{0}“ ist keine gültige Sitzplan-Datei.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Importieren fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Import_Done" xml:space="preserve">
+    <value>Aufstellung „{0}“ importiert.</value>
+  </data>
+  <data name="Undo_ToolTip" xml:space="preserve">
+    <value>Rückgängig: {0} (Strg+Z)</value>
+  </data>
+  <data name="Undo_Nothing" xml:space="preserve">
+    <value>Es gibt nichts rückgängig zu machen</value>
+  </data>
+  <data name="Undo_Done" xml:space="preserve">
+    <value>Rückgängig gemacht: {0}.</value>
+  </data>
+  <data name="Action_Seat" xml:space="preserve">
+    <value>{0} platzieren</value>
+  </data>
+  <data name="Action_EditMusician" xml:space="preserve">
+    <value>{0} bearbeiten</value>
+  </data>
+  <data name="Action_AddMusician" xml:space="preserve">
+    <value>{0} hinzufügen</value>
+  </data>
+  <data name="Action_RemoveMusician" xml:space="preserve">
+    <value>{0} entfernen</value>
+  </data>
+  <data name="Action_AddChair" xml:space="preserve">
+    <value>Stuhl hinzufügen</value>
+  </data>
+  <data name="Action_RemoveChair" xml:space="preserve">
+    <value>Stuhl entfernen</value>
+  </data>
+  <data name="Action_MoveChair" xml:space="preserve">
+    <value>Stuhl verschieben</value>
+  </data>
+  <data name="Action_ClearChair" xml:space="preserve">
+    <value>Stuhl leeren ({0})</value>
+  </data>
+  <data name="Action_StandardArrangement" xml:space="preserve">
+    <value>Standardaufstellung</value>
+  </data>
+  <data name="Action_AutoSeat" xml:space="preserve">
+    <value>automatisch einteilen</value>
+  </data>
+  <data name="Action_AlignChairs" xml:space="preserve">
+    <value>Stühle ausrichten</value>
+  </data>
+  <data name="Action_Open" xml:space="preserve">
+    <value>„{0}“ öffnen</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>„{0}“ importieren</value>
+  </data>
+  <data name="OrchestraType_SymphonyOrchestra" xml:space="preserve">
+    <value>Sinfonieorchester</value>
+  </data>
+  <data name="OrchestraType_ConcertBand" xml:space="preserve">
+    <value>Blasorchester</value>
+  </data>
+  <data name="OrchestraType_FanfareBand" xml:space="preserve">
+    <value>Fanfareorchester</value>
+  </data>
+  <data name="OrchestraType_BrassBand" xml:space="preserve">
+    <value>Brass Band</value>
+  </data>
+  <data name="OrchestraType_BigBand" xml:space="preserve">
+    <value>Bigband</value>
+  </data>
+  <data name="OrchestraType_SymphonyOrchestra_InSentence" xml:space="preserve">
+    <value>ein Sinfonieorchester</value>
+  </data>
+  <data name="OrchestraType_ConcertBand_InSentence" xml:space="preserve">
+    <value>ein Blasorchester</value>
+  </data>
+  <data name="OrchestraType_FanfareBand_InSentence" xml:space="preserve">
+    <value>ein Fanfareorchester</value>
+  </data>
+  <data name="OrchestraType_BrassBand_InSentence" xml:space="preserve">
+    <value>eine Brass Band</value>
+  </data>
+  <data name="OrchestraType_BigBand_InSentence" xml:space="preserve">
+    <value>eine Bigband</value>
+  </data>
+  <data name="InstrumentGroup_Strings" xml:space="preserve">
+    <value>Streicher</value>
+  </data>
+  <data name="InstrumentGroup_Woodwinds" xml:space="preserve">
+    <value>Holzbläser</value>
+  </data>
+  <data name="InstrumentGroup_Saxophones" xml:space="preserve">
+    <value>Saxophone</value>
+  </data>
+  <data name="InstrumentGroup_Brass" xml:space="preserve">
+    <value>Blechbläser</value>
+  </data>
+  <data name="InstrumentGroup_Percussion" xml:space="preserve">
+    <value>Schlagwerk</value>
+  </data>
+  <data name="InstrumentGroup_RhythmSection" xml:space="preserve">
+    <value>Rhythmusgruppe</value>
+  </data>
+  <data name="InstrumentGroup_Other" xml:space="preserve">
+    <value>Sonstige</value>
+  </data>
+  <data name="Instrument_Unknown" xml:space="preserve">
+    <value>Unbekannt ({0})</value>
+  </data>
+</root>

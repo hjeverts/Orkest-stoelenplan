@@ -69,6 +69,19 @@ De desktop-app praat alleen met `IArrangementStore`. Standaard is dat
 `JsonFileStore` (lokale bestanden), en met een backend is het `ApiStore` (HTTP).
 Beide gebruiken dezelfde modellen en hetzelfde JSON-formaat uit het Shared-project.
 
+### Vertalingen
+
+Alle teksten van de app staan in `src/OrchestraSeating.Desktop/Localization/`:
+`Strings.resx` is Engels (de basis, met bij elke tekst een toelichting voor vertalers),
+`Strings.nl.resx` Nederlands en `Strings.de.resx` Duits. Een tekst die in een vertaling
+ontbreekt, verschijnt in het Engels.
+
+**Een taal toevoegen:** kopieer `Strings.nl.resx` naar `Strings.<taalcode>.resx` (bv.
+`Strings.fr.resx`), vertaal de `<value>`-teksten en bouw de app. De taal staat dan vanzelf in
+de taalkeuze; de lijst met talen wordt bij het bouwen uit de aanwezige `.resx`-bestanden
+gemaakt. Laat `{0}`, `{1}`, … staan: daar komen namen en getallen. De tests controleren dat
+elke vertaling dezelfde plaatshouders gebruikt en geen onbekende sleutels heeft.
+
 De tests draai je met:
 
 ```bash
@@ -91,7 +104,8 @@ Gegevens worden lokaal bewaard in `~/.local/share/Orkest.Stoelenplan/` (op Windo
 `%LOCALAPPDATA%\Orkest.Stoelenplan\`):
 
 - `arrangements/` – één JSON-bestand per opstelling;
-- `instruments.json` – de eigen instrumenten (de standaardinstrumenten zitten in de app zelf).
+- `instruments.json` – de eigen instrumenten (de standaardinstrumenten zitten in de app zelf);
+- `settings.json` – instellingen van deze computer (de gekozen taal).
 
 ### Bestandsformaat en oudere versies
 
@@ -150,6 +164,12 @@ scripts/convert-files.sh --app ./OrkestStoelenplan-1.3.0-linux-x64 exports/
 
 Op Windows is `OrkestStoelenplan.exe` een venster-programma: de opdrachtprompt wacht er niet
 op. Gebruik daarom het PowerShell-script, of `start /wait OrkestStoelenplan.exe --convert …`.
+
+### Taal
+
+De app is er in het Nederlands, Engels en Duits. Bij de eerste start kiest de app de taal van
+het systeem (anders Engels); rechts in de werkbalk kies je een andere taal. Die gaat meteen
+in, zonder opnieuw te starten, en wordt onthouden in `settings.json` in de gegevensmap.
 
 ### Opstellingen delen
 

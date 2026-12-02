@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using OrchestraSeating.Desktop.Localization;
 
 namespace OrchestraSeating.Desktop.Views;
 
@@ -20,9 +21,8 @@ public partial class NameExistsWindow : Window
     public NameExistsWindow(string name, string newName)
     {
         InitializeComponent();
-        Question.Text = $"Er bestaat al een opstelling \"{name}\". Wil je die overschrijven, "
-            + $"of de geïmporteerde opstelling opslaan als \"{newName}\"?";
-        NewNameButton.Content = $"Opslaan als \"{newName}\"";
+        Question.Text = L.Format("NameExists_Question", name, newName);
+        NewNameButton.Content = L.Format("NameExists_SaveAs", newName);
     }
 
     private void Cancel_Click(object? sender, RoutedEventArgs e) => Close(NameExistsChoice.Cancel);

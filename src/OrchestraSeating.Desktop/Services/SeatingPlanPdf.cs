@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Skia.Helpers;
+using OrchestraSeating.Desktop.Localization;
 using SkiaSharp;
 
 namespace OrchestraSeating.Desktop.Services;
@@ -48,7 +49,8 @@ public static class SeatingPlanPdf
             canvas.DrawPicture(picture, ref placement);
 
             text.Color = new SKColor(0x55, 0x55, 0x55);
-            canvas.DrawText($"{caption} · {DateTime.Now:d-M-yyyy}", Margin, PageHeight - Margin, footerFont, text);
+            var date = DateTime.Now.ToString(L.Get("DateFormat"), Localizer.Instance.Culture);
+            canvas.DrawText($"{caption} · {date}", Margin, PageHeight - Margin, footerFont, text);
 
             document.EndPage();
             document.Close();

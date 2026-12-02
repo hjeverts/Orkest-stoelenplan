@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using OrchestraSeating.Desktop.Localization;
 using OrchestraSeating.Desktop.Services;
 using OrchestraSeating.Desktop.ViewModels;
 using OrchestraSeating.Shared.Models;
@@ -40,7 +41,8 @@ public partial class MainWindow : Window
 
     // --- Export and import ----------------------------------------------------
 
-    private static readonly FilePickerFileType SeatingPlanFile = new("Stoelenplan (JSON)")
+    // Made when needed, so the name follows the chosen language.
+    private static FilePickerFileType SeatingPlanFile => new(L.Get("File_SeatingPlanType"))
     {
         Patterns = ["*.json"],
         MimeTypes = ["application/json"],
@@ -55,7 +57,7 @@ public partial class MainWindow : Window
 
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Opstelling exporteren",
+            Title = L.Get("Export_Title"),
             SuggestedFileName = viewModel.ArrangementName.Trim() + ".json",
             DefaultExtension = "json",
             FileTypeChoices = [SeatingPlanFile],
@@ -70,7 +72,7 @@ public partial class MainWindow : Window
         await viewModel.ExportAsync(stream, file.Name);
     }
 
-    private static readonly FilePickerFileType PdfFile = new("PDF-document")
+    private static FilePickerFileType PdfFile => new(L.Get("File_PdfType"))
     {
         Patterns = ["*.pdf"],
         MimeTypes = ["application/pdf"],
@@ -86,7 +88,7 @@ public partial class MainWindow : Window
         var name = viewModel.ArrangementName.Trim();
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Stoelenplan als PDF bewaren",
+            Title = L.Get("ExportPdf_Title"),
             SuggestedFileName = name + ".pdf",
             DefaultExtension = "pdf",
             FileTypeChoices = [PdfFile],
@@ -101,11 +103,11 @@ public partial class MainWindow : Window
         {
             await using var stream = await file.OpenWriteAsync();
             await SeatingPlanPdf.WriteAsync(stream, Stage, name, viewModel.SeatingSummary);
-            viewModel.StatusMessage = $"Stoelenplan opgeslagen als PDF \"{file.Name}\".";
+            viewModel.StatusMessage = L.Format("ExportPdf_Done", file.Name);
         }
         catch (Exception ex)
         {
-            viewModel.StatusMessage = $"PDF maken mislukt: {ex.Message}";
+            viewModel.StatusMessage = L.Format("Pdf_Failed", ex.Message);
         }
     }
 
@@ -119,8 +121,8 @@ public partial class MainWindow : Window
         var name = viewModel.ArrangementName.Trim();
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Ledenlijst als PDF bewaren",
-            SuggestedFileName = $"Ledenlijst {name}".Trim() + ".pdf",
+            Title = L.Get("MemberList_DialogTitle"),
+            SuggestedFileName = L.Format("MemberList_Title", name).Trim() + ".pdf",
             DefaultExtension = "pdf",
             FileTypeChoices = [PdfFile],
             ShowOverwritePrompt = true,
@@ -134,11 +136,11 @@ public partial class MainWindow : Window
         {
             await using var stream = await file.OpenWriteAsync();
             await MemberListPdf.WriteAsync(stream, viewModel.MemberList(), name);
-            viewModel.StatusMessage = $"Ledenlijst opgeslagen als PDF \"{file.Name}\".";
+            viewModel.StatusMessage = L.Format("MemberList_Done", file.Name);
         }
         catch (Exception ex)
         {
-            viewModel.StatusMessage = $"PDF maken mislukt: {ex.Message}";
+            viewModel.StatusMessage = L.Format("Pdf_Failed", ex.Message);
         }
     }
 
@@ -151,7 +153,7 @@ public partial class MainWindow : Window
 
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Opstelling importeren",
+            Title = L.Get("Import_Title"),
             FileTypeFilter = [SeatingPlanFile, FilePickerFileTypes.All],
         });
         if (files is not [var file])
