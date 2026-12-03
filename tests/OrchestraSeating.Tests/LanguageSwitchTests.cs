@@ -16,8 +16,17 @@ public class LanguageSwitchTests
     [Fact]
     public void Languages_are_found_from_the_translation_files()
     {
-        Assert.Equal(["de", "en", "nl"], Localizer.Languages.Select(l => l.Code).Order());
-        Assert.Equal(["Deutsch", "English", "Nederlands"], Localizer.Languages.Select(l => l.Name));
+        // English plus one language per Strings.<code>.resx, so a new language needs no change here.
+        var translations = Directory.GetFiles(TranslationFileTests.LocalizationFolder, "Strings.*.resx")
+            .Select(file => Path.GetFileNameWithoutExtension(file)["Strings.".Length..]);
+        Assert.Equal(translations.Append("en").Order(), Localizer.Languages.Select(l => l.Code).Order());
+
+        // Each language in its own name, sorted by that name.
+        var names = Localizer.Languages.Select(l => l.Name).ToList();
+        Assert.Equal(names.Order(StringComparer.InvariantCultureIgnoreCase), names);
+        Assert.Contains(Localizer.Languages, l => l is { Code: "nl", Name: "Nederlands" });
+        Assert.Contains(Localizer.Languages, l => l is { Code: "de", Name: "Deutsch" });
+        Assert.Contains(Localizer.Languages, l => l is { Code: "en", Name: "English" });
     }
 
     [Theory]
