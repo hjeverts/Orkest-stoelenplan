@@ -19,6 +19,10 @@ internal static class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
+            // Linux: draw tooltips, drop-down lists and menus inside the window instead of as
+            // separate X11 windows. Some compositors (e.g. Hyprland through XWayland) blur such
+            // a small transparent window and show the tooltip as a blurred patch without text.
+            .With(new X11PlatformOptions { OverlayPopups = true })
             .WithInterFont()
             .LogToTrace();
 }
