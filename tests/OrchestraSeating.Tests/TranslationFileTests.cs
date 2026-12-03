@@ -11,7 +11,7 @@ public partial class TranslationFileTests
     private static readonly string[] CompleteLanguages = ["nl", "de"];
 
     private static readonly string Desktop = Path.Combine(RepositoryRoot(), "src", "OrchestraSeating.Desktop");
-    private static readonly string LocalizationFolder = Path.Combine(Desktop, "Localization");
+    internal static readonly string LocalizationFolder = Path.Combine(Desktop, "Localization");
 
     private static string RepositoryRoot()
     {

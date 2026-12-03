@@ -1,7 +1,12 @@
 # Orkest stoelenplan
 
+*Nederlands · [English](README.en.md)*
+
 Desktop-app om een stoelenplan voor het orkest te maken: musici invoeren, ze naar een
-stoel slepen en de opstelling opslaan per concert.
+stoel slepen en de opstelling opslaan per concert. De app is er in het Nederlands, Engels en
+Duits.
+
+![Het hoofdvenster met een symfonieorkest](docs/screenshots/main-window.nl.png)
 
 - **Standaardopstellingen** voor vijf soorten orkest, als startpunt om verder aan te
   passen:
@@ -59,7 +64,7 @@ OrchestraSeating.slnx
    ├─ OrchestraSeating.Desktop  → Avalonia-app (MVVM met CommunityToolkit.Mvvm)
    └─ OrchestraSeating.Api      → optionele ASP.NET Core API om opstellingen centraal te bewaren
 tests/
-   └─ OrchestraSeating.Tests    → xUnit-tests (bestandsformaat, omzetten van oude bestanden)
+   └─ OrchestraSeating.Tests    → xUnit-tests (zie hieronder)
 ```
 
 De code en het commentaar zijn in het Engels; de app zelf heet nog steeds "Orkest stoelenplan"
@@ -76,11 +81,13 @@ Alle teksten van de app staan in `src/OrchestraSeating.Desktop/Localization/`:
 `Strings.nl.resx` Nederlands en `Strings.de.resx` Duits. Een tekst die in een vertaling
 ontbreekt, verschijnt in het Engels.
 
-**Een taal toevoegen:** kopieer `Strings.nl.resx` naar `Strings.<taalcode>.resx` (bv.
-`Strings.fr.resx`), vertaal de `<value>`-teksten en bouw de app. De taal staat dan vanzelf in
-de taalkeuze; de lijst met talen wordt bij het bouwen uit de aanwezige `.resx`-bestanden
-gemaakt. Laat `{0}`, `{1}`, … staan: daar komen namen en getallen. De tests controleren dat
-elke vertaling dezelfde plaatshouders gebruikt en geen onbekende sleutels heeft.
+**Een taal toevoegen:** kopieer `Strings.resx` (met de toelichtingen) naar
+`Strings.<taalcode>.resx` (bv. `Strings.fr.resx`), vertaal de `<value>`-teksten en bouw de app.
+De taal staat dan vanzelf in de taalkeuze; de lijst met talen wordt bij het bouwen uit de
+aanwezige `.resx`-bestanden gemaakt. Laat `{0}`, `{1}`, … staan: daar komen namen en getallen.
+De stappen, waar je op moet letten en wat de tests controleren staan in
+[docs/adding-a-language.md](docs/adding-a-language.md) (Engels, zodat ook vertalers die geen
+Nederlands lezen het kunnen volgen).
 
 De tests draai je met:
 
@@ -303,13 +310,18 @@ app via XWayland; dat is op die systemen standaard aanwezig.
 
 `scripts/install-linux.sh` installeert de app voor de huidige gebruiker (zonder root):
 het programma als `~/.local/bin/orkest-stoelenplan`, een menu-item en het icoon. Daarna
-vinden app-launchers (rofi, wofi, fuzzel, walker, het startmenu van KDE/GNOME/XFCE) de app
-onder "Orkest stoelenplan", en start `orkest-stoelenplan` hem vanuit de terminal.
+vinden app-launchers (rofi, wofi, fuzzel, walker, het startmenu van KDE/GNOME/XFCE) de app,
+en start `orkest-stoelenplan` hem vanuit de terminal.
+
+Het menu-item volgt de taal van je desktop: "Orkest stoelenplan", "Orchestra Seating Plan" of
+"Orchester-Sitzplan" (Engels voor andere talen). Met `--language=nl`, `en` of `de` krijgt het
+één vaste naam. Zoeken op "orkest", "orchestra" of "Orchester" vindt de app in elke taal.
 
 ```bash
 scripts/install-linux.sh                                       # bouwen en installeren (.NET SDK nodig)
-scripts/install-linux.sh OrkestStoelenplan-1.1.0-linux-x64     # een gedownloade release installeren
+scripts/install-linux.sh OrkestStoelenplan-1.3.0-linux-x64     # een gedownloade release installeren
 scripts/install-linux.sh --scale=1.5                           # met eigen schaalfactor (zie Hyprland hieronder)
+scripts/install-linux.sh --language=nl                         # menu-item altijd "Orkest stoelenplan"
 scripts/install-linux.sh --uninstall                           # weer verwijderen
 ```
 
@@ -368,7 +380,8 @@ Draai je CachyOS op ARM, gebruik dan `-r linux-arm64`.
    ```
 
 2. Hyprland zet het venster standaard in een tegel, terwijl de app minimaal 900×600
-   nodig heeft. Laat hem liever zwevend openen via `~/.config/hypr/hyprland.conf`:
+   nodig heeft. Laat hem liever zwevend openen via `~/.config/hypr/hyprland.conf`. De
+   venstertitel is in elke taal "Orkest stoelenplan":
 
    ```ini
    windowrulev2 = float, title:^(Orkest stoelenplan)$
@@ -407,15 +420,15 @@ Er is een .NET SDK 10 voor nodig, en de [GitHub CLI](https://cli.github.com/) (`
 ingelogd met `gh auth login`):
 
 ```bash
-scripts/release.sh 1.2.0 notes.md   # met eigen release-tekst uit notes.md
-scripts/release.sh 1.2.0            # GitHub maakt zelf een lijst van de wijzigingen
-scripts/release.sh 1.2.0 --dry-run  # alleen bouwen en inpakken, niets publiceren
+scripts/release.sh 1.3.0 notes.md   # met eigen release-tekst uit notes.md
+scripts/release.sh 1.3.0            # GitHub maakt zelf een lijst van de wijzigingen
+scripts/release.sh 1.3.0 --dry-run  # alleen bouwen en inpakken, niets publiceren
 ```
 
 Het script controleert eerst of de werkmap schoon is, of je op `main` zit en of de tag
-nog niet bestaat. Daarna zet het de versie in het project (met een commit), bouwt het
-voor `win-x64`, `linux-x64`, `osx-arm64` en `osx-x64` en pakt het de bestanden in
-`publish/release/`. Windows en Linux worden losse bestanden, macOS een `.tar.gz`, zodat het
+nog niet bestaat. Daarna draait het de tests, zet het de versie in het project (met een
+commit), bouwt het voor `win-x64`, `linux-x64`, `osx-arm64` en `osx-x64`, controleert het
+dat elke versie alle vertalingen bevat en pakt het de bestanden in `publish/release/`. Windows en Linux worden losse bestanden, macOS een `.tar.gz`, zodat het
 bestand uitvoerbaar blijft. Na je bevestiging (of meteen met `-y`) pusht het `main` en
 maakt het de release `v<versie>` aan, met de bestanden erbij.
 

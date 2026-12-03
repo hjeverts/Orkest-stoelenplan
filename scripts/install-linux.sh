@@ -9,6 +9,9 @@
 #
 #   --scale=<factor>    let the app scale itself, e.g. --scale=1.5 with fractional scaling
 #                       under Hyprland with force_zero_scaling (see README)
+#   --language=<code>   name the menu item in one language only: en, nl or de. Without it
+#                       the menu item follows the language of the desktop ("Orchestra
+#                       Seating Plan", "Orkest stoelenplan", "Orchester-Sitzplan").
 #
 # No root needed: everything goes into ~/.local. Saved arrangements
 # (~/.local/share/Orkest.Stoelenplan/) are never touched, not even when uninstalling.
@@ -33,6 +36,21 @@ ICON_PNG=$DATA/icons/hicolor/256x256/apps/$ID.png
 fail() { echo "Error: $*" >&2; exit 1; }
 step() { echo "==> $*"; }
 
+# Menu item texts per language. English is the default; a new language only needs a line in
+# each table (see docs/adding-a-language.md).
+declare -A MENU_NAME=(
+    [en]="Orchestra Seating Plan"
+    [nl]="Orkest stoelenplan"
+    [de]="Orchester-Sitzplan"
+)
+declare -A MENU_COMMENT=(
+    [en]="Make a seating plan for the orchestra"
+    [nl]="Stoelenplan voor het orkest maken"
+    [de]="Sitzplan für das Orchester erstellen"
+)
+# Search words, in all languages together, so the app is found whatever the desktop language.
+KEYWORDS="orchestra;band;seating;seating plan;orkest;stoelen;stoelenplan;opstelling;Orchester;Sitzplan;Sitzordnung;"
+
 refresh_caches() {
     command -v update-desktop-database >/dev/null && update-desktop-database -q "$DATA/applications" || true
     command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t "$DATA/icons/hicolor" 2>/dev/null || true
@@ -41,6 +59,7 @@ refresh_caches() {
 source_file=""
 uninstall=false
 scale=""
+language=""
 for arg in "$@"; do
     case "$arg" in
         # --verwijder and --schaal are the option names before version 1.3.
@@ -48,7 +67,11 @@ for arg in "$@"; do
         --scale=*|--schaal=*)
             scale=${arg#*=}
             [[ "$scale" =~ ^[0-9]+([.][0-9]+)?$ ]] || fail "the scale must be a number, e.g. 1.5" ;;
-        -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --language=*)
+            language=${arg#*=}
+            [[ -n "${MENU_NAME[$language]:-}" ]] \
+                || fail "unknown language '$language'; choose one of: ${!MENU_NAME[*]}" ;;
+        -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) fail "unknown option $arg" ;;
         *) [[ -z "$source_file" ]] || fail "too many arguments"; source_file=$arg ;;
     esac
@@ -90,18 +113,29 @@ install -Dm755 "$source_file" "$PROGRAM"
 install -Dm644 "$ASSETS/icon.svg" "$ICON_SVG"
 install -Dm644 "$ASSETS/icon.png" "$ICON_PNG"
 mkdir -p "$(dirname "$DESKTOP")"
-cat > "$DESKTOP" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Orkest stoelenplan
-Comment=Stoelenplan voor het orkest maken
-Exec=${scale:+env AVALONIA_GLOBAL_SCALE_FACTOR=$scale }"$PROGRAM"
-Icon=$ID
-Terminal=false
-Categories=Office;
-Keywords=orkest;stoelen;stoelenplan;opstelling;
-StartupWMClass=$WM_CLASS
-EOF
+{
+    echo "[Desktop Entry]"
+    echo "Type=Application"
+    if [[ -n "$language" ]]; then
+        echo "Name=${MENU_NAME[$language]}"
+        echo "Comment=${MENU_COMMENT[$language]}"
+    else
+        # Name= is the English default; Name[nl]= etc. are picked by the desktop's language.
+        echo "Name=${MENU_NAME[en]}"
+        echo "Comment=${MENU_COMMENT[en]}"
+        for code in $(printf '%s\n' "${!MENU_NAME[@]}" | sort); do
+            [[ $code == en ]] && continue
+            echo "Name[$code]=${MENU_NAME[$code]}"
+            echo "Comment[$code]=${MENU_COMMENT[$code]}"
+        done
+    fi
+    echo "Exec=${scale:+env AVALONIA_GLOBAL_SCALE_FACTOR=$scale }\"$PROGRAM\""
+    echo "Icon=$ID"
+    echo "Terminal=false"
+    echo "Categories=Office;"
+    echo "Keywords=$KEYWORDS"
+    echo "StartupWMClass=$WM_CLASS"
+} > "$DESKTOP"
 refresh_caches
 
 echo "  program:    $PROGRAM"
@@ -111,4 +145,10 @@ case ":$PATH:" in
     *":$BIN_DIR:"*) ;;
     *) echo "Note: $BIN_DIR is not in your PATH; starting from the launcher still works." ;;
 esac
-echo "Done. Start the app from your app launcher (search for \"orkest\") or with: $ID"
+# The name the menu shows now: the chosen language, else the desktop's, else English.
+if [[ -z "$language" ]]; then
+    language=${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}
+    language=${language%%[_.@]*}
+    [[ -n "${MENU_NAME[$language]:-}" ]] || language=en
+fi
+echo "Done. Start the app from your app launcher (\"${MENU_NAME[$language]}\") or with: $ID"
