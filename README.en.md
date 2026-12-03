@@ -271,6 +271,20 @@ curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0
 export PATH="$HOME/.dotnet:$PATH"   # also put this in ~/.bashrc or ~/.zshrc
 ```
 
+### Checking a download
+
+Every release has a `SHA256SUMS` file with the SHA-256 checksums of the files. Put it in the same
+folder as your download, and check that the download is complete and unchanged:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing       # Linux
+shasum -a 256 -c SHA256SUMS --ignore-missing   # macOS
+```
+
+```powershell
+Get-FileHash .\OrkestStoelenplan-1.3.0-win-x64.exe   # Windows: compare with the line in SHA256SUMS
+```
+
 ### Windows
 
 Copy `OrkestStoelenplan.exe` to the target computer and start it with a double-click. Because
@@ -422,7 +436,8 @@ The script first checks that the working tree is clean, that you are on `main` a
 tag doesn't exist yet. Then it runs the tests, sets the version in the project (with a
 commit), builds for `win-x64`, `linux-x64`, `osx-arm64` and `osx-x64`, checks that every build
 contains every translation, and packages the files in `publish/release/`. Windows and Linux
-become single files, macOS a `.tar.gz`, so the file stays executable. After you confirm (or
+become single files, macOS a `.tar.gz`, so the file stays executable. A `SHA256SUMS` file with
+the checksums of all files comes with them. After you confirm (or
 right away with `-y`), it pushes `main` and creates the release `v<version>`, with the files
 attached.
 
