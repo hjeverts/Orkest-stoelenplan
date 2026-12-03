@@ -276,6 +276,20 @@ curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0
 export PATH="$HOME/.dotnet:$PATH"   # ook in ~/.bashrc of ~/.zshrc zetten
 ```
 
+### Een download controleren
+
+Bij elke release staat `SHA256SUMS`, met de SHA-256-controlegetallen van de bestanden. Zet dat
+bestand in dezelfde map als je download en controleer zo dat de download compleet en ongewijzigd is:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing       # Linux
+shasum -a 256 -c SHA256SUMS --ignore-missing   # macOS
+```
+
+```powershell
+Get-FileHash .\OrkestStoelenplan-1.3.0-win-x64.exe   # Windows: vergelijk met de regel in SHA256SUMS
+```
+
 ### Windows
 
 Kopieer `OrkestStoelenplan.exe` naar de doelcomputer en start hem met een dubbelklik.
@@ -429,7 +443,7 @@ Het script controleert eerst of de werkmap schoon is, of je op `main` zit en of 
 nog niet bestaat. Daarna draait het de tests, zet het de versie in het project (met een
 commit), bouwt het voor `win-x64`, `linux-x64`, `osx-arm64` en `osx-x64`, controleert het
 dat elke versie alle vertalingen bevat en pakt het de bestanden in `publish/release/`. Windows en Linux worden losse bestanden, macOS een `.tar.gz`, zodat het
-bestand uitvoerbaar blijft. Na je bevestiging (of meteen met `-y`) pusht het `main` en
+bestand uitvoerbaar blijft. Daarbij komt `SHA256SUMS` met de controlegetallen van alle bestanden. Na je bevestiging (of meteen met `-y`) pusht het `main` en
 maakt het de release `v<versie>` aan, met de bestanden erbij.
 
 ## Met de API

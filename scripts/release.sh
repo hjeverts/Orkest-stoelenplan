@@ -130,6 +130,15 @@ for rid in "${PLATFORMS[@]}"; do
     esac
     files+=("$target")
 done
+
+# Checksums, so a download can be checked: sha256sum -c SHA256SUMS --ignore-missing
+sums=$out/SHA256SUMS
+(
+    cd "$out"
+    names=("${files[@]##*/}")
+    if command -v sha256sum >/dev/null; then sha256sum "${names[@]}"; else shasum -a 256 "${names[@]}"; fi
+) > "$sums"
+files+=("$sums")
 ls -lh "${files[@]}"
 
 if $dry_run; then
