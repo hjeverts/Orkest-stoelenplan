@@ -486,4 +486,13 @@ zodat opgeslagen opstellingen van de API niet per ongeluk in git terechtkomen.
 
 ## Licentie
 
-Dit project is MIT-gelicentieerd, zie [LICENSE](LICENSE).
+Copyright © 2026 Hans Everts
+
+Orkest stoelenplan is vrije software: je mag het gebruiken, verspreiden en aanpassen onder de
+voorwaarden van de GNU General Public License, versie 3 of (naar keuze) een latere versie
+(`GPL-3.0-or-later`). Er is geen enkele garantie. De volledige tekst staat in [LICENSE](LICENSE).
+
+De versies tot en met 1.3 zijn uitgebracht onder de MIT-licentie en blijven dat.
+
+De gebruikte software van anderen en de licenties daarvan staan in
+[THIRD-PARTY.md](THIRD-PARTY.md).
