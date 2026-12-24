@@ -10,6 +10,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from . import windows_console
 from .storage import converter
 from .storage.converter import ConversionResult, ConversionStatus
 
@@ -37,6 +38,7 @@ wrong arguments."""
 
 
 def run(args: list[str]) -> int:
+    windows_console.connect()
     paths: list[str] = []
     in_place = False
     output_folder: Path | None = None

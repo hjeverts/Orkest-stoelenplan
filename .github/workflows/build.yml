@@ -1,0 +1,111 @@
+# Tests the Python app and builds it for every system. For a tag such as v2.0.0 it also makes a
+# draft release with the downloads; that only becomes public when someone publishes it.
+name: Build
+
+on:
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_LOCKED: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # An older Ubuntu, so the program also runs on distributions of a few years old.
+          - { name: linux-x64, os: ubuntu-22.04 }
+          - { name: windows-x64, os: windows-2025 }
+          - { name: macos-arm64, os: macos-15 }
+          - { name: macos-x64, os: macos-15-intel }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install what Qt needs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-xkb1 fonts-dejavu-core xvfb weston
+
+      - name: Test
+        run: uv run pytest
+
+      - name: Build
+        run: uv run --no-dev --group build packaging/build.py
+
+      - name: Start the program (Windows and macOS)
+        if: runner.os != 'Linux'
+        run: uv run --no-dev --group build packaging/check_build.py window-${{ matrix.name }}.png
+
+      - name: Start the program (X11 and Wayland)
+        if: runner.os == 'Linux'
+        run: |
+          export XDG_DATA_HOME="$RUNNER_TEMP/data" XDG_RUNTIME_DIR="$RUNNER_TEMP/runtime"
+          mkdir -p "$XDG_DATA_HOME"; mkdir -m 700 "$XDG_RUNTIME_DIR"
+          QT_QPA_PLATFORM=xcb xvfb-run -s "-screen 0 1440x900x24" \
+            uv run --no-dev --group build packaging/check_build.py window-${{ matrix.name }}.png
+          weston --backend=headless-backend.so --socket=wayland-test --idle-time=0 &
+          sleep 3
+          WAYLAND_DISPLAY=wayland-test QT_QPA_PLATFORM=wayland \
+            uv run --no-dev --group build packaging/check_build.py
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ matrix.name }}
+          path: dist/release/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: window-${{ matrix.name }}
+          path: window-*.png
+          if-no-files-found: ignore
+
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          merge-multiple: true
+      - name: Make a draft release
+        run: |
+          version=${TAG#v}
+          for system in linux-x64 windows-x64.exe macos-arm64.zip macos-x64.zip; do
+            [[ -f "OrchestraSeatingPlan-$version-$system" ]] ||
+              { echo "::error::No $system file for $version; is that the version in pyproject.toml?"; exit 1; }
+          done
+          sha256sum OrchestraSeatingPlan-* > SHA256SUMS
+          options=()
+          [[ "$version" =~ ^[0-9.]+$ ]] || options+=(--prerelease)
+          gh release create "$TAG" OrchestraSeatingPlan-* SHA256SUMS --verify-tag --draft \
+            --title "Orchestra Seating Plan $version" --generate-notes "${options[@]}"
