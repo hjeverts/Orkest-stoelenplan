@@ -17,6 +17,13 @@ bld/
 publish/
 out/
 
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+
 # User-specific / IDE files
 *.user
 *.userosscache
