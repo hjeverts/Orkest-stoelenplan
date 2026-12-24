@@ -91,6 +91,12 @@ def test_positions_keep_their_decimals():
     assert (chair.x, chair.y) == (413.0, 607.25)
 
 
+def test_empty_fields_get_their_default():
+    """The .NET app kept a null here, and could then stop working on it."""
+    content = '{ "formatVersion": 2, "name": null, "chairs": null }'
+    assert seating_file.read_arrangement(content) == Arrangement()
+
+
 def test_newer_format_is_refused_as_too_new():
     with pytest.raises(NewerFormatError):
         seating_file.read('{ "formatVersion": 3, "name": "x" }')
