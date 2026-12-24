@@ -1,0 +1,1041 @@
+# German translations for orkest-stoelenplan.
+# Copyright (C) 2026 Hans Everts
+# This file is distributed under the same license as the orkest-stoelenplan project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: orkest-stoelenplan 2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/hjeverts/Orkest-stoelenplan/issues\n"
+"POT-Creation-Date: 2026-12-24 19:40+0000\n"
+"PO-Revision-Date: 2026-12-24 19:40+0000\n"
+"Last-Translator: Hans Everts\n"
+"Language: de\n"
+"Language-Team: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Label before the arrangement name
+msgid "Name:"
+msgstr "Name:"
+
+msgid "Save"
+msgstr "Speichern"
+
+#. Placeholder of the list of saved arrangements
+msgid "Saved arrangement…"
+msgstr "Gespeicherte Aufstellung…"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Export…"
+msgstr "Exportieren…"
+
+#. Tooltip
+msgid "Save this arrangement as a file to share"
+msgstr "Diese Aufstellung als Datei speichern, um sie weiterzugeben"
+
+msgid "Import…"
+msgstr "Importieren…"
+
+#. Tooltip
+msgid "Add a shared arrangement from a file"
+msgstr "Eine weitergegebene Aufstellung aus einer Datei hinzufügen"
+
+msgid "PDF…"
+msgstr "PDF…"
+
+#. Tooltip
+msgid "Save the seating plan as a PDF, to print or send"
+msgstr "Den Sitzplan als PDF speichern, zum Drucken oder Versenden"
+
+msgid "Member list…"
+msgstr "Mitgliederliste…"
+
+#. Tooltip
+msgid "Save the list of musicians (by instrument, part and name) as a PDF"
+msgstr "Die Liste der Musiker (nach Instrument, Stimme und Name) als PDF speichern"
+
+#. Tooltip
+msgid "Type of orchestra for the standard arrangement"
+msgstr "Orchesterart für die Standardaufstellung"
+
+msgid "Standard arrangement"
+msgstr "Standardaufstellung"
+
+msgid "↶ Undo"
+msgstr "↶ Rückgängig"
+
+#. Puts every musician without a chair on a free chair for their instrument
+msgid "Seat automatically"
+msgstr "Automatisch einteilen"
+
+msgid "Align chairs"
+msgstr "Stühle ausrichten"
+
+#. Tooltip
+msgid "Space the chairs in each row evenly, without changing their order"
+msgstr "Die Stühle jeder Reihe gleichmäßig verteilen, ohne die Reihenfolge zu ändern"
+
+msgid "Manage instruments…"
+msgstr "Instrumente verwalten…"
+
+#. Tooltip of the language picker
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Musicians"
+msgstr "Musiker"
+
+#. Placeholder in the name field
+msgid "Name"
+msgstr "Name"
+
+msgid "Add musician"
+msgstr "Musiker hinzufügen"
+
+msgid "Drag a name onto a chair. Double-click to change the name or instrument, right-click to remove."
+msgstr ""
+"Einen Namen auf einen Stuhl ziehen. Doppelklick zum Ändern von Name oder Instrument, Rechtsklick "
+"zum Entfernen."
+
+#. Context menu of a musician
+msgid "Edit…"
+msgstr "Bearbeiten…"
+
+msgid "Chairs"
+msgstr "Stühle"
+
+#. Placeholder; a part is the voice a chair plays, like 1st or 2nd clarinet
+msgid "Part (optional), e.g. 1, 2 or Solo"
+msgstr "Stimme (optional), z. B. 1 oder Solo"
+
+msgid "Add chair"
+msgstr "Stuhl hinzufügen"
+
+msgid "Drag chairs to move them. Right-click a chair to empty or remove it."
+msgstr "Stühle zum Verschieben ziehen. Rechtsklick auf einen Stuhl, um ihn zu leeren oder zu entfernen."
+
+#. Context menu of a chair: take the musician off it
+msgid "Empty chair"
+msgstr "Stuhl leeren"
+
+#. Context menu of a chair
+msgid "Remove chair"
+msgstr "Stuhl entfernen"
+
+#. Tooltip of an empty chair; {0} = instrument (and part)
+#, python-brace-format
+msgid "{0} – empty"
+msgstr "{0} – frei"
+
+#. Fits in a small circle; keep it short
+msgid "Conductor"
+msgstr "Dirigent"
+
+#. Below the stage
+msgid "▼ audience ▼"
+msgstr "▼ Publikum ▼"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Instrument"
+msgstr "Instrument"
+
+#. Date format for dates in PDFs (d = day, M = month, MMMM = month name, yyyy = year)
+msgid "d MMMM yyyy"
+msgstr "d.M.yyyy"
+
+#. Window title
+msgid "Edit musician"
+msgstr "Musiker bearbeiten"
+
+#. Window title
+msgid "Arrangement already exists"
+msgstr "Aufstellung existiert bereits"
+
+#. {0} = existing name, {1} = suggested new name
+#, python-brace-format
+msgid ""
+"There is already an arrangement “{0}”. Do you want to overwrite it, or save the imported "
+"arrangement as “{1}”?"
+msgstr ""
+"Es gibt bereits eine Aufstellung „{0}“. Soll sie überschrieben werden, oder soll die importierte "
+"Aufstellung als „{1}“ gespeichert werden?"
+
+msgid "Overwrite"
+msgstr "Überschreiben"
+
+#. {0} = suggested new name
+#, python-brace-format
+msgid "Save as “{0}”"
+msgstr "Als „{0}“ speichern"
+
+#. Window title
+msgid "Manage instruments"
+msgstr "Instrumente verwalten"
+
+msgid "New instrument"
+msgstr "Neues Instrument"
+
+#. Placeholder
+msgid "Name, e.g. Ukulele"
+msgstr "Name, z. B. Ukulele"
+
+#. Placeholder; the abbreviation is shown on the chair (max. 6 characters)
+msgid "Abbreviation"
+msgstr "Abkürzung"
+
+#. Tooltip
+msgid "Group (determines the place in the lists)"
+msgstr "Gruppe (bestimmt die Position in den Auswahllisten)"
+
+#. Tooltip
+msgid "Colour of the chair"
+msgstr "Farbe des Stuhls"
+
+msgid "Add instrument"
+msgstr "Instrument hinzufügen"
+
+msgid "All instruments"
+msgstr "Alle Instrumente"
+
+#. Shown instead of the Remove button for built-in instruments
+msgid "standard"
+msgstr "Standard"
+
+msgid "Standard instruments cannot be removed; custom instruments can."
+msgstr "Standardinstrumente können nicht entfernt werden, eigene Instrumente schon."
+
+#, python-brace-format
+msgid "There is already an instrument “{0}”."
+msgstr "Es gibt bereits ein Instrument „{0}“."
+
+#, python-brace-format
+msgid "“{0}” added."
+msgstr "„{0}“ hinzugefügt."
+
+#, python-brace-format
+msgid "“{0}” is still used by a chair or musician in this arrangement."
+msgstr "„{0}“ wird in dieser Aufstellung noch von einem Stuhl oder Musiker verwendet."
+
+#, python-brace-format
+msgid "“{0}” removed."
+msgstr "„{0}“ entfernt."
+
+#. {0} = error message
+#, python-brace-format
+msgid "Saving the instruments failed: {0}"
+msgstr "Speichern der Instrumente fehlgeschlagen: {0}"
+
+#. File type in the file dialog
+msgid "Seating plan (JSON)"
+msgstr "Sitzplan (JSON)"
+
+#. File type in the file dialog
+msgid "PDF document"
+msgstr "PDF-Dokument"
+
+#. File dialog title
+msgid "Export arrangement"
+msgstr "Aufstellung exportieren"
+
+#. File dialog title
+msgid "Import arrangement"
+msgstr "Aufstellung importieren"
+
+#. File dialog title
+msgid "Save seating plan as PDF"
+msgstr "Sitzplan als PDF speichern"
+
+#. {0} = file name
+#, python-brace-format
+msgid "Seating plan saved as PDF “{0}”."
+msgstr "Sitzplan als PDF „{0}“ gespeichert."
+
+#. {0} = error message
+#, python-brace-format
+msgid "Creating the PDF failed: {0}"
+msgstr "Erstellen der PDF fehlgeschlagen: {0}"
+
+#. File dialog title
+msgid "Save member list as PDF"
+msgstr "Mitgliederliste als PDF speichern"
+
+#. Title of the PDF and suggested file name; {0} = arrangement name
+#, python-brace-format
+msgid "Member list {0}"
+msgstr "Mitgliederliste {0}"
+
+#. {0} = file name
+#, python-brace-format
+msgid "Member list saved as PDF “{0}”."
+msgstr "Mitgliederliste als PDF „{0}“ gespeichert."
+
+#. Column header in the member list PDF
+msgid "Part"
+msgstr "Stimme"
+
+msgid "No musicians have been added yet."
+msgstr "Es wurden noch keine Musiker hinzugefügt."
+
+#. {0} = number of musicians, {1} = date
+#, python-brace-format
+msgid "{0} musicians · {1}"
+msgstr "{0} Musiker · {1}"
+
+#, python-brace-format
+msgid "Page {0} of {1}"
+msgstr "Seite {0} von {1}"
+
+#. First message in the status bar
+msgid "Add musicians and drag them onto a chair. You can also drag the chairs themselves."
+msgstr "Musiker hinzufügen und auf einen Stuhl ziehen. Auch die Stühle selbst lassen sich verschieben."
+
+#. Name of a new arrangement
+msgid "New arrangement"
+msgstr "Neue Aufstellung"
+
+#. {0} = error message
+#, python-brace-format
+msgid "Could not load the saved data: {0}"
+msgstr "Gespeicherte Daten konnten nicht geladen werden: {0}"
+
+#. Right side of the status bar
+#, python-brace-format
+msgid "{0} of {1} musicians seated · {2} of {3} chairs occupied"
+msgstr "{0} von {1} Musikern platziert · {2} von {3} Stühlen besetzt"
+
+#. The name of your language, in your language, e.g. “Français”. Shown in the language picker.
+msgctxt "this language"
+msgid "English"
+msgstr "Deutsch"
+
+#. Shown after choosing this language
+msgid "The language is now English."
+msgstr "Die Sprache ist jetzt Deutsch."
+
+#. {0} = folder
+#, python-brace-format
+msgid "Your saved data has been converted to the new file format. A backup is in {0}."
+msgstr ""
+"Deine gespeicherten Daten wurden in das neue Dateiformat umgewandelt. Eine Sicherungskopie liegt "
+"in {0}."
+
+#. {0} = file names, {1} = folder
+#, python-brace-format
+msgid ""
+"Your saved data has been converted to the new file format, except {0}: those could not be read "
+"and are only in the backup in {1}."
+msgstr ""
+"Deine gespeicherten Daten wurden in das neue Dateiformat umgewandelt, außer {0}: Diese konnten "
+"nicht gelesen werden und liegen nur in der Sicherungskopie in {1}."
+
+#, python-brace-format
+msgid "“{0}” cannot be used as the name of an arrangement."
+msgstr "„{0}“ kann nicht als Name einer Aufstellung verwendet werden."
+
+#. Follows “Opening failed: ”; starts lower case. “Orkest stoelenplan” is the app name, do not
+#. translate
+msgid "the file was made with a newer version of Orkest stoelenplan; please update the app."
+msgstr ""
+"die Datei wurde mit einer neueren Version von Orkest stoelenplan erstellt; bitte die App "
+"aktualisieren."
+
+#. Follows “Opening failed: ”; starts lower case
+msgid "the file is not a valid seating plan."
+msgstr "die Datei ist kein gültiger Sitzplan."
+
+#. {0} = musician, {1} = their instrument, {2} = instrument of the chair
+#, python-brace-format
+msgid "Note: {0} ({1}) is now on a chair for {2}."
+msgstr "Achtung: {0} ({1}) sitzt jetzt auf einem Stuhl für {2}."
+
+#. {0} = musician, {1} = their instrument, {2} = instrument of the chair
+#, python-brace-format
+msgid "Note: {0} ({1}) is on a chair for {2}."
+msgstr "Achtung: {0} ({1}) sitzt auf einem Stuhl für {2}."
+
+#, python-brace-format
+msgid "“{0}” is now called “{1}”."
+msgstr "„{0}“ heißt jetzt „{1}“."
+
+#. {0} = musician, {1} = instrument
+#, python-brace-format
+msgid "{0} now plays {1}."
+msgstr "{0} spielt jetzt {1}."
+
+#. {0} = instrument (and part)
+#, python-brace-format
+msgid "Chair for {0} added; drag it to the right place."
+msgstr "Stuhl für {0} hinzugefügt; bitte an die richtige Stelle ziehen."
+
+#. {0} = instrument (and part), {1} = e.g. “the other chairs for Clarinet”
+#, python-brace-format
+msgid "Chair for {0} added next to {1}."
+msgstr "Stuhl für {0} bei {1} hinzugefügt."
+
+#. {0} = instrument (and part), {1} = e.g. “the other chairs for Clarinet”, {2} = number of chairs
+#, python-brace-format
+msgid "Chair for {0} added next to {1}; 1 chair moved over a little."
+msgid_plural "Chair for {0} added next to {1}; {2} chairs moved over a little."
+msgstr[0] "Stuhl für {0} bei {1} hinzugefügt; 1 Stuhl wurde etwas verschoben."
+msgstr[1] "Stuhl für {0} bei {1} hinzugefügt; {2} Stühle wurden etwas verschoben."
+
+#. Fills {1} of “Chair for {0} added next to {1}.”; {0} = instrument, {1} = part
+#, python-brace-format
+msgid "the other chairs for {0} ({1})"
+msgstr "den anderen Stühlen für {0} ({1})"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+#, python-brace-format
+msgid "the other chairs for {0}"
+msgstr "den anderen Stühlen für {0}"
+
+#. {0} = e.g. “a brass band”
+#, python-brace-format
+msgid "Standard arrangement for {0} set out; all chairs are empty again."
+msgstr "Standardaufstellung für {0} aufgestellt; alle Stühle sind wieder frei."
+
+msgid "Everyone has been seated."
+msgstr "Alle wurden eingeteilt."
+
+#. {0} = list of names
+#, python-brace-format
+msgid "No free chair for their own instrument for: {0}."
+msgstr "Kein freier Stuhl für das eigene Instrument von: {0}."
+
+#. Refers to the Undo button
+msgid "Chairs aligned. Not happy with it? Use Undo."
+msgstr "Stühle ausgerichtet. Nicht zufrieden? „Rückgängig“ verwenden."
+
+#, python-brace-format
+msgid "Arrangement “{0}” saved."
+msgstr "Aufstellung „{0}“ gespeichert."
+
+#. {0} = error message
+#, python-brace-format
+msgid "Saving failed: {0}"
+msgstr "Speichern fehlgeschlagen: {0}"
+
+#, python-brace-format
+msgid "Arrangement “{0}” does not exist (any more)."
+msgstr "Aufstellung „{0}“ existiert nicht (mehr)."
+
+#, python-brace-format
+msgid "Arrangement “{0}” opened."
+msgstr "Aufstellung „{0}“ geöffnet."
+
+#. {0} = error message
+#, python-brace-format
+msgid "Opening failed: {0}"
+msgstr "Öffnen fehlgeschlagen: {0}"
+
+#. {0} = file name
+#, python-brace-format
+msgid "Arrangement exported to “{0}”."
+msgstr "Aufstellung nach „{0}“ exportiert."
+
+#. {0} = error message
+#, python-brace-format
+msgid "Exporting failed: {0}"
+msgstr "Exportieren fehlgeschlagen: {0}"
+
+#. {0} = file name
+#, python-brace-format
+msgid "“{0}” does not contain an arrangement."
+msgstr "„{0}“ enthält keine Aufstellung."
+
+#. {0} = file name. “Orkest stoelenplan” is the app name, do not translate
+#, python-brace-format
+msgid "“{0}” was made with a newer version of Orkest stoelenplan; please update the app."
+msgstr ""
+"„{0}“ wurde mit einer neueren Version von Orkest stoelenplan erstellt; bitte die App "
+"aktualisieren."
+
+#. {0} = file name
+#, python-brace-format
+msgid "“{0}” is not a valid seating plan file."
+msgstr "„{0}“ ist keine gültige Sitzplan-Datei."
+
+#. {0} = error message
+#, python-brace-format
+msgid "Importing failed: {0}"
+msgstr "Importieren fehlgeschlagen: {0}"
+
+#, python-brace-format
+msgid "Arrangement “{0}” imported."
+msgstr "Aufstellung „{0}“ importiert."
+
+#. {0} = e.g. “add chair”
+#, python-brace-format
+msgid "Undo: {0} (Ctrl+Z)"
+msgstr "Rückgängig: {0} (Strg+Z)"
+
+#. Tooltip of the Undo button
+msgid "There is nothing to undo"
+msgstr "Es gibt nichts rückgängig zu machen"
+
+#. {0} = e.g. “add chair”
+#, python-brace-format
+msgid "Undone: {0}."
+msgstr "Rückgängig gemacht: {0}."
+
+#. Action that can be undone; {0} = musician
+#, python-brace-format
+msgid "seat {0}"
+msgstr "{0} platzieren"
+
+#. Action that can be undone; {0} = musician
+#, python-brace-format
+msgid "edit {0}"
+msgstr "{0} bearbeiten"
+
+#. Action that can be undone; {0} = musician
+#, python-brace-format
+msgid "add {0}"
+msgstr "{0} hinzufügen"
+
+#. Action that can be undone; {0} = musician
+#, python-brace-format
+msgid "remove {0}"
+msgstr "{0} entfernen"
+
+#. Action that can be undone
+msgid "add chair"
+msgstr "Stuhl hinzufügen"
+
+#. Action that can be undone
+msgid "remove chair"
+msgstr "Stuhl entfernen"
+
+#. Action that can be undone
+msgid "move chair"
+msgstr "Stuhl verschieben"
+
+#. Action that can be undone; {0} = musician
+#, python-brace-format
+msgid "empty chair ({0})"
+msgstr "Stuhl leeren ({0})"
+
+#. Action that can be undone
+msgid "standard arrangement"
+msgstr "Standardaufstellung"
+
+#. Action that can be undone
+msgid "seat automatically"
+msgstr "automatisch einteilen"
+
+#. Action that can be undone
+msgid "align chairs"
+msgstr "Stühle ausrichten"
+
+#. Action that can be undone; {0} = arrangement
+#, python-brace-format
+msgid "open “{0}”"
+msgstr "„{0}“ öffnen"
+
+#. Action that can be undone; {0} = arrangement
+#, python-brace-format
+msgid "import “{0}”"
+msgstr "„{0}“ importieren"
+
+#. Instrument in a file that this computer does not know; {0} = its id
+#, python-brace-format
+msgid "Unknown ({0})"
+msgstr "Unbekannt ({0})"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+msgid "the strings"
+msgstr "den Streichern"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+msgid "the woodwinds"
+msgstr "den Holzbläsern"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+msgid "the saxophones"
+msgstr "den Saxophonen"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+msgid "the brass"
+msgstr "den Blechbläsern"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+msgid "the percussion"
+msgstr "dem Schlagwerk"
+
+#. Fills {1} of “Chair for {0} added next to {1}.”
+msgid "the rhythm section"
+msgstr "der Rhythmusgruppe"
+
+msgid "Symphony orchestra"
+msgstr "Sinfonieorchester"
+
+#. Wind band with woodwinds, brass and percussion
+msgid "Concert band"
+msgstr "Blasorchester"
+
+#. Flugelhorns, saxophones and brass, no other woodwinds
+msgid "Fanfare band"
+msgstr "Fanfareorchester"
+
+#. British-style brass band
+msgid "Brass band"
+msgstr "Brass Band"
+
+msgid "Big band"
+msgstr "Bigband"
+
+#. Fills {0} of “Standard arrangement for {0} set out; …”
+msgid "a symphony orchestra"
+msgstr "ein Sinfonieorchester"
+
+#. Fills {0} of “Standard arrangement for {0} set out; …”
+msgid "a concert band"
+msgstr "ein Blasorchester"
+
+#. Fills {0} of “Standard arrangement for {0} set out; …”
+msgid "a fanfare band"
+msgstr "ein Fanfareorchester"
+
+#. Fills {0} of “Standard arrangement for {0} set out; …”
+msgid "a brass band"
+msgstr "eine Brass Band"
+
+#. Fills {0} of “Standard arrangement for {0} set out; …”
+msgid "a big band"
+msgstr "eine Bigband"
+
+msgid "Strings"
+msgstr "Streicher"
+
+msgid "Woodwinds"
+msgstr "Holzbläser"
+
+msgid "Saxophones"
+msgstr "Saxophone"
+
+msgid "Brass"
+msgstr "Blechbläser"
+
+msgid "Percussion"
+msgstr "Schlagwerk"
+
+msgid "Rhythm section"
+msgstr "Rhythmusgruppe"
+
+msgid "Other"
+msgstr "Sonstige"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Violin"
+msgstr "Violine"
+
+#. Instrument name. German: Viola, as in scores (not Bratsche).
+msgctxt "instrument"
+msgid "Viola"
+msgstr "Viola"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Cello"
+msgstr "Cello"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Double bass"
+msgstr "Kontrabass"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Piccolo"
+msgstr "Piccoloflöte"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Flute"
+msgstr "Flöte"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Oboe"
+msgstr "Oboe"
+
+#. Instrument name. American English: English horn.
+msgctxt "instrument"
+msgid "Cor anglais"
+msgstr "Englischhorn"
+
+#. Instrument name. Eb = E flat.
+msgctxt "instrument"
+msgid "Eb clarinet"
+msgstr "Es-Klarinette"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Clarinet"
+msgstr "Klarinette"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Alto clarinet"
+msgstr "Altklarinette"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Bass clarinet"
+msgstr "Bassklarinette"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Bassoon"
+msgstr "Fagott"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Contrabassoon"
+msgstr "Kontrafagott"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Soprano saxophone"
+msgstr "Sopransaxophon"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Alto saxophone"
+msgstr "Altsaxophon"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Tenor saxophone"
+msgstr "Tenorsaxophon"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Baritone saxophone"
+msgstr "Baritonsaxophon"
+
+#. Instrument name. Brass band.
+msgctxt "instrument"
+msgid "Soprano cornet (Eb)"
+msgstr "Soprankornett (Es)"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Cornet"
+msgstr "Kornett"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Trumpet"
+msgstr "Trompete"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Flugelhorn"
+msgstr "Flügelhorn"
+
+#. Instrument name. The Eb horn of brass bands. German: Althorn; the German Tenorhorn is a different
+#. instrument.
+msgctxt "instrument"
+msgid "Tenor horn (Eb)"
+msgstr "Althorn (Es)"
+
+#. Instrument name. French horn.
+msgctxt "instrument"
+msgid "Horn"
+msgstr "Horn"
+
+#. Instrument name. Baritone horn, not the saxophone.
+msgctxt "instrument"
+msgid "Baritone"
+msgstr "Bariton"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Euphonium"
+msgstr "Euphonium"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Trombone"
+msgstr "Posaune"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Bass trombone"
+msgstr "Bassposaune"
+
+#. Instrument name. Eb tuba of brass and fanfare bands.
+msgctxt "instrument"
+msgid "Eb bass"
+msgstr "Es-Bass"
+
+#. Instrument name. Bb tuba of brass and fanfare bands.
+msgctxt "instrument"
+msgid "Bb bass"
+msgstr "B-Bass"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Tuba"
+msgstr "Tuba"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Timpani"
+msgstr "Pauken"
+
+#. Instrument name. Orchestral percussion, not the drum kit. German: Schlagwerk, never Schlagzeug.
+msgctxt "instrument"
+msgid "Percussion"
+msgstr "Schlagwerk"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Mallets (xylophone, marimba, …)"
+msgstr "Stabspiele (Xylophon, Marimba, …)"
+
+#. Instrument name. The drum kit of a big band. German: Schlagzeug, used only for the drum kit.
+msgctxt "instrument"
+msgid "Drum kit"
+msgstr "Schlagzeug"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Piano / keyboards"
+msgstr "Klavier / Keyboard"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Guitar"
+msgstr "Gitarre"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Bass guitar"
+msgstr "E-Bass"
+
+#. Instrument name
+msgctxt "instrument"
+msgid "Harp"
+msgstr "Harfe"
+
+#. Instrument name. Singers.
+msgctxt "instrument"
+msgid "Vocals"
+msgstr "Gesang"
+
+#. Short label on a chair for: Violin. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Vn"
+msgstr "Vl"
+
+#. Short label on a chair for: Viola. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Va"
+msgstr "Va"
+
+#. Short label on a chair for: Cello. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Vc"
+msgstr "Vc"
+
+#. Short label on a chair for: Double bass. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Db"
+msgstr "Kb"
+
+#. Short label on a chair for: Piccolo. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Picc"
+msgstr "Picc"
+
+#. Short label on a chair for: Flute. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Fl"
+msgstr "Fl"
+
+#. Short label on a chair for: Oboe. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Ob"
+msgstr "Ob"
+
+#. Short label on a chair for: Cor anglais. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "CA"
+msgstr "Eh"
+
+#. Short label on a chair for: Eb clarinet. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Eb cl"
+msgstr "Es-Kl"
+
+#. Short label on a chair for: Clarinet. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Cl"
+msgstr "Kl"
+
+#. Short label on a chair for: Alto clarinet. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "A.cl"
+msgstr "Akl"
+
+#. Short label on a chair for: Bass clarinet. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "B.cl"
+msgstr "Bkl"
+
+#. Short label on a chair for: Bassoon. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Bsn"
+msgstr "Fg"
+
+#. Short label on a chair for: Contrabassoon. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Cbsn"
+msgstr "Kfg"
+
+#. Short label on a chair for: Soprano saxophone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "S.sax"
+msgstr "S.sax"
+
+#. Short label on a chair for: Alto saxophone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "A.sax"
+msgstr "A.sax"
+
+#. Short label on a chair for: Tenor saxophone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "T.sax"
+msgstr "T.sax"
+
+#. Short label on a chair for: Baritone saxophone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "B.sax"
+msgstr "B.sax"
+
+#. Short label on a chair for: Soprano cornet (Eb). At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Sop"
+msgstr "Sop"
+
+#. Short label on a chair for: Cornet. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Cnt"
+msgstr "Kor"
+
+#. Short label on a chair for: Trumpet. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Tpt"
+msgstr "Trp"
+
+#. Short label on a chair for: Flugelhorn. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Flg"
+msgstr "Flh"
+
+#. Short label on a chair for: Tenor horn (Eb). At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "T.hn"
+msgstr "Ahn"
+
+#. Short label on a chair for: Horn. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Hn"
+msgstr "Hr"
+
+#. Short label on a chair for: Baritone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Bar"
+msgstr "Bar"
+
+#. Short label on a chair for: Euphonium. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Euph"
+msgstr "Euph"
+
+#. Short label on a chair for: Trombone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Tbn"
+msgstr "Pos"
+
+#. Short label on a chair for: Bass trombone. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "B.tbn"
+msgstr "Bpos"
+
+#. Short label on a chair for: Eb bass. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Eb b"
+msgstr "Es-B"
+
+#. Short label on a chair for: Bb bass. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Bb b"
+msgstr "B-B"
+
+#. Short label on a chair for: Tuba. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Tba"
+msgstr "Tb"
+
+#. Short label on a chair for: Timpani. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Timp"
+msgstr "Pk"
+
+#. Short label on a chair for: Percussion. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Perc"
+msgstr "Schlw"
+
+#. Short label on a chair for: Mallets (xylophone, marimba, …). At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Mal"
+msgstr "Stab"
+
+#. Short label on a chair for: Drum kit. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Dr"
+msgstr "Schlz"
+
+#. Short label on a chair for: Piano / keyboards. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Pno"
+msgstr "Klav"
+
+#. Short label on a chair for: Guitar. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Gtr"
+msgstr "Git"
+
+#. Short label on a chair for: Bass guitar. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "B.gtr"
+msgstr "E-B"
+
+#. Short label on a chair for: Harp. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Hp"
+msgstr "Hf"
+
+#. Short label on a chair for: Vocals. At most 5 characters, so it fits.
+msgctxt "abbreviation"
+msgid "Voc"
+msgstr "Ges"
+

@@ -134,6 +134,11 @@ uv run orkest-stoelenplan   # still an empty window
 uv run pytest
 ```
 
+The texts are in English in `src/orchestra_seating/texts.py`; the translations are gettext files
+(`locale/nl.po`, `locale/de.po`), which you can edit with e.g. [Poedit](https://poedit.net/). After
+a change in `texts.py`, `scripts/update-translations.sh` brings them up to date. As long as the .NET
+app exists, a changed text also has to go into the `.resx` files; a test checks that.
+
 ### File format and older versions
 
 Every file the app writes (saved arrangement, export, custom instruments) is JSON with English

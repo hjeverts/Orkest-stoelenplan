@@ -140,6 +140,12 @@ uv run orkest-stoelenplan   # nu nog een leeg venster
 uv run pytest
 ```
 
+De teksten staan in het Engels in `src/orchestra_seating/texts.py`; de vertalingen zijn
+gettext-bestanden (`locale/nl.po`, `locale/de.po`), te bewerken met bijvoorbeeld
+[Poedit](https://poedit.net/). Na een wijziging in `texts.py` werkt
+`scripts/update-translations.sh` ze bij. Zolang de .NET-app er nog is, moet een tekstwijziging ook
+in de `.resx`-bestanden; een test controleert dat.
+
 ### Bestandsformaat en oudere versies
 
 Elk bestand dat de app schrijft (opgeslagen opstelling, export, eigen instrumenten) is JSON

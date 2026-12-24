@@ -13,14 +13,31 @@ dependencies = ["PyQt6>=6.12,<7"]
 orkest-stoelenplan = "orchestra_seating.__main__:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-qt>=4.4"]
+dev = ["babel>=2.16", "pytest>=8", "pytest-qt>=4.4"]
 
 [build-system]
-requires = ["uv_build>=0.9,<1"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.27", "babel>=2.16"]
+build-backend = "hatchling.build"
 
-[tool.uv.build-backend]
-module-name = "orchestra_seating"
+[tool.hatch.build]
+# The compiled translations are not in git, but do belong in the package.
+artifacts = ["src/orchestra_seating/locale/*.mo"]
+
+[tool.hatch.build.hooks.custom]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orchestra_seating"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/orchestra_seating", "hatch_build.py", "LICENSE", "LICENSES", "THIRD-PARTY.md", "README.en.md"]
+
+[tool.uv]
+# "uv run" builds again when a translation changed.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "hatch_build.py" },
+    { file = "src/orchestra_seating/locale/*.po" },
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
