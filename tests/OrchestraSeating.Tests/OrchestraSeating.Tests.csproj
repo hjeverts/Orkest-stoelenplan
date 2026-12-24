@@ -25,8 +25,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- A data folder in file format 1, written by version 1.2 (invented names). -->
-    <None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- A data folder in file format 1, written by version 1.2 (invented names);
+         shared with the Python tests. -->
+    <None Include="..\fixtures\**\*" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

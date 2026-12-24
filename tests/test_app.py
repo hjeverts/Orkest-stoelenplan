@@ -27,7 +27,7 @@ def test_app_starts_and_stops():
         "    def showEvent(self, event):\n"
         "        super().showEvent(event)\n"
         "        QTimer.singleShot(0, self.close)\n"
-        "__main__.MainWindow = Window\n"
+        "main_window.MainWindow = Window\n"
         "sys.exit(__main__.main())\n"
     )
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=30)
