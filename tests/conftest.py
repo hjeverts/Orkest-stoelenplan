@@ -7,6 +7,9 @@ from pathlib import Path
 import pytest
 
 from orchestra_seating import i18n
+from orchestra_seating.app import set_up
+from orchestra_seating.session import Session
+from orchestra_seating.storage.store import JsonFileStore
 
 # Build the windows without showing them on the screen. Set QT_QPA_PLATFORM to see them.
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -34,3 +37,14 @@ def _english():
     i18n.set_language("en")
     yield
     i18n.set_language("en")
+
+
+@pytest.fixture
+def store(tmp_path: Path) -> JsonFileStore:
+    return JsonFileStore(tmp_path / "store")
+
+
+@pytest.fixture
+def session(qapp, store: JsonFileStore) -> Session:
+    set_up(qapp)
+    return Session(store)

@@ -52,7 +52,8 @@ def test_converts_a_format1_data_folder_after_making_a_backup(old_data):
     assert (report.migrated, report.converted, report.failed) == (True, 2, [])
     assert report.backup_folder == old_data / "backup-1.2"
     # The backup holds the untouched originals; the old layout is gone.
-    assert {p.relative_to(report.backup_folder): p.read_bytes() for p in report.backup_folder.rglob("*.json")} == originals
+    backup = report.backup_folder
+    assert {p.relative_to(backup): p.read_bytes() for p in backup.rglob("*.json")} == originals
     assert sorted(p.name for p in old_data.iterdir()) == ["arrangements", "backup-1.2", "instruments.json"]
 
     # The store finds everything in the new layout.
