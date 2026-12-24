@@ -48,6 +48,11 @@ def our_text(key):
 @pytest.mark.parametrize(("language", "file"), [("en", "Strings"), ("nl", "Strings.nl"), ("de", "Strings.de")])
 def test_nothing_was_lost(language, file):
     i18n.set_language(language)
-    theirs = {d.get("name"): d.findtext("value") for d in ET.parse(RESX / f"{file}.resx").getroot().iter("data")}
+    root = ET.parse(RESX / f"{file}.resx").getroot()
+    # Only the name of the app has changed.
+    theirs = {
+        d.get("name"): d.findtext("value").replace("Orkest stoelenplan", "Orchestra Seating Plan")
+        for d in root.iter("data")
+    }
     assert len(theirs) == 231
     assert {key: our_text(key) for key in theirs} == theirs

@@ -39,7 +39,7 @@ class MainWindow(QWidget):
         self._texts: list[Callable[[], None]] = []
 
         # The product name, the same in every language.
-        self.setWindowTitle("Orkest stoelenplan")
+        self.setWindowTitle("Orchestra Seating Plan")
         self.setWindowIcon(style.icon())
         self.setMinimumSize(900, 600)
         self.resize(1400, 850)

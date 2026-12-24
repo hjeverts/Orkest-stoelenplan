@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Hans Everts
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""``OrkestStoelenplan --convert``: converts files of an older version without opening the app.
+"""``orchestra-seating-plan --convert``: converts files of an older version without opening the app.
 
 For example exports that were shared before version 1.3.
 """
@@ -18,7 +18,7 @@ NAME = "--convert"
 _USAGE = """\
 Converts seating plan files of version 1.2 and earlier to the current file format.
 
-Usage: OrkestStoelenplan --convert [options] <file or folder>...
+Usage: orchestra-seating-plan --convert [options] <file or folder>...
 
   <file or folder>   a .json file (saved arrangement, export or instrument list),
                      or a folder: all .json files in it and its subfolders
@@ -98,7 +98,7 @@ def _describe(source: Path, result: ConversionResult) -> str:
 
 def _usage_error(message: str) -> int:
     print(f"Error: {message}", file=sys.stderr)
-    print(f"Run 'OrkestStoelenplan {NAME} --help' for help.", file=sys.stderr)
+    print(f"Run 'orchestra-seating-plan {NAME} --help' for help.", file=sys.stderr)
     return 2
 
 

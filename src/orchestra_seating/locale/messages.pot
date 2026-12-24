@@ -1,14 +1,14 @@
-# Translations template for orkest-stoelenplan.
+# Translations template for orchestra-seating-plan.
 # Copyright (C) 2026 Hans Everts
-# This file is distributed under the same license as the orkest-stoelenplan project.
+# This file is distributed under the same license as the orchestra-seating-plan project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: orkest-stoelenplan VERSION\n"
-"Report-Msgid-Bugs-To: https://github.com/hjeverts/Orkest-stoelenplan/issues\n"
-"POT-Creation-Date: 2026-12-24 20:41+0100\n"
+"Project-Id-Version: orchestra-seating-plan VERSION\n"
+"Report-Msgid-Bugs-To: https://github.com/hjeverts/orchestra-seating-plan/issues\n"
+"POT-Creation-Date: 2026-12-24 20:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -337,9 +337,9 @@ msgstr ""
 msgid "“{0}” cannot be used as the name of an arrangement."
 msgstr ""
 
-#. Follows “Opening failed: ”; starts lower case. “Orkest stoelenplan” is the app name, do not
+#. Follows “Opening failed: ”; starts lower case. “Orchestra Seating Plan” is the app name, do not
 #. translate
-msgid "the file was made with a newer version of Orkest stoelenplan; please update the app."
+msgid "the file was made with a newer version of Orchestra Seating Plan; please update the app."
 msgstr ""
 
 #. Follows “Opening failed: ”; starts lower case
@@ -446,9 +446,9 @@ msgstr ""
 msgid "“{0}” does not contain an arrangement."
 msgstr ""
 
-#. {0} = file name. “Orkest stoelenplan” is the app name, do not translate
+#. {0} = file name. “Orchestra Seating Plan” is the app name, do not translate
 #, python-brace-format
-msgid "“{0}” was made with a newer version of Orkest stoelenplan; please update the app."
+msgid "“{0}” was made with a newer version of Orchestra Seating Plan; please update the app."
 msgstr ""
 
 #. {0} = file name

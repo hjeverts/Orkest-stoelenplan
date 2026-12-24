@@ -15,8 +15,8 @@ pot=$locale/messages.pot
 
 uv run pybabel -q extract --no-default-keywords -k T:1 -k TC:1c,2 -k TN:1,2 \
     --add-comments=Translators: --strip-comment-tags --no-location --width=100 \
-    --project=orkest-stoelenplan --copyright-holder="Hans Everts" \
-    --msgid-bugs-address=https://github.com/hjeverts/Orkest-stoelenplan/issues \
+    --project=orchestra-seating-plan --copyright-holder="Hans Everts" \
+    --msgid-bugs-address=https://github.com/hjeverts/orchestra-seating-plan/issues \
     --output="$pot" src/orchestra_seating/texts.py
 
 if [[ $# -gt 0 && ! -e "$locale/$1.po" ]]; then

@@ -1,11 +1,11 @@
-# German translations for orkest-stoelenplan.
+# German translations for orchestra-seating-plan.
 # Copyright (C) 2026 Hans Everts
-# This file is distributed under the same license as the orkest-stoelenplan project.
+# This file is distributed under the same license as the orchestra-seating-plan project.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: orkest-stoelenplan 2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/hjeverts/Orkest-stoelenplan/issues\n"
+"Project-Id-Version: orchestra-seating-plan 2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/hjeverts/orchestra-seating-plan/issues\n"
 "POT-Creation-Date: 2026-12-24 19:40+0000\n"
 "PO-Revision-Date: 2026-12-24 19:40+0000\n"
 "Last-Translator: Hans Everts\n"
@@ -345,11 +345,11 @@ msgstr ""
 msgid "“{0}” cannot be used as the name of an arrangement."
 msgstr "„{0}“ kann nicht als Name einer Aufstellung verwendet werden."
 
-#. Follows “Opening failed: ”; starts lower case. “Orkest stoelenplan” is the app name, do not
+#. Follows “Opening failed: ”; starts lower case. “Orchestra Seating Plan” is the app name, do not
 #. translate
-msgid "the file was made with a newer version of Orkest stoelenplan; please update the app."
+msgid "the file was made with a newer version of Orchestra Seating Plan; please update the app."
 msgstr ""
-"die Datei wurde mit einer neueren Version von Orkest stoelenplan erstellt; bitte die App "
+"die Datei wurde mit einer neueren Version von Orchestra Seating Plan erstellt; bitte die App "
 "aktualisieren."
 
 #. Follows “Opening failed: ”; starts lower case
@@ -456,11 +456,11 @@ msgstr "Exportieren fehlgeschlagen: {0}"
 msgid "“{0}” does not contain an arrangement."
 msgstr "„{0}“ enthält keine Aufstellung."
 
-#. {0} = file name. “Orkest stoelenplan” is the app name, do not translate
+#. {0} = file name. “Orchestra Seating Plan” is the app name, do not translate
 #, python-brace-format
-msgid "“{0}” was made with a newer version of Orkest stoelenplan; please update the app."
+msgid "“{0}” was made with a newer version of Orchestra Seating Plan; please update the app."
 msgstr ""
-"„{0}“ wurde mit einer neueren Version von Orkest stoelenplan erstellt; bitte die App "
+"„{0}“ wurde mit einer neueren Version von Orchestra Seating Plan erstellt; bitte die App "
 "aktualisieren."
 
 #. {0} = file name

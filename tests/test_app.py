@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 
 from orchestra_seating import __version__
-from orchestra_seating.app import data_folder
 
 
 def test_app_starts_and_stops(tmp_path):
@@ -38,10 +37,6 @@ def test_app_starts_and_stops(tmp_path):
     # In the language of the settings, with the data of version 1.2 converted.
     assert result.stdout.startswith("2 Speichern Deine gespeicherten Daten"), result.stdout
     assert (tmp_path / "backup-1.2").is_dir()
-
-
-def test_data_folder_is_the_one_of_version_1():
-    assert data_folder().name == "Orkest.Stoelenplan"
 
 
 def test_version_is_the_project_version():

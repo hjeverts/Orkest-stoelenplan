@@ -1,8 +1,9 @@
-# Orkest stoelenplan
+# Orchestra Seating Plan
 
 *Nederlands · [English](README.en.md)*
 
-Desktop-app om een stoelenplan voor het orkest te maken: musici invoeren, ze naar een
+Desktop-app (tot en met versie 1.3: "Orkest stoelenplan") om een stoelenplan voor het orkest te
+maken: musici invoeren, ze naar een
 stoel slepen en de opstelling opslaan per concert. De app is er in het Nederlands, Engels en
 Duits.
 
@@ -67,8 +68,9 @@ tests/
    └─ OrchestraSeating.Tests    → xUnit-tests (zie hieronder)
 ```
 
-De code en het commentaar zijn in het Engels; de app zelf heet nog steeds "Orkest stoelenplan"
-(het programmabestand `OrkestStoelenplan`).
+De code en het commentaar zijn in het Engels. De app heet vanaf versie 2.0 "Orchestra Seating
+Plan"; de .NET-versie (1.3) houdt de naam "Orkest stoelenplan" (programmabestand
+`OrkestStoelenplan`).
 
 De desktop-app praat alleen met `IArrangementStore`. Standaard is dat
 `JsonFileStore` (lokale bestanden), en met een backend is het `ApiStore` (HTTP).
@@ -136,13 +138,15 @@ hierboven de versie om te gebruiken. Met [uv](https://docs.astral.sh/uv/) (dat z
 Python ophaalt) draai je de Python-versie en de tests ervan zo:
 
 ```bash
-uv run orkest-stoelenplan
+uv run orchestra-seating-plan
 uv run pytest
 ```
 
-Musici wijzigen, instrumenten beheren en de PDF's werken nog niet. De app gebruikt dezelfde
-gegevensmap als versie 1.3; maak dus eerst een kopie van `~/.local/share/Orkest.Stoelenplan/` als
-je hem met je eigen opstellingen probeert.
+Musici wijzigen, instrumenten beheren en de PDF's werken nog niet. De app bewaart
+zijn gegevens in `~/.local/share/orchestra-seating-plan/` (op Windows in
+`%LOCALAPPDATA%\orchestra-seating-plan\`). Bij de eerste start kopieert hij je gegevens van versie
+1.3 daarheen. De oude map blijft ongewijzigd; wat je daarna in de ene versie opslaat, zie je niet
+in de andere.
 
 De teksten staan in het Engels in `src/orchestra_seating/texts.py`; de vertalingen zijn
 gettext-bestanden (`locale/nl.po`, `locale/de.po`), te bewerken met bijvoorbeeld
@@ -509,7 +513,7 @@ zodat opgeslagen opstellingen van de API niet per ongeluk in git terechtkomen.
 
 Copyright © 2026 Hans Everts
 
-Orkest stoelenplan is vrije software: je mag het gebruiken, verspreiden en aanpassen onder de
+Orchestra Seating Plan is vrije software: je mag het gebruiken, verspreiden en aanpassen onder de
 voorwaarden van de GNU General Public License, versie 3 of (naar keuze) een latere versie
 (`GPL-3.0-or-later`). Er is geen enkele garantie. De volledige tekst staat in [LICENSE](LICENSE).
 

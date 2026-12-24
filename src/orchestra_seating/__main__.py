@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Hans Everts
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Starts the app: ``orkest-stoelenplan`` or ``python -m orchestra_seating``."""
+"""Starts the app: ``orchestra-seating-plan`` or ``python -m orchestra_seating``."""
 
 import sys
 

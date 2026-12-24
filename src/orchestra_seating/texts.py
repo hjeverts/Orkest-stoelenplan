@@ -195,8 +195,8 @@ MIGRATION_PARTLY = T(
 # --- Errors ---
 
 ERROR_INVALID_NAME = T("“{0}” cannot be used as the name of an arrangement.")
-# Translators: Follows “Opening failed: ”; starts lower case. “Orkest stoelenplan” is the app name, do not translate
-ERROR_FILE_TOO_NEW = T("the file was made with a newer version of Orkest stoelenplan; please update the app.")
+# Translators: Follows “Opening failed: ”; starts lower case. “Orchestra Seating Plan” is the app name, do not translate
+ERROR_FILE_TOO_NEW = T("the file was made with a newer version of Orchestra Seating Plan; please update the app.")
 # Translators: Follows “Opening failed: ”; starts lower case
 ERROR_FILE_INVALID = T("the file is not a valid seating plan.")
 
@@ -242,8 +242,8 @@ EXPORT_DONE = T("Arrangement exported to “{0}”.")
 EXPORT_FAILED = T("Exporting failed: {0}")
 # Translators: {0} = file name
 IMPORT_NO_ARRANGEMENT = T("“{0}” does not contain an arrangement.")
-# Translators: {0} = file name. “Orkest stoelenplan” is the app name, do not translate
-IMPORT_TOO_NEW = T("“{0}” was made with a newer version of Orkest stoelenplan; please update the app.")
+# Translators: {0} = file name. “Orchestra Seating Plan” is the app name, do not translate
+IMPORT_TOO_NEW = T("“{0}” was made with a newer version of Orchestra Seating Plan; please update the app.")
 # Translators: {0} = file name
 IMPORT_INVALID = T("“{0}” is not a valid seating plan file.")
 # Translators: {0} = error message
