@@ -4,13 +4,21 @@
 
 import sys
 
-from PyQt6.QtWidgets import QApplication
-
-from orchestra_seating import __version__
-from orchestra_seating.main_window import MainWindow
+from orchestra_seating import __version__, convert_command
 
 
 def main() -> int:
+    if sys.argv[1:2] == [convert_command.NAME]:
+        return convert_command.run(sys.argv[2:])
+    return run_app()
+
+
+def run_app() -> int:
+    # Imported here, because --convert must also work without a display (or Qt at all).
+    from PyQt6.QtWidgets import QApplication
+
+    from orchestra_seating.main_window import MainWindow
+
     app = QApplication(sys.argv)
     app.setApplicationName("OrkestStoelenplan")
     app.setApplicationVersion(__version__)

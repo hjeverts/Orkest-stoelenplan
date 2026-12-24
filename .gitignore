@@ -23,6 +23,20 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 dist/
+*.egg-info/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Translations compiled from the .po files when building
+*.mo
+
+# Seating plans converted with --convert hold names of members, just like data/
+*-converted/
+*-converted.json
+*.json.bak
+backup-1.2*/
 
 # User-specific / IDE files
 *.user
