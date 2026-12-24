@@ -29,7 +29,7 @@ def _open(which: int) -> TextIOWrapper | None:
     try:
         if handle and kernel32.GetFileType(handle) in (_FILE_TYPE_DISK, _FILE_TYPE_PIPE):
             descriptor = msvcrt.open_osfhandle(handle, os.O_WRONLY)
-            return open(descriptor, "w", errors="replace", buffering=1)
+            return open(descriptor, "w", encoding="utf-8", errors="replace", buffering=1)
         # Fails if there is no command prompt, or if it was already connected.
         kernel32.AttachConsole(_ATTACH_PARENT_PROCESS)
         return open("CONOUT$", "w", encoding="utf-8", errors="replace", buffering=1)

@@ -80,11 +80,12 @@ def check_convert() -> None:
     with tempfile.TemporaryDirectory() as folder:
         source = Path(folder) / "old"
         shutil.copytree(FIXTURES, source)
-        result = subprocess.run([PROGRAM, "--convert", source], capture_output=True, text=True, timeout=60)
+        result = subprocess.run([PROGRAM, "--convert", source], capture_output=True, encoding="utf-8", timeout=60)
         assert result.returncode == 0, result
+        assert "Harmonie Zoë.json" in result.stdout, result
         assert "3 converted, 0 already up to date, 0 failed." in result.stdout, result
         assert (Path(folder) / "old-converted").is_dir()
-    result = subprocess.run([PROGRAM, "--convert"], capture_output=True, text=True, timeout=60)
+    result = subprocess.run([PROGRAM, "--convert"], capture_output=True, encoding="utf-8", timeout=60)
     assert result.returncode == 2 and "give at least one file" in result.stderr, result
     print("--convert works")
 
