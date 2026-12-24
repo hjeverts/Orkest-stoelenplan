@@ -24,6 +24,9 @@ def font(size: int, weight: QFont.Weight = QFont.Weight.Normal) -> QFont:
     result.setWeight(weight)
     # The stage is drawn at every size; without hinting the text keeps its width.
     result.setHintingPreference(QFont.HintingPreference.PreferNoHinting)
+    # Inter replaces characters depending on their neighbours, such as "-" between digits. That makes
+    # copying and searching in a PDF go wrong, and "->" in a name would become an arrow.
+    result.setFeature(QFont.Tag("calt"), 0)
     return result
 
 

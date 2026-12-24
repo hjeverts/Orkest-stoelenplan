@@ -4,6 +4,7 @@
 
 from collections.abc import Callable
 from pathlib import Path
+from uuid import UUID
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont, QKeySequence, QShortcut
@@ -23,7 +24,9 @@ from .. import i18n, texts
 from ..core.standard_arrangements import OrchestraType
 from ..i18n import Text, tr
 from ..session import Session
-from . import style
+from . import pdf, style
+from .edit_musician import EditMusicianDialog
+from .manage_instruments import ManageInstrumentsDialog
 from .musician_list import MusicianList
 from .stage import StageView
 from .widgets import ElidedLabel, FlowLayout, LineEdit, line, plain_tooltip
@@ -86,16 +89,13 @@ class MainWindow(QWidget):
         apply()
         self._texts.append(apply)
 
-    def _button(self, text: Text, action: Callable[[], object] | None, tooltip: Text | None = None) -> QPushButton:
+    def _button(self, text: Text, action: Callable[[], object], tooltip: Text | None = None) -> QPushButton:
         button = QPushButton()
         button.setAutoDefault(False)
         self._translate(button.setText, text)
         if tooltip:
             self._translate(button.setToolTip, tooltip)
-        if action:
-            button.clicked.connect(lambda: action())
-        else:
-            button.setEnabled(False)
+        button.clicked.connect(lambda: action())
         return button
 
     def _toolbar(self) -> QWidget:
@@ -124,9 +124,8 @@ class MainWindow(QWidget):
 
         flow.add(self._button(texts.TOOLBAR_EXPORT, self._export, texts.TOOLBAR_EXPORT_TIP), gap=20)
         flow.add(self._button(texts.TOOLBAR_IMPORT, self._import, texts.TOOLBAR_IMPORT_TIP))
-        # These three get their windows and files in the next step of the move to Python.
-        flow.add(self._button(texts.TOOLBAR_PDF, None, texts.TOOLBAR_PDF_TIP))
-        flow.add(self._button(texts.TOOLBAR_MEMBER_LIST, None, texts.TOOLBAR_MEMBER_LIST_TIP))
+        flow.add(self._button(texts.TOOLBAR_PDF, self._save_seating_plan, texts.TOOLBAR_PDF_TIP))
+        flow.add(self._button(texts.TOOLBAR_MEMBER_LIST, self._save_member_list, texts.TOOLBAR_MEMBER_LIST_TIP))
 
         self.orchestra_type = QComboBox()
         for orchestra in OrchestraType:
@@ -147,7 +146,7 @@ class MainWindow(QWidget):
 
         flow.add(self._button(texts.TOOLBAR_AUTO_SEAT, session.seat_automatically), gap=20)
         flow.add(self._button(texts.TOOLBAR_ALIGN_CHAIRS, session.align_chairs, texts.TOOLBAR_ALIGN_CHAIRS_TIP))
-        flow.add(self._button(texts.TOOLBAR_MANAGE_INSTRUMENTS, None))
+        flow.add(self._button(texts.TOOLBAR_MANAGE_INSTRUMENTS, self._manage_instruments))
 
         self.language = QComboBox()
         for language in i18n.languages():
@@ -179,6 +178,7 @@ class MainWindow(QWidget):
         layout.addWidget(self._help(texts.MUSICIANS_HELP))
 
         self.musicians = MusicianList(self._session)
+        self.musicians.edit_requested.connect(self._edit_musician)
         layout.addWidget(self.musicians, 1)
 
         layout.addSpacing(6)
@@ -281,14 +281,48 @@ class MainWindow(QWidget):
     def _add_chair(self) -> None:
         self._session.add_chair(self.chair_instrument.currentData(), self.chair_part.text())
 
-    def _export(self) -> None:
-        dialog = QFileDialog(self, tr(texts.EXPORT_TITLE))
-        dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
-        dialog.setNameFilter(f"{tr(texts.FILE_SEATING_PLAN_TYPE)} (*.json)")
-        dialog.setDefaultSuffix("json")
-        dialog.selectFile(suggested_file_name(self._session.name, ".json"))
+    def _edit_musician(self, musician_id: UUID) -> None:
+        musician = self._session.musician(musician_id)
+        if not musician:
+            return
+        dialog = EditMusicianDialog(self, musician, self._session.catalog)
         if dialog.exec():
-            self._session.export(Path(dialog.selectedFiles()[0]))
+            self._session.edit_musician(musician_id, dialog.name.text(), dialog.instrument.currentData())
+        dialog.deleteLater()
+
+    def _manage_instruments(self) -> None:
+        dialog = ManageInstrumentsDialog(self, self._session)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def _export(self) -> None:
+        path = self._ask_path(texts.EXPORT_TITLE, texts.FILE_SEATING_PLAN_TYPE, self._session.name, "json")
+        if path:
+            self._session.export(path)
+
+    def _save_seating_plan(self) -> None:
+        name = self._session.name.strip()
+        path = self._ask_path(texts.EXPORT_PDF_TITLE, texts.FILE_PDF_TYPE, name, "pdf")
+        if path:
+            content = pdf.seating_plan(self.stage.scene(), name, self._session.summary())
+            self._session.save_pdf(path, content, texts.EXPORT_PDF_DONE)
+
+    def _save_member_list(self) -> None:
+        name = self._session.name.strip()
+        file_name = tr(texts.MEMBER_LIST_TITLE, name)
+        path = self._ask_path(texts.MEMBER_LIST_DIALOG_TITLE, texts.FILE_PDF_TYPE, file_name, "pdf")
+        if path:
+            content = pdf.member_list(self._session.member_list(), name)
+            self._session.save_pdf(path, content, texts.MEMBER_LIST_DONE)
+
+    def _ask_path(self, title: Text, file_type: Text, name: str, extension: str) -> Path | None:
+        """Where to save a file; None if the user cancels."""
+        dialog = QFileDialog(self, tr(title))
+        dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
+        dialog.setNameFilter(f"{tr(file_type)} (*.{extension})")
+        dialog.setDefaultSuffix(extension)
+        dialog.selectFile(suggested_file_name(name, f".{extension}"))
+        return Path(dialog.selectedFiles()[0]) if dialog.exec() else None
 
     def _import(self) -> None:
         filters = f"{tr(texts.FILE_SEATING_PLAN_TYPE)} (*.json);;(*)"
