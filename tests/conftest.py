@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from orchestra_seating import i18n
+
 # Build the windows without showing them on the screen. Set QT_QPA_PLATFORM to see them.
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -24,3 +26,11 @@ def old_data(tmp_path: Path) -> Path:
     folder = tmp_path / "data"
     shutil.copytree(FIXTURES / "format1", folder)
     return folder
+
+
+@pytest.fixture(autouse=True)
+def _english():
+    """Every test starts in English and leaves no other language behind."""
+    i18n.set_language("en")
+    yield
+    i18n.set_language("en")
