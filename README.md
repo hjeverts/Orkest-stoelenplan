@@ -142,8 +142,7 @@ uv run orchestra-seating-plan
 uv run pytest
 ```
 
-Musici wijzigen, instrumenten beheren en de PDF's werken nog niet. De app bewaart
-zijn gegevens in `~/.local/share/orchestra-seating-plan/` (op Windows in
+De app bewaart zijn gegevens in `~/.local/share/orchestra-seating-plan/` (op Windows in
 `%LOCALAPPDATA%\orchestra-seating-plan\`). Bij de eerste start kopieert hij je gegevens van versie
 1.3 daarheen. De oude map blijft ongewijzigd; wat je daarna in de ene versie opslaat, zie je niet
 in de andere.

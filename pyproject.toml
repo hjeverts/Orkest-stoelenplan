@@ -13,7 +13,7 @@ dependencies = ["PyQt6>=6.12,<7"]
 orchestra-seating-plan = "orchestra_seating.__main__:main"
 
 [dependency-groups]
-dev = ["babel>=2.16", "pytest>=8", "pytest-qt>=4.4"]
+dev = ["babel>=2.16", "pypdf>=5", "pytest>=8", "pytest-qt>=4.4"]
 
 [build-system]
 requires = ["hatchling>=1.27", "babel>=2.16"]

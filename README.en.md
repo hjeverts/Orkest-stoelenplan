@@ -136,8 +136,7 @@ uv run orchestra-seating-plan
 uv run pytest
 ```
 
-Editing musicians, managing instruments and the PDFs do not work yet. The app keeps its data
-in `~/.local/share/orchestra-seating-plan/` (on Windows in
+The app keeps its data in `~/.local/share/orchestra-seating-plan/` (on Windows in
 `%LOCALAPPDATA%\orchestra-seating-plan\`). At the first start it copies your data of version 1.3 to
 that folder. The old folder is left unchanged; what you save in one version after that does not
 show up in the other.

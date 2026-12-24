@@ -22,7 +22,7 @@ from .core import standard_arrangements
 from .core.alignment import align
 from .core.arrangement import Arrangement, Chair, Musician
 from .core.geometry import CONDUCTOR, distance
-from .core.instruments import InstrumentGroup
+from .core.instruments import CUSTOM_ID_PREFIX, Instrument, InstrumentGroup
 from .core.placement import find_place
 from .core.standard_arrangements import OrchestraType
 from .i18n import Text, current_language, tr
@@ -335,6 +335,34 @@ class Session(QObject):
         for chair, (x, y) in zip(self.chairs, positions, strict=True):
             chair.x, chair.y = x, y
 
+    # --- Instruments -------------------------------------------------------------------
+
+    def instrument_exists(self, name: str) -> bool:
+        return name.casefold() in (self.catalog.name(i.id).casefold() for i in self.catalog.all)
+
+    def add_instrument(self, name: str, abbreviation: str, group: InstrumentGroup, color: str) -> str:
+        """Adds a custom instrument and saves it; returns a message for the user."""
+        name, abbreviation = name.strip(), abbreviation.strip()
+        id_ = CUSTOM_ID_PREFIX + uuid4().hex[:12]
+        self.catalog.add(Instrument(id_, name, abbreviation or name[:4], group, color))
+        return self._save_instruments(tr(texts.MANAGE_INSTRUMENTS_ADDED, name))
+
+    def remove_instrument(self, instrument_id: str) -> str:
+        """Removes a custom instrument that is not used here; returns a message for the user."""
+        name = self.catalog.name(instrument_id)
+        if self.is_in_use(instrument_id):
+            return tr(texts.MANAGE_INSTRUMENTS_IN_USE, name)
+        self.catalog.remove(instrument_id)
+        return self._save_instruments(tr(texts.MANAGE_INSTRUMENTS_REMOVED, name))
+
+    def _save_instruments(self, done: str) -> str:
+        self.instruments_changed.emit()
+        try:
+            self._store.save_custom_instruments(self.catalog.custom)
+        except OSError as ex:
+            return tr(texts.MANAGE_INSTRUMENTS_SAVE_FAILED, _describe(ex))
+        return done
+
     # --- Saving and opening ------------------------------------------------------------
 
     def save(self) -> None:
@@ -368,6 +396,14 @@ class Session(QObject):
             self._say(texts.EXPORT_FAILED, _describe(ex))
         else:
             self._say(texts.EXPORT_DONE, path.name)
+
+    def save_pdf(self, path: Path, content: bytes, done: Text) -> None:
+        try:
+            path.write_bytes(content)
+        except OSError as ex:
+            self._say(texts.PDF_FAILED, _describe(ex))
+        else:
+            self._say(done, path.name)
 
     def read_import(self, path: Path) -> Arrangement | None:
         """Reads an exported arrangement, also one of an older version.
@@ -423,8 +459,12 @@ class Session(QObject):
             self.name.strip(),
             self.musicians,
             self.chairs,
-            [i for i in self.catalog.custom if self.is_in_use(i.id)],
+            self._used_instruments(),
         )
+
+    def _used_instruments(self) -> list[Instrument]:
+        """The custom instruments used in this arrangement."""
+        return [i for i in self.catalog.custom if self.is_in_use(i.id)]
 
     def _show_with_instruments(self, arrangement: Arrangement) -> None:
         """Shows an arrangement and adopts custom instruments from it that are not known yet."""
@@ -462,15 +502,20 @@ class Session(QObject):
     def undo(self) -> None:
         if self._history:
             action, state = self._history.pop()
-            self._show(state)
-            self._say(texts.UNDO_DONE, action())
+            try:
+                self._show_with_instruments(state)
+            except OSError as ex:
+                self._say(texts.MANAGE_INSTRUMENTS_SAVE_FAILED, _describe(ex))
+            else:
+                self._say(texts.UNDO_DONE, action())
 
     def _remember(self, action: Text, *args: object, state: Arrangement | None = None) -> None:
         """Keeps the state from before an action, so "Undo" can go back to it."""
         self._history.append(_Remembered(lambda: tr(action, *args), state or self._snapshot()))
 
     def _snapshot(self) -> Arrangement:
-        return deepcopy(Arrangement(self.name, self.musicians, self.chairs))
+        # With the custom instruments, because one can be removed before the user chooses "Undo".
+        return deepcopy(Arrangement(self.name, self.musicians, self.chairs, self._used_instruments()))
 
     def _say(self, message: Text, *args: object, count: int | None = None) -> None:
         self.message = tr(message, *args, count=count)

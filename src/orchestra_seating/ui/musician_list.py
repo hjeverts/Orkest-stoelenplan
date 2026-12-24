@@ -110,9 +110,7 @@ class MusicianList(QListWidget):
 
     def musician_menu(self, musician_id: UUID) -> QMenu:
         menu = QMenu(self)
-        edit = menu.addAction(tr(texts.MUSICIANS_EDIT), lambda: self.edit_requested.emit(musician_id))
-        # The window for this comes in the next step of the move to Python.
-        edit.setEnabled(False)
+        menu.addAction(tr(texts.MUSICIANS_EDIT), lambda: self.edit_requested.emit(musician_id))
         menu.addAction(tr(texts.COMMON_REMOVE), lambda: self._session.remove_musician(musician_id))
         return menu
 
