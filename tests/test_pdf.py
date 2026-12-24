@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Both PDFs, read back with another PDF library."""
 
+import re
 from io import BytesIO
 
 import pytest
@@ -57,7 +58,8 @@ def test_member_list_over_several_pages(session):
 def test_long_texts_in_the_member_list_are_shortened(session):
     entries = [MemberListEntry("Name " * 40, "Instrument " * 10, "Part " * 10)]
     _, [(_, text)] = read(pdf.member_list(entries, "Spring " * 30))
-    assert text.count("…") == 4, text
+    for start in ("Member list Spring", "Instrument Instrument", "Part Part", "Name Name"):
+        assert re.search(f"{start}[^…]*…", text), text
     assert "Page 1 of 1" in text
 
 
