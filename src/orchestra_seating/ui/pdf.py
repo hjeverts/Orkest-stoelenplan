@@ -56,8 +56,11 @@ class _Pdf:
         """One line of text, shortened with "…" if it is wider than ``width``."""
         self.painter.setFont(font)
         self.painter.setPen(color)
-        shown = QFontMetricsF(font).elidedText(text, Qt.TextElideMode.ElideRight, width)
-        self.painter.drawText(QPointF(x, baseline), shown)
+        metrics = QFontMetricsF(font)
+        # elidedText can be a little stricter than the width measured for the same text.
+        if metrics.horizontalAdvance(text) > width:
+            text = metrics.elidedText(text, Qt.TextElideMode.ElideRight, width)
+        self.painter.drawText(QPointF(x, baseline), text)
 
     def finish(self) -> bytes:
         self.painter.end()

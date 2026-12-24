@@ -238,7 +238,7 @@ def test_long_names_are_shortened(session):
     metrics = QFontMetricsF(font)
     for name in [
         "Wolfeschlegelsteinhausen Jan-Willem",
-        "🎻🎻🎻🎻🎻🎻🎻🎻🎻🎻🎻🎻 X",
+        "🎻" * 40,
         "Jan Peter van der Berg-de Vries",
     ]:
         lines = wrap_name(name, font, TEXT_WIDTH)
