@@ -136,9 +136,13 @@ hierboven de versie om te gebruiken. Met [uv](https://docs.astral.sh/uv/) (dat z
 Python ophaalt) draai je de Python-versie en de tests ervan zo:
 
 ```bash
-uv run orkest-stoelenplan   # nu nog een leeg venster
+uv run orkest-stoelenplan
 uv run pytest
 ```
+
+Musici wijzigen, instrumenten beheren en de PDF's werken nog niet. De app gebruikt dezelfde
+gegevensmap als versie 1.3; maak dus eerst een kopie van `~/.local/share/Orkest.Stoelenplan/` als
+je hem met je eigen opstellingen probeert.
 
 De teksten staan in het Engels in `src/orchestra_seating/texts.py`; de vertalingen zijn
 gettext-bestanden (`locale/nl.po`, `locale/de.po`), te bewerken met bijvoorbeeld
