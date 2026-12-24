@@ -30,7 +30,7 @@ wheels = [
 ]
 
 [[package]]
-name = "orkest-stoelenplan"
+name = "orchestra-seating-plan"
 version = "2.0.0.dev0"
 source = { editable = "." }
 dependencies = [

@@ -11,15 +11,16 @@ from PyQt6.QtWidgets import QApplication
 from . import __version__, i18n
 from .session import Session
 from .settings import FILE_NAME, Settings
+from .storage.old_folder import find_data_folder
 from .storage.store import JsonFileStore
 from .ui import style
 from .ui.main_window import MainWindow
 
 
 def data_folder() -> Path:
-    """Local data and settings; the same folder as version 1.x, so existing data is found."""
+    """Local data and settings; the first time, the data of version 1.x is copied to it."""
     location = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericDataLocation)
-    return Path(location) / "Orkest.Stoelenplan"
+    return find_data_folder(Path(location))
 
 
 def set_up(app: QApplication) -> None:
@@ -47,10 +48,10 @@ class LanguageSwitcher:
 def run(folder: Path | None = None) -> int:
     """Runs the app until the window is closed; ``folder`` is where the data is."""
     app = QApplication(sys.argv)
-    app.setApplicationName("OrkestStoelenplan")
+    app.setApplicationName("OrchestraSeatingPlan")
     app.setApplicationVersion(__version__)
     # The Wayland app id and X11 window class; the same as in the .desktop file.
-    app.setDesktopFileName("orkest-stoelenplan")
+    app.setDesktopFileName("orchestra-seating-plan")
     set_up(app)
 
     folder = folder or data_folder()

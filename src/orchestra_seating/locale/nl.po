@@ -1,11 +1,11 @@
-# Dutch translations for orkest-stoelenplan.
+# Dutch translations for orchestra-seating-plan.
 # Copyright (C) 2026 Hans Everts
-# This file is distributed under the same license as the orkest-stoelenplan project.
+# This file is distributed under the same license as the orchestra-seating-plan project.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: orkest-stoelenplan 2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/hjeverts/Orkest-stoelenplan/issues\n"
+"Project-Id-Version: orchestra-seating-plan 2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/hjeverts/orchestra-seating-plan/issues\n"
 "POT-Creation-Date: 2026-12-24 19:40+0000\n"
 "PO-Revision-Date: 2026-12-24 19:40+0000\n"
 "Last-Translator: Hans Everts\n"
@@ -347,10 +347,10 @@ msgstr ""
 msgid "“{0}” cannot be used as the name of an arrangement."
 msgstr "\"{0}\" kan niet als naam voor een opstelling gebruikt worden."
 
-#. Follows “Opening failed: ”; starts lower case. “Orkest stoelenplan” is the app name, do not
+#. Follows “Opening failed: ”; starts lower case. “Orchestra Seating Plan” is the app name, do not
 #. translate
-msgid "the file was made with a newer version of Orkest stoelenplan; please update the app."
-msgstr "het bestand is gemaakt met een nieuwere versie van Orkest stoelenplan; werk de app bij."
+msgid "the file was made with a newer version of Orchestra Seating Plan; please update the app."
+msgstr "het bestand is gemaakt met een nieuwere versie van Orchestra Seating Plan; werk de app bij."
 
 #. Follows “Opening failed: ”; starts lower case
 msgid "the file is not a valid seating plan."
@@ -456,10 +456,10 @@ msgstr "Exporteren mislukt: {0}"
 msgid "“{0}” does not contain an arrangement."
 msgstr "\"{0}\" bevat geen opstelling."
 
-#. {0} = file name. “Orkest stoelenplan” is the app name, do not translate
+#. {0} = file name. “Orchestra Seating Plan” is the app name, do not translate
 #, python-brace-format
-msgid "“{0}” was made with a newer version of Orkest stoelenplan; please update the app."
-msgstr "\"{0}\" is gemaakt met een nieuwere versie van Orkest stoelenplan; werk de app bij."
+msgid "“{0}” was made with a newer version of Orchestra Seating Plan; please update the app."
+msgstr "\"{0}\" is gemaakt met een nieuwere versie van Orchestra Seating Plan; werk de app bij."
 
 #. {0} = file name
 #, python-brace-format

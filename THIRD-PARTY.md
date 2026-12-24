@@ -1,6 +1,6 @@
 # Third-party software
 
-Orkest stoelenplan itself is licensed under the GNU General Public License, version 3 or
+Orchestra Seating Plan itself is licensed under the GNU General Public License, version 3 or
 later (see [LICENSE](LICENSE)). It uses the software below, which keeps its own licence.
 
 ## Python version (from 2.0, in development)

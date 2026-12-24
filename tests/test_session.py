@@ -261,7 +261,7 @@ def test_exported_file_has_no_translated_names_and_imports_in_another_language(s
         ('{"hello": 1}', "“notes.json” is not a valid seating plan file."),
         ('{"formatVersion": 2, "name": "x"}', "“notes.json” does not contain an arrangement."),
         ('{"formatVersion": 2, "instruments": []}', "“notes.json” does not contain an arrangement."),
-        ('{"formatVersion": 3}', "“notes.json” was made with a newer version of Orkest stoelenplan;"),
+        ('{"formatVersion": 3}', "“notes.json” was made with a newer version of Orchestra Seating Plan;"),
     ],
 )
 def test_importing_something_else_says_so(session, tmp_path, content, message):
