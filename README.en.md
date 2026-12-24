@@ -123,6 +123,17 @@ Data is kept locally in `~/.local/share/Orkest.Stoelenplan/` (on Windows in
 - `instruments.json` – the custom instruments (the standard instruments are built into the app);
 - `settings.json` – settings for this computer (the chosen language).
 
+### Python version (2.0, in development)
+
+The app is being moved to Python with PyQt6. Until that version can do everything, the .NET
+app above is the one to use. With [uv](https://docs.astral.sh/uv/) (which also fetches Python
+if needed) you run the Python version and its tests like this:
+
+```bash
+uv run orkest-stoelenplan   # still an empty window
+uv run pytest
+```
+
 ### File format and older versions
 
 Every file the app writes (saved arrangement, export, custom instruments) is JSON with English

@@ -129,6 +129,17 @@ Gegevens worden lokaal bewaard in `~/.local/share/Orkest.Stoelenplan/` (op Windo
 - `instruments.json` – de eigen instrumenten (de standaardinstrumenten zitten in de app zelf);
 - `settings.json` – instellingen van deze computer (de gekozen taal).
 
+### Python-versie (2.0, in ontwikkeling)
+
+De app wordt overgezet naar Python met PyQt6. Tot die versie alles kan, is de .NET-app
+hierboven de versie om te gebruiken. Met [uv](https://docs.astral.sh/uv/) (dat zo nodig ook
+Python ophaalt) draai je de Python-versie en de tests ervan zo:
+
+```bash
+uv run orkest-stoelenplan   # nu nog een leeg venster
+uv run pytest
+```
+
 ### Bestandsformaat en oudere versies
 
 Elk bestand dat de app schrijft (opgeslagen opstelling, export, eigen instrumenten) is JSON
