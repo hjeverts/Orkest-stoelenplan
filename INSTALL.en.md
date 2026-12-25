@@ -64,9 +64,9 @@ Start it in a terminal to see the message. If a library is missing, it is usuall
 
 | Distribution | Command |
 |--------------|---------|
-| Arch / CachyOS | `sudo pacman -S --needed libglvnd wayland libxcb` |
-| Debian / Ubuntu | `sudo apt install libegl1 libgl1 libwayland-client0 libwayland-cursor0 libxcb1` |
-| Fedora | `sudo dnf install libglvnd-egl libglvnd-glx libwayland-client libwayland-cursor libxcb` |
+| Arch / CachyOS | `sudo pacman -S --needed libglvnd wayland libxcb fontconfig` |
+| Debian / Ubuntu | `sudo apt install libegl1 libgl1 libwayland-client0 libwayland-cursor0 libxcb1 libfontconfig1` |
+| Fedora | `sudo dnf install libglvnd-egl libglvnd-glx libwayland-client libwayland-cursor libxcb fontconfig` |
 
 ### Hyprland
 
