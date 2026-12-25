@@ -81,6 +81,13 @@ Met **Ledenlijst…** bewaar je een genummerde lijst van alle musici (instrument
 als PDF (A4 staand, in een monospace lettertype), gesorteerd op instrument, stem en naam. De
 stem is de partij van de stoel waar iemand op zit; wie nog niet geplaatst is, heeft geen stem.
 
+## Nieuwe versies
+
+De eerste keer vraagt de app of hij één keer per dag op GitHub mag kijken of er een nieuwe versie
+is. Zo ja, dan verschijnt er een balk met **Downloaden…**, **Later** en **Deze versie overslaan**. De
+app vervangt zichzelf niet: **Downloaden…** opent de pagina met de nieuwe versie. Met **Updates…**
+rechtsonder zet je dit aan of uit, of controleer je het meteen.
+
 ## Waar je gegevens staan
 
 | Systeem | Map |
@@ -91,7 +98,7 @@ stem is de partij van de stoel waar iemand op zit; wie nog niet geplaatst is, he
 
 - `arrangements/` – één JSON-bestand per opstelling;
 - `instruments.json` – de eigen instrumenten (de standaardinstrumenten zitten in de app zelf);
-- `settings.json` – instellingen van deze computer (de gekozen taal).
+- `settings.json` – instellingen van deze computer (de gekozen taal en die voor nieuwe versies).
 
 Bij de eerste start kopieert versie 2.0 je gegevens van versie 1.3 of eerder (map
 `Orkest.Stoelenplan`) hierheen. De oude map blijft ongewijzigd staan; wat je daarna in de ene
@@ -186,8 +193,11 @@ en bij een versietag.
 
 ## Privacy
 
-Opstellingen bevatten namen van leden. Ze staan alleen op je eigen computer; de app gebruikt geen
-internet.
+Opstellingen bevatten namen van leden. Ze staan alleen op je eigen computer; de app verstuurt ze
+nooit.
+
+De app gebruikt het internet alleen om te kijken of er een nieuwe versie is, en alleen als je dat
+goedvindt. GitHub ziet dan, zoals elke website, je IP-adres.
 
 ## Licentie
 

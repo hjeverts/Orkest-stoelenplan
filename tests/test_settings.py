@@ -10,6 +10,15 @@ def test_saves_and_loads(tmp_path):
     assert Settings.load(path) == Settings(language=None)
     Settings("de").save(path)
     assert Settings.load(path) == Settings("de")
+    everything = Settings("de", True, "2026-12-31", "2.2.0")
+    everything.save(path)
+    assert Settings.load(path) == everything
+
+
+def test_an_unusable_setting_does_not_affect_the_others(tmp_path):
+    path = tmp_path / "settings.json"
+    path.write_text('{"language": "de", "checkUpdates": "yes", "lastUpdateCheck": 5}')
+    assert Settings.load(path) == Settings("de")
 
 
 @pytest.mark.parametrize("content", ["", "{", "[]", "{}", '{"language": 5}', '{"language": null}'])

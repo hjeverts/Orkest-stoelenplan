@@ -325,6 +325,67 @@ msgstr "Deutsch"
 msgid "The language is now English."
 msgstr "Die Sprache ist jetzt Deutsch."
 
+#. Button at the right of the status bar
+msgid "Updates…"
+msgstr "Updates…"
+
+#. Title of the window with the update settings
+msgid "Updates"
+msgstr "Updates"
+
+msgid "May the app look for a new version on GitHub once a day? No names or seating plans are sent."
+msgstr ""
+"Darf die App einmal am Tag auf GitHub nach einer neuen Version suchen? Namen oder Sitzpläne "
+"werden nicht gesendet."
+
+#. Answer to “May the app look for a new version…?”
+msgid "Yes"
+msgstr "Ja"
+
+#. Answer to “May the app look for a new version…?”
+msgid "No"
+msgstr "Nein"
+
+#. {0} = new version, {1} = the version in use, e.g. 2.1.0
+#, python-brace-format
+msgid "Version {0} is available. You have version {1}."
+msgstr "Version {0} ist verfügbar. Du hast Version {1}."
+
+#. Button; opens the web page with the new version
+msgid "Download…"
+msgstr "Herunterladen…"
+
+#. Button that hides the message about a new version until another day
+msgid "Later"
+msgstr "Später"
+
+msgid "Skip this version"
+msgstr "Diese Version überspringen"
+
+#. {0} = version, e.g. 2.1.0
+#, python-brace-format
+msgid "You have version {0}"
+msgstr "Du hast Version {0}"
+
+#. Checkbox
+msgid "Look for a new version once a day"
+msgstr "Einmal am Tag nach einer neuen Version suchen"
+
+msgid "The app asks GitHub for the latest version. No names or seating plans are sent."
+msgstr "Die App fragt bei GitHub nach der neuesten Version. Namen oder Sitzpläne werden nicht gesendet."
+
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+msgid "Checking…"
+msgstr "Wird geprüft…"
+
+msgid "This is the latest version."
+msgstr "Das ist die neueste Version."
+
+msgid "Checking failed. Is there an internet connection?"
+msgstr "Die Prüfung ist fehlgeschlagen. Besteht eine Internetverbindung?"
+
 #. {0} = folder
 #, python-brace-format
 msgid "Your saved data has been converted to the new file format. A backup is in {0}."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-seating-plan VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/hjeverts/orchestra-seating-plan/issues\n"
-"POT-Creation-Date: 2026-12-24 20:56+0100\n"
+"POT-Creation-Date: 2026-12-25 10:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -319,6 +319,65 @@ msgstr ""
 
 #. Shown after choosing this language
 msgid "The language is now English."
+msgstr ""
+
+#. Button at the right of the status bar
+msgid "Updates…"
+msgstr ""
+
+#. Title of the window with the update settings
+msgid "Updates"
+msgstr ""
+
+msgid "May the app look for a new version on GitHub once a day? No names or seating plans are sent."
+msgstr ""
+
+#. Answer to “May the app look for a new version…?”
+msgid "Yes"
+msgstr ""
+
+#. Answer to “May the app look for a new version…?”
+msgid "No"
+msgstr ""
+
+#. {0} = new version, {1} = the version in use, e.g. 2.1.0
+#, python-brace-format
+msgid "Version {0} is available. You have version {1}."
+msgstr ""
+
+#. Button; opens the web page with the new version
+msgid "Download…"
+msgstr ""
+
+#. Button that hides the message about a new version until another day
+msgid "Later"
+msgstr ""
+
+msgid "Skip this version"
+msgstr ""
+
+#. {0} = version, e.g. 2.1.0
+#, python-brace-format
+msgid "You have version {0}"
+msgstr ""
+
+#. Checkbox
+msgid "Look for a new version once a day"
+msgstr ""
+
+msgid "The app asks GitHub for the latest version. No names or seating plans are sent."
+msgstr ""
+
+msgid "Check now"
+msgstr ""
+
+msgid "Checking…"
+msgstr ""
+
+msgid "This is the latest version."
+msgstr ""
+
+msgid "Checking failed. Is there an internet connection?"
 msgstr ""
 
 #. {0} = folder

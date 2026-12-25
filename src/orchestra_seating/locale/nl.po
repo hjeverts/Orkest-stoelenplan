@@ -327,6 +327,69 @@ msgstr "Nederlands"
 msgid "The language is now English."
 msgstr "De taal is nu Nederlands."
 
+#. Button at the right of the status bar
+msgid "Updates…"
+msgstr "Updates…"
+
+#. Title of the window with the update settings
+msgid "Updates"
+msgstr "Updates"
+
+msgid "May the app look for a new version on GitHub once a day? No names or seating plans are sent."
+msgstr ""
+"Mag de app één keer per dag op GitHub kijken of er een nieuwe versie is? Er worden geen namen of "
+"opstellingen verstuurd."
+
+#. Answer to “May the app look for a new version…?”
+msgid "Yes"
+msgstr "Ja"
+
+#. Answer to “May the app look for a new version…?”
+msgid "No"
+msgstr "Nee"
+
+#. {0} = new version, {1} = the version in use, e.g. 2.1.0
+#, python-brace-format
+msgid "Version {0} is available. You have version {1}."
+msgstr "Versie {0} is beschikbaar. Je hebt versie {1}."
+
+#. Button; opens the web page with the new version
+msgid "Download…"
+msgstr "Downloaden…"
+
+#. Button that hides the message about a new version until another day
+msgid "Later"
+msgstr "Later"
+
+msgid "Skip this version"
+msgstr "Deze versie overslaan"
+
+#. {0} = version, e.g. 2.1.0
+#, python-brace-format
+msgid "You have version {0}"
+msgstr "Je hebt versie {0}"
+
+#. Checkbox
+msgid "Look for a new version once a day"
+msgstr "Eén keer per dag kijken of er een nieuwe versie is"
+
+msgid "The app asks GitHub for the latest version. No names or seating plans are sent."
+msgstr ""
+"De app vraagt aan GitHub wat de nieuwste versie is. Er worden geen namen of opstellingen "
+"verstuurd."
+
+msgid "Check now"
+msgstr "Nu controleren"
+
+msgid "Checking…"
+msgstr "Bezig met controleren…"
+
+msgid "This is the latest version."
+msgstr "Dit is de nieuwste versie."
+
+msgid "Checking failed. Is there an internet connection?"
+msgstr "Controleren is mislukt. Is er een internetverbinding?"
+
 #. {0} = folder
 #, python-brace-format
 msgid "Your saved data has been converted to the new file format. A backup is in {0}."
