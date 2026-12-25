@@ -3,8 +3,6 @@
 Orchestra Seating Plan itself is licensed under the GNU General Public License, version 3 or
 later (see [LICENSE](LICENSE)). It uses the software below, which keeps its own licence.
 
-## Python version (from 2.0, in development)
-
 | Software | Licence |
 |----------|---------|
 | [PyQt6](https://www.riverbankcomputing.com/software/pyqt/) (Riverbank Computing) | GPL-3.0-only, see [LICENSE](LICENSE) |
@@ -21,14 +19,4 @@ PyQt6 is available under version 3 of the GPL only. The source code of this proj
 used under version 3 or any later version, but the app together with PyQt6 is distributed
 under version 3.
 
-## .NET version (1.x)
-
-| Software | Licence |
-|----------|---------|
-| [.NET](https://github.com/dotnet/runtime) | MIT |
-| [Avalonia](https://github.com/AvaloniaUI/Avalonia) and MicroCom | MIT |
-| [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT |
-| [Tmds.DBus.Protocol](https://github.com/tmds/Tmds.DBus) | MIT |
-| [SkiaSharp and HarfBuzzSharp](https://github.com/mono/SkiaSharp) | MIT |
-| [ANGLE](https://chromium.googlesource.com/angle/angle) (Windows) | BSD-3-Clause |
-| [Inter](https://rsms.me/inter/) font (The Inter Project Authors) | OFL-1.1, see [LICENSES/OFL-1.1-Inter.txt](LICENSES/OFL-1.1-Inter.txt) |
+Version 1.x was a .NET app that used other software.

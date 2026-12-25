@@ -1,85 +1,39 @@
-# Opgeslagen opstellingen (ook die van de API) bevatten namen van leden en horen
-# niet in git terecht te komen.
+# Seating plans hold the names of members and do not belong in git: saved data, and files
+# converted with --convert.
 data/
-
-# .NET build results
-[Bb]in/
-[Oo]bj/
-[Dd]ebug/
-[Rr]elease/
-x64/
-x86/
-[Ww]in32/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-build/
-bld/
-publish/
-out/
-
-# Python
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-dist/
-*.egg-info/
-.coverage
-htmlcov/
-.ruff_cache/
-.mypy_cache/
-
-# Translations compiled from the .po files when building
-*.mo
-
-# Seating plans converted with --convert hold names of members, just like data/
 *-converted/
 *-converted.json
 *.json.bak
 backup-1.2*/
 
-# User-specific / IDE files
-*.user
-*.userosscache
-*.suo
-*.userprefs
-.vs/
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Built programs (publish/ is from version 1.x)
+build/
+dist/
+publish/
+*.log
+
+# Translations compiled from the .po files when building
+*.mo
+
+# PDFs made by scripts/screenshots.py are for checking by eye only.
+docs/screenshots/*.pdf
+
+# Editors and systems
 .vscode/
 .idea/
-*.DotSettings.user
-
-# NuGet
-*.nupkg
-*.snupkg
-**/[Pp]ackages/*
-!**/[Pp]ackages/build/
-.nuget/
-
-# Test results
-[Tt]est[Rr]esult*/
-*.trx
-*.coverage
-*.coveragexml
-
-# Rider / ReSharper
-_ReSharper*/
-*.[Rr]e[Ss]harper
-*.DotSettings
-
-# MSBuild / build logs
-*.binlog
-*.log
-msbuild.log
-msbuild.err
-msbuild.wrn
-
-# OS files
 .DS_Store
 Thumbs.db
 
-# Local secrets / environment
+# Local secrets
 *.env
-appsettings.*.local.json
-
-# PDFs made by scripts/screenshots.sh are for checking by eye only.
-docs/screenshots/*.pdf
