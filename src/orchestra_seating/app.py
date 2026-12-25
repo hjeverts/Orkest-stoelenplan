@@ -50,7 +50,7 @@ def run(folder: Path | None = None) -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("OrchestraSeatingPlan")
     app.setApplicationVersion(__version__)
-    # The Wayland app id and X11 window class; the same as in the .desktop file.
+    # The Wayland app id: the name of the .desktop file. The X11 window class is the name above.
     app.setDesktopFileName("orchestra-seating-plan")
     set_up(app)
 

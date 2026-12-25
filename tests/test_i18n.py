@@ -9,7 +9,10 @@ from orchestra_seating.i18n import Language, tr
 
 
 def test_languages_are_shown_in_their_own_name():
-    assert i18n.languages() == [Language("de", "Deutsch"), Language("en", "English"), Language("nl", "Nederlands")]
+    languages = i18n.languages()
+    assert {Language("de", "Deutsch"), Language("en", "English"), Language("nl", "Nederlands")} <= set(languages)
+    names = [language.name.casefold() for language in languages]
+    assert names == sorted(names)
 
 
 def test_switching_the_language():

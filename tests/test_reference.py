@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """This app gives the same results as version 1.3, the .NET app.
 
-The files in fixtures/reference/ were made with the .NET app (ReferenceTests.cs) and stay as they
-are when that app is gone: they show what users of version 1.3 are used to.
+The files in fixtures/reference/ were made with that app (ReferenceTests.cs in commit ee33f84) and
+stay as they are: they show what users of version 1.3 are used to.
 """
 
 import json

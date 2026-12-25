@@ -1,127 +1,89 @@
 # Adding a language
 
-Orkest stoelenplan is available in English, Dutch and German. Adding another language takes
-one translation file plus two lines for the Linux menu item. You don't need to change any code:
-the language list in the app is made from the translation files when the app is built.
+Orchestra Seating Plan is available in English, Dutch and German. Another language takes one
+translation file. You don't need to change any code: the app finds its languages from the files.
 
-The steps below use French (`fr`) as the example.
+The steps below use French (`fr`) as the example. You need [uv](https://docs.astral.sh/uv/) and a
+copy of the source code. If you only want to translate: ask the maintainer for the `.po` file, and
+do step 2.
 
 ## 1. Make the translation file
 
-All texts are in `src/OrchestraSeating.Desktop/Localization/`:
-
-| File               | Language                                                    |
-|--------------------|-------------------------------------------------------------|
-| `Strings.resx`     | English: the base, with a note for translators on most texts |
-| `Strings.nl.resx`  | Dutch                                                       |
-| `Strings.de.resx`  | German                                                      |
-
-Copy the English file, because it has the translator notes:
-
 ```bash
-cp src/OrchestraSeating.Desktop/Localization/Strings.resx \
-   src/OrchestraSeating.Desktop/Localization/Strings.fr.resx
+scripts/update-translations.sh fr
 ```
 
-The file name holds the language code: a two-letter [ISO 639-1] code such as `fr`, `es` or
-`da`. Use a region code only when it matters, for example `pt-BR`.
+This makes `src/orchestra_seating/locale/fr.po`. The name holds the language code: a two-letter
+[ISO 639-1] code such as `fr`, `es` or `da`. Use a region code only when it matters, for example
+`pt-BR`.
 
 [ISO 639-1]: https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
 
 ## 2. Translate
 
-Every text looks like this:
+The easiest way is a program for `.po` files, such as [Poedit](https://poedit.net/). A text editor
+works too. Every text looks like this; you fill in `msgstr`:
 
-```xml
-<data name="Chair_ToolTipEmpty" xml:space="preserve">
-  <value>{0} – empty</value>
-  <comment>Tooltip of an empty chair; {0} = instrument (and part)</comment>
-</data>
+```po
+#. Placeholder of the list of saved arrangements
+msgid "Saved arrangement…"
+msgstr "Disposition enregistrée…"
 ```
 
-Translate only the `<value>`. Leave the `name` alone. The `<comment>` tells you where the text
-appears; you can delete it from your copy, or leave it in.
+The lines with `#.` tell you where a text appears. Things to watch:
 
-Things to watch:
+- **Placeholders.** `{0}`, `{1}`, … are replaced with names and numbers. Keep every placeholder of
+  the English text. You can move them around in the sentence.
+- **Plurals.** Texts with a number have a `msgstr[0]`, `msgstr[1]`, … for each form your language
+  has.
+- **The language message** ("The language is now English.") is shown after someone picks your
+  language. Name your own language in it.
+- **"English" with the context "this language"** is the name in the language selector: fill in your
+  own language, in that language ("Français").
+- **The date format** is for the date in the PDFs, e.g. `d MMMM yyyy`. The month name comes out in
+  your language by itself.
+- **Instruments.** Use the names that players in your country use. The abbreviation is shown on the
+  chair and can be at most 5 characters long.
+- **Orchestra types** are the usual names of these kinds of orchestra in your country. For example,
+  the Dutch "harmonieorkest" is a "concert band" in English and a "Blasorchester" in German.
+- **Length.** Keep button and label texts about as short as the English ones.
+- **Missing texts** appear in English, and so do texts marked `fuzzy`: those are guesses that
+  someone still has to check. A finished language has neither.
 
-- **Placeholders.** `{0}`, `{1}`, … are replaced with names and numbers. In the example
-  above, `{0}` becomes e.g. "Clarinet 2". Keep every placeholder of the English text. You can
-  move them around in the sentence.
-- **`Language_Changed`** is shown after someone picks your language, in your language, e.g.
-  `La langue est maintenant le français.`
-- **`DateFormat`** is the .NET date format for the date in the PDFs, e.g. `d MMMM yyyy`. The
-  month name comes out in your language by itself.
-- **Instruments.** `Instrument_<id>` is the name of a standard instrument, and
-  `Instrument_<id>_Abbreviation` is what is shown on the chair. An abbreviation can be at most
-  5 characters long. Use the names that players in your country use. Custom instruments keep
-  the name the user gave them.
-- **Orchestra types** (`OrchestraType_…`) are the usual names of these kinds of orchestra in
-  your country. For example, the Dutch "harmonieorkest" is a "concert band" in English and a
-  "Blasorchester" in German.
-- **Length.** Windows have a fixed width. Keep button and label texts about as short as the
-  English ones. The tests show you any text that does not fit (step 3).
-- **Missing texts** appear in English. That is fine while you work, but a finished language
-  should have them all.
-
-The language selector shows the language in its own name ("Français"), taken from .NET. You
-don't need to translate that.
-
-## 3. Build and test
+## 3. Look at it
 
 ```bash
-dotnet build
-dotnet test
+uv run orchestra-seating-plan
 ```
 
-The tests check your file for:
-
-- keys that the English file does not have (often a typo in a `name`);
-- placeholders that differ from the English text, and texts that are empty;
-- abbreviations longer than 5 characters, and a date format that does not work;
-- every window, in every language and with every orchestra type, built for real and checked
-  for text that is cut off;
-- the seating plan and member list PDFs, made in every language.
-
-If a text is cut off, the test says which text in which window. Shorten it, or tell the
-maintainer if it can't be shortened.
-
-To add your language to the check that no text is missing, put its code in
-`CompleteLanguages` in `tests/OrchestraSeating.Tests/TranslationFileTests.cs`.
-
-## 4. Look at it
+Pick your language at the right of the toolbar. It takes effect right away. Open every window and
+look for texts that are odd in context. Then make a picture of the main window and both PDFs in every
+language, with a made-up orchestra, in a folder of your choice:
 
 ```bash
-dotnet run --project src/OrchestraSeating.Desktop
+uv run scripts/screenshots.py /tmp/pictures
 ```
 
-Pick your language at the right of the toolbar. It takes effect right away. Open every window
-and look for texts that are odd in context. Also open the PDFs: **PDF…** and **Member list…**.
+## 4. Test it
 
-`scripts/screenshots.sh` saves the main window in every language, with a made-up orchestra, to
-`docs/screenshots/`, along with the PDFs.
+Add your language code to these lists, so the tests also check that no text is missing or cut off:
 
-## 5. The Linux menu item
-
-`scripts/install-linux.sh` names the menu item in the language of the desktop. Add your
-language to the two tables at the top of the script:
+- `COMPLETE_LANGUAGES` in `tests/test_translations.py`;
+- `LANGUAGES` in `tests/test_main_window.py`, and the list `["en", "nl", "de"]` in
+  `tests/test_dialogs.py`.
 
 ```bash
-declare -A MENU_NAME=(
-    ...
-    [fr]="Plan de placement de l'orchestre"
-)
-declare -A MENU_COMMENT=(
-    ...
-    [fr]="Faire un plan de placement pour l'orchestre"
-)
+uv run pytest
 ```
 
-You can also add a few search words in your language to `KEYWORDS`.
+If a text doesn't fit, the test says which one. Shorten it, or tell the maintainer if it can't be
+shortened.
 
-## 6. Done
+## 5. Finish
 
+- Add the description of the menu item to `MENU_COMMENT` in `scripts/install-linux.sh`, and perhaps
+  a few search words to `KEYWORDS`.
 - Mention the language in the "Language" section of `README.en.md` and in "Taal" in `README.md`.
-- `scripts/release.sh` checks by itself that every program file it builds contains every
-  translation.
+- Run `uv run scripts/screenshots.py` for the picture in `docs/screenshots/`.
 
-Send it in as a pull request, or send the `.resx` file to the maintainer.
+Send it in as a pull request, or send the `.po` file to the maintainer.

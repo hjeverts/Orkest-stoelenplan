@@ -90,6 +90,18 @@ def check_convert() -> None:
     print("--convert works")
 
 
+def check_convert_script() -> None:
+    """scripts/convert-files.ps1, with a space in the name of a folder."""
+    with tempfile.TemporaryDirectory(prefix="old files ") as folder:
+        source = Path(folder) / "old"
+        shutil.copytree(FIXTURES, source)
+        script = ROOT / "scripts/convert-files.ps1"
+        command = ["powershell", "-ExecutionPolicy", "Bypass", "-File", script, "-App", PROGRAM, "-Output"]
+        subprocess.run([*command, Path(folder) / "new", source], check=True, timeout=60)
+        assert len(list((Path(folder) / "new").rglob("*.json"))) == 3
+    print("convert-files.ps1 works")
+
+
 def check_windows_console() -> None:
     """Without redirection the text of --convert appears in the command prompt it was typed in."""
     import ctypes
@@ -115,5 +127,6 @@ def check_windows_console() -> None:
 if __name__ == "__main__":
     check_convert()
     if sys.platform == "win32":
+        check_convert_script()
         check_windows_console()
     check_window(sys.argv[1] if len(sys.argv) > 1 else None)
