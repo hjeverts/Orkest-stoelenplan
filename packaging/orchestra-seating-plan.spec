@@ -29,10 +29,14 @@ qt_texts = {f"qtbase_{language.replace('-', '_')}.qm" for language in languages}
 a.datas = [d for d in a.datas if not d[0].endswith(".qm") or Path(d[0]).name in qt_texts]
 # A stand-in for graphics drivers on Windows (20 MB) that only 3D programs need.
 a.binaries = [b for b in a.binaries if Path(b[0]).name.lower() not in ("opengl32sw.dll", "d3dcompiler_47.dll")]
+# Tells what kind of connection there is; the app just tries.
+a.binaries = [b for b in a.binaries if "networkinformation" not in Path(b[0]).parts]
 if sys.platform == "linux":
     # Fontconfig reads the settings of the system, which an older version does not understand. So use
     # the one of the system, with the libraries that it and FreeType need.
     from_system = ("fontconfig", "freetype", "expat", "png16", "brotlidec", "brotlicommon", "z")
+    # OpenSSL gets its security updates from the system too.
+    from_system += ("ssl", "crypto")
     from_system = tuple(f"lib{name}.so" for name in from_system)
     a.binaries = [b for b in a.binaries if not Path(b[0]).name.startswith(from_system)]
 

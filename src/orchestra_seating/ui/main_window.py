@@ -24,20 +24,29 @@ from .. import i18n, texts
 from ..core.standard_arrangements import OrchestraType
 from ..i18n import Text, tr
 from ..session import Session
+from ..settings import Settings
+from ..updates import Updates
 from . import pdf, style
 from .edit_musician import EditMusicianDialog
 from .manage_instruments import ManageInstrumentsDialog
 from .musician_list import MusicianList
 from .stage import StageView
+from .updates import UpdateBar, UpdatesDialog
 from .widgets import ElidedLabel, FlowLayout, LineEdit, line, plain_tooltip
 
 
 class MainWindow(QWidget):
-    def __init__(self, session: Session, choose_language: Callable[[str], None] = i18n.set_language) -> None:
+    def __init__(
+        self,
+        session: Session,
+        choose_language: Callable[[str], None] = i18n.set_language,
+        updates: Updates | None = None,
+    ) -> None:
         """``choose_language`` switches the language of the app when the user picks one."""
         super().__init__()
         self._session = session
         self._choose_language = choose_language
+        self._updates = updates or Updates(Settings())
         #: What to do again after a language switch.
         self._texts: list[Callable[[], None]] = []
 
@@ -63,6 +72,9 @@ class MainWindow(QWidget):
         layout.setSpacing(0)
         layout.addWidget(self._toolbar())
         layout.addWidget(line(QFrame.Shape.HLine))
+        self.update_bar = UpdateBar(self._updates)
+        self._texts.append(self.update_bar.refresh)
+        layout.addWidget(self.update_bar)
         layout.addLayout(middle, 1)
         layout.addWidget(line(QFrame.Shape.HLine))
         layout.addWidget(self._status_bar())
@@ -225,6 +237,7 @@ class MainWindow(QWidget):
         layout.addWidget(self.message, 1)
         self.summary = QLabel()
         layout.addWidget(self.summary)
+        layout.addWidget(self._button(texts.UPDATES_BUTTON, self._show_updates))
         return bar
 
     # --- Showing the session -------------------------------------------------------------
@@ -292,6 +305,11 @@ class MainWindow(QWidget):
 
     def _manage_instruments(self) -> None:
         dialog = ManageInstrumentsDialog(self, self._session)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def _show_updates(self) -> None:
+        dialog = UpdatesDialog(self, self._updates)
         dialog.exec()
         dialog.deleteLater()
 

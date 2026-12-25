@@ -78,6 +78,13 @@ numbered list of all musicians (instrument, part and name) as a PDF (A4 portrait
 monospace font), sorted by instrument, part and name. The part is the part of the chair a
 musician is seated on; musicians who aren't seated yet have no part.
 
+## New versions
+
+The first time, the app asks whether it may look on GitHub for a new version once a day. If there is
+one, a bar appears with **Download…**, **Later** and **Skip this version**. The app doesn't replace
+itself: **Download…** opens the page with the new version. With **Updates…** at the bottom right you
+switch this on or off, or check right away.
+
 ## Where your data is
 
 | System  | Folder |
@@ -88,7 +95,7 @@ musician is seated on; musicians who aren't seated yet have no part.
 
 - `arrangements/` – one JSON file per arrangement;
 - `instruments.json` – the custom instruments (the standard instruments are built into the app);
-- `settings.json` – settings for this computer (the chosen language).
+- `settings.json` – settings for this computer (the chosen language, and those for new versions).
 
 At the first start, version 2.0 copies your data of version 1.3 or earlier (folder
 `Orkest.Stoelenplan`) to this folder. The old folder is left unchanged; what you save in one
@@ -181,8 +188,11 @@ and for a version tag.
 
 ## Privacy
 
-Arrangements contain the names of members. They are only on your own computer; the app does not use
-the internet.
+Arrangements contain the names of members. They are only on your own computer; the app never sends
+them anywhere.
+
+The app uses the internet only to look for a new version, and only if you agree to that. GitHub then
+sees your IP address, as every website does.
 
 ## Licence
 

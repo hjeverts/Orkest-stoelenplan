@@ -8,6 +8,7 @@ It puts data of version 1.2 in the data folder of the current user, so on an ord
 only runs with XDG_DATA_HOME set to an empty folder (Linux). It is meant for GitHub Actions.
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -42,6 +43,7 @@ def check_window(picture: str | None) -> None:
             sys.exit(f"{folder} already exists; not touching it.")
     try:
         shutil.copytree(FIXTURES, old)
+        (old / "settings.json").write_text('{"checkUpdates": true}')
         start = time.monotonic()
         process = subprocess.Popen([PROGRAM])
         # The conversion runs when the window is there.
@@ -53,6 +55,13 @@ def check_window(picture: str | None) -> None:
                 sys.exit("The program did not convert the data within 90 seconds.")
             time.sleep(0.05)
         print(f"Window and data after {time.monotonic() - start:.1f} s")
+        # Looking for updates needs the network part of Qt and a secure connection.
+        while not json.loads((new / "settings.json").read_text("utf-8")).get("lastUpdateCheck"):
+            if time.monotonic() - start > 90:
+                process.kill()
+                sys.exit("The program could not ask GitHub for the latest version.")
+            time.sleep(0.2)
+        print("Checking for updates works")
         time.sleep(3)
         if picture:
             from PIL import ImageGrab

@@ -183,6 +183,34 @@ LANGUAGE_NAME = TC("this language", "English")
 # Translators: Shown after choosing this language
 LANGUAGE_CHANGED = T("The language is now English.")
 
+# --- Updates ---
+
+# Translators: Button at the right of the status bar
+UPDATES_BUTTON = T("Updates…")
+# Translators: Title of the window with the update settings
+UPDATES_TITLE = T("Updates")
+UPDATES_QUESTION = T("May the app look for a new version on GitHub once a day? No names or seating plans are sent.")
+# Translators: Answer to “May the app look for a new version…?”
+UPDATES_YES = T("Yes")
+# Translators: Answer to “May the app look for a new version…?”
+UPDATES_NO = T("No")
+# Translators: {0} = new version, {1} = the version in use, e.g. 2.1.0
+UPDATES_AVAILABLE = T("Version {0} is available. You have version {1}.")
+# Translators: Button; opens the web page with the new version
+UPDATES_DOWNLOAD = T("Download…")
+# Translators: Button that hides the message about a new version until another day
+UPDATES_LATER = T("Later")
+UPDATES_SKIP = T("Skip this version")
+# Translators: {0} = version, e.g. 2.1.0
+UPDATES_CURRENT = T("You have version {0}")
+# Translators: Checkbox
+UPDATES_AUTOMATIC = T("Look for a new version once a day")
+UPDATES_PRIVACY = T("The app asks GitHub for the latest version. No names or seating plans are sent.")
+UPDATES_CHECK = T("Check now")
+UPDATES_CHECKING = T("Checking…")
+UPDATES_NONE = T("This is the latest version.")
+UPDATES_FAILED = T("Checking failed. Is there an internet connection?")
+
 # --- Data of older versions ---
 
 # Translators: {0} = folder

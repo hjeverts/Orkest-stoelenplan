@@ -15,6 +15,7 @@ from .storage.old_folder import find_data_folder
 from .storage.store import JsonFileStore
 from .ui import style
 from .ui.main_window import MainWindow
+from .updates import Updates
 
 
 def data_folder() -> Path:
@@ -67,8 +68,10 @@ def run(folder: Path | None = None) -> int:
 
     store = JsonFileStore(folder)
     session = Session(store)
-    window = MainWindow(session, choose_language)
+    updates = Updates(settings, lambda: settings.save(settings_path))
+    window = MainWindow(session, choose_language, updates)
     window.show()
     # Data of version 1.2 and earlier is converted first, once the window is there.
     QTimer.singleShot(0, lambda: session.load(store.migrate))
+    QTimer.singleShot(0, updates.start)
     return app.exec()
