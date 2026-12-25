@@ -6,8 +6,7 @@ Desktop-app (tot en met versie 1.3: "Orkest stoelenplan") om een stoelenplan voo
 maken: musici invoeren, ze naar een stoel slepen en de opstelling opslaan per concert. De app is
 er in het Nederlands, Engels en Duits.
 
-**Installeren:** zie [INSTALL.md](INSTALL.md). Versie 2.0 is nog een bèta; de laatste vaste versie
-is 1.3.
+**Installeren:** zie [INSTALL.md](INSTALL.md).
 
 ![Het hoofdvenster met een symfonieorkest](docs/screenshots/main-window.nl.png)
 

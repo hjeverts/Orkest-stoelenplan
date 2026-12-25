@@ -6,8 +6,7 @@ A desktop app for making a seating plan for an orchestra or band (called "Orkest
 to version 1.3). Enter the musicians, drag them onto a chair, and save the arrangement for each
 concert. The app is available in English, Dutch and German.
 
-**Installing:** see [INSTALL.en.md](INSTALL.en.md). Version 2.0 is still a beta; the latest stable
-version is 1.3.
+**Installing:** see [INSTALL.en.md](INSTALL.en.md).
 
 ![The main window with a symphony orchestra](docs/screenshots/main-window.en.png)
 
