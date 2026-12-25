@@ -1,6 +1,6 @@
 [project]
 name = "orchestra-seating-plan"
-version = "2.0.0b1"
+version = "2.0.0"
 description = "Make a seating plan for the orchestra"
 readme = "README.en.md"
 license = "GPL-3.0-or-later"
